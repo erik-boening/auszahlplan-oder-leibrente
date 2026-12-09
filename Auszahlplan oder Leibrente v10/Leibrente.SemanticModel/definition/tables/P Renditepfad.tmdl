@@ -1,0 +1,29 @@
+/// Auswahlwerte: Reihenfolge der Renditen.
+table 'P Renditepfad'
+	lineageTag: ffea2f2a-24b3-4c1a-b9ac-48f1acddd1b3
+
+	column Renditepfad
+		dataType: string
+		lineageTag: 7c75129a-e344-482e-8f4a-060f03b44392
+		summarizeBy: none
+		sourceColumn: Renditepfad
+
+		annotation SummarizationSetBy = User
+
+	partition 'P Renditepfad' = m
+		mode: import
+		source =
+				let
+				    Quelle = #table(
+				        type table [#"Renditepfad" = text],
+				        {
+				            {"Konstant"},
+				            {"Einbruch zu Beginn"},
+				            {"Einbruch spät"}
+				        }
+				    )
+				in
+				    Quelle
+
+	annotation PBI_ResultType = Table
+

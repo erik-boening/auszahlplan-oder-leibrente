@@ -1,0 +1,147 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "166222a35e719ce6099b",
+  "position": {
+    "x": 16,
+    "y": 124,
+    "z": 106000,
+    "height": 760,
+    "width": 1248,
+    "tabOrder": 106000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Kontrollwerte"
+                    }
+                  },
+                  "Property": "Nr"
+                }
+              },
+              "queryRef": "Kontrollwerte.Nr",
+              "nativeQueryRef": "Nr"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Kontrollwerte"
+                    }
+                  },
+                  "Property": "Fall"
+                }
+              },
+              "queryRef": "Kontrollwerte.Fall",
+              "nativeQueryRef": "Fall"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Kontrollwerte"
+                    }
+                  },
+                  "Property": "Kennzahl"
+                }
+              },
+              "queryRef": "Kontrollwerte.Kennzahl",
+              "nativeQueryRef": "Kennzahl"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Kontrollwerte"
+                    }
+                  },
+                  "Property": "Sollwert"
+                }
+              },
+              "queryRef": "Kontrollwerte.Sollwert",
+              "nativeQueryRef": "Sollwert",
+              "displayName": "Sollwert (Python)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Kennzahlen"
+                    }
+                  },
+                  "Property": "Istwert"
+                }
+              },
+              "queryRef": "_Kennzahlen.Istwert",
+              "nativeQueryRef": "Istwert",
+              "displayName": "Istwert (Power BI)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Kennzahlen"
+                    }
+                  },
+                  "Property": "Abweichung"
+                }
+              },
+              "queryRef": "_Kennzahlen.Abweichung",
+              "nativeQueryRef": "Abweichung"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Acht Szenarien mit je elf Kennzahlen'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

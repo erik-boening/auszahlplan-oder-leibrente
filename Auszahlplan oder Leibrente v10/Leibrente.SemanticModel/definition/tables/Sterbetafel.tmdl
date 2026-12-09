@@ -1,0 +1,109 @@
+/// Einjährige Sterbewahrscheinlichkeiten aus drei Tafeln. Destatis-Daten: Statistisches Bundesamt, dl-de/by-2-0.
+table Sterbetafel
+	lineageTag: 1ca7a4ba-b709-4054-a9c9-47f225841c4a
+
+	column Basis
+		dataType: string
+		lineageTag: 466f1092-50de-4ba7-8fbb-906a2399cf2f
+		summarizeBy: none
+		sourceColumn: Basis
+
+		annotation SummarizationSetBy = User
+
+	column Geschlecht
+		dataType: string
+		lineageTag: ac13ca0d-5090-43b3-a797-f5c29383db81
+		summarizeBy: none
+		sourceColumn: Geschlecht
+
+		annotation SummarizationSetBy = User
+
+	column Lebensalter
+		dataType: int64
+		formatString: 0
+		lineageTag: b772d589-b63b-4ca0-b545-887102a4b5f0
+		summarizeBy: none
+		sourceColumn: Lebensalter
+
+		annotation SummarizationSetBy = User
+
+	column 'q Basisjahr'
+		dataType: double
+		formatString: 0.00000000
+		lineageTag: 50b90cd5-3e93-4fdc-8a0d-3775bb925b76
+		summarizeBy: none
+		sourceColumn: q Basisjahr
+
+		annotation SummarizationSetBy = User
+
+	column 'Trend Tafel'
+		dataType: double
+		formatString: 0.00000000
+		lineageTag: 202907d8-9a56-4ecd-a3d6-d94c913b9a1c
+		summarizeBy: none
+		sourceColumn: Trend Tafel
+
+		annotation SummarizationSetBy = User
+
+	column Basisjahr
+		dataType: int64
+		formatString: 0
+		lineageTag: 64754949-24e0-4e80-9408-37dd640bab87
+		summarizeBy: none
+		sourceColumn: Basisjahr
+
+		annotation SummarizationSetBy = User
+
+	column Herkunft
+		dataType: string
+		lineageTag: 7f837d8f-3348-4f92-a3ae-8453f08f1d7f
+		summarizeBy: none
+		sourceColumn: Herkunft
+
+		annotation SummarizationSetBy = User
+
+	partition Sterbetafel = m
+		mode: import
+		source =
+				let
+				    // Fortschreibung ab 101: logistisch, Steigung so gewählt, dass die amtliche Lebenserwartung mit 100 erhalten bleibt (siehe Validierung)
+				    Steigung = [Frau = 0.090515, Mann = 0.084516],
+				    Spalten = {"Basis", "Geschlecht", "Lebensalter", "q Basisjahr", "Trend Tafel", "Basisjahr", "Herkunft"},
+				    Amtlich = List.Transform(
+				        Table.ToRecords(#"Destatis Import"),
+				        each {"Bevölkerung", [Geschlecht], [Lebensalter], [qx Import], 0, 2024, "Destatis 12621-0001"}
+				    ),
+				    Wert100 = (g as text) as number => Table.SelectRows(#"Destatis Import", each [Geschlecht] = g and [Lebensalter] = 100){0}[qx Import],
+				    Fortschreibung = List.Combine(
+				        List.Transform(
+				            {"Frau", "Mann"},
+				            (g) =>
+				                let
+				                    Logit = Number.Ln(Wert100(g) / (1 - Wert100(g))),
+				                    b = Record.Field(Steigung, g)
+				                in
+				                    List.Transform(
+				                        {101..121},
+				                        (a) => {"Bevölkerung", g, a, if a = 121 then 1 else 1 / (1 + Number.Exp(-(Logit + b * (a - 100)))), 0, 2024, "eigene Fortschreibung"}
+				                    )
+				        )
+				    ),
+				    ErsteOrdnung = List.Transform(
+				        Table.ToRecords(#"DAV 2004 R"),
+				        each {"DAV 1. Ordnung", [Geschlecht], [Lebensalter], [#"q 1. Ordnung"], [#"Trend 1. Ordnung"], 1999, "DAV 2004 R, Aggregattafel"}
+				    ),
+				    // 2. Ordnung: Starttrend bis 2009, linearer Übergang bis 2014 (T1 = 10, T2 = 15), danach Zieltrend
+				    ZweiteOrdnung = List.Transform(
+				        Table.ToRecords(#"DAV 2004 R"),
+				        each {"DAV 2. Ordnung", [Geschlecht], [Lebensalter], [#"q 2. Ordnung"] * Number.Exp(-(10 * [Starttrend] + 2.5 * ([Starttrend] + [Zieltrend]))), [Zieltrend], 2014, "DAV 2004 R, Aggregattafel"}
+				    ),
+				    Zusammen = Table.FromRows(List.Combine({Amtlich, Fortschreibung, ErsteOrdnung, ZweiteOrdnung}), Spalten),
+				    Typen = Table.TransformColumnTypes(
+				        Zusammen,
+				        {{"Basis", type text}, {"Geschlecht", type text}, {"Lebensalter", Int64.Type}, {"q Basisjahr", type number}, {"Trend Tafel", type number}, {"Basisjahr", Int64.Type}, {"Herkunft", type text}}
+				    )
+				in
+				    Typen
+
+	annotation PBI_ResultType = Table
+

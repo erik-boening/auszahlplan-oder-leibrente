@@ -1,0 +1,33 @@
+/// Auswahlwerte: Startalter.
+table 'P Startalter'
+	lineageTag: cbe3e15e-9a1e-4e8a-8c42-d97fa630f6eb
+
+	column Startalter
+		dataType: int64
+		formatString: 0
+		lineageTag: afde2fa3-5444-4c31-8870-49607050b59e
+		summarizeBy: none
+		sourceColumn: Startalter
+
+		annotation SummarizationSetBy = User
+
+	partition 'P Startalter' = m
+		mode: import
+		source =
+				let
+				    Quelle = #table(
+				        type table [#"Startalter" = Int64.Type],
+				        {
+				            {65},
+				            {66},
+				            {67},
+				            {68},
+				            {69},
+				            {70}
+				        }
+				    )
+				in
+				    Quelle
+
+	annotation PBI_ResultType = Table
+

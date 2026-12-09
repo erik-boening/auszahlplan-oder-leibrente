@@ -1,0 +1,378 @@
+cultureInfo de-DE
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "table_kennzahlen.zahlung_plan": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Kennzahlen",
+			          "ConceptualProperty": "Zahlung Plan"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Auszahlplan": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_kennzahlen.rente_garantiert": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Kennzahlen",
+			          "ConceptualProperty": "Rente garantiert"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Garantierente": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_kennzahlen.rente_mit_überschüssen": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Kennzahlen",
+			          "ConceptualProperty": "Rente mit Überschüssen"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mit Überschüssen": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Rente": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_kennzahlen.summe_plan": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Kennzahlen",
+			          "ConceptualProperty": "Summe Plan"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Auszahlplan": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_kennzahlen.summe_garantierente": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Kennzahlen",
+			          "ConceptualProperty": "Summe Garantierente"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Garantierente": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_kennzahlen.summe_rente": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Kennzahlen",
+			          "ConceptualProperty": "Summe Rente"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mit Überschüssen": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_kennzahlen.bw_zu_lebzeiten": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Kennzahlen",
+			          "ConceptualProperty": "BW zu Lebzeiten"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "zu Lebzeiten": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_kennzahlen.bw_nachlass": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Kennzahlen",
+			          "ConceptualProperty": "BW Nachlass"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Nachlass": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_kennzahlen.zahlung_plan_real": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Kennzahlen",
+			          "ConceptualProperty": "Zahlung Plan real"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Auszahlplan": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_kennzahlen.rente_garantiert_real": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Kennzahlen",
+			          "ConceptualProperty": "Rente garantiert real"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Garantierente": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_kennzahlen.rente_mit_überschüssen_real": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Kennzahlen",
+			          "ConceptualProperty": "Rente mit Überschüssen real"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mit Überschüssen": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_kennzahlen.s_person": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Kennzahlen",
+			          "ConceptualProperty": "S Person"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Überleben": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_kennzahlen.s_frau": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Kennzahlen",
+			          "ConceptualProperty": "S Frau"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Frau": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_kennzahlen.s_mann": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Kennzahlen",
+			          "ConceptualProperty": "S Mann"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Mann": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_kennzahlen.s_paar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Kennzahlen",
+			          "ConceptualProperty": "S Paar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Paar": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_kennzahlen.istwert": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Kennzahlen",
+			          "ConceptualProperty": "Istwert"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Istwert (Power BI)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "kontrollwerte.sollwert": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Kontrollwerte",
+			          "ConceptualProperty": "Sollwert"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Sollwert (Python)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

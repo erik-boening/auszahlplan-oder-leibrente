@@ -1,0 +1,43 @@
+/// Auswahlwerte: Auszahlplan endet mit.
+table 'P Planende'
+	lineageTag: 4a69a62c-dea9-407e-9a6c-709a18dc4050
+
+	column Planende
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c504742-9dae-4597-afab-f06d3696eb4b
+		summarizeBy: none
+		sourceColumn: Planende
+
+		annotation SummarizationSetBy = User
+
+	partition 'P Planende' = m
+		mode: import
+		source =
+				let
+				    Quelle = #table(
+				        type table [#"Planende" = Int64.Type],
+				        {
+				            {85},
+				            {86},
+				            {87},
+				            {88},
+				            {89},
+				            {90},
+				            {91},
+				            {92},
+				            {93},
+				            {94},
+				            {95},
+				            {96},
+				            {97},
+				            {98},
+				            {99},
+				            {100}
+				        }
+				    )
+				in
+				    Quelle
+
+	annotation PBI_ResultType = Table
+

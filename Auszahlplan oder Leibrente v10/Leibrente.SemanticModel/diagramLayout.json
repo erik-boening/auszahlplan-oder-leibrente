@@ -1,0 +1,269 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "_Kennzahlen",
+          "nodeLineageTag": "b1efa211-c47b-4402-be7f-d83ec09a406d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 284,
+            "y": 98
+          },
+          "nodeIndex": "Alter",
+          "nodeLineageTag": "dddc29c6-0c0f-45b8-a415-af0723fd59f0",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 568,
+            "y": 62
+          },
+          "nodeIndex": "Barwertvergleich",
+          "nodeLineageTag": "d6de20e9-e1f1-469a-a88b-04cb1d1fee4a",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 98
+          },
+          "nodeIndex": "Geschlecht",
+          "nodeLineageTag": "8a653079-2192-48db-bc09-f930683e9ecc",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136,
+            "y": 0
+          },
+          "nodeIndex": "Kontrollwerte",
+          "nodeLineageTag": "92da1737-c660-4b91-820b-d897bce471f4",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420,
+            "y": 98
+          },
+          "nodeIndex": "P Diskontzins",
+          "nodeLineageTag": "65b49b88-26bd-4c8d-a16d-85d9d2e479ce",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1704,
+            "y": 98
+          },
+          "nodeIndex": "P Entnahmequote",
+          "nodeLineageTag": "916310ad-683c-4f83-b30d-c55fd73c92f5",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1988,
+            "y": 98
+          },
+          "nodeIndex": "P Garantiezeit",
+          "nodeLineageTag": "6aace437-9f02-4db8-92d9-bca2d411994a",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2272,
+            "y": 98
+          },
+          "nodeIndex": "P Inflation",
+          "nodeLineageTag": "6673dfa9-2a22-4cf3-ad46-6a195f8018d1",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2556,
+            "y": 98
+          },
+          "nodeIndex": "P Kapital",
+          "nodeLineageTag": "bf2c100c-ba5b-4c3d-ad34-f7fbd6ee6d88",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2840,
+            "y": 98
+          },
+          "nodeIndex": "P Planende",
+          "nodeLineageTag": "4a69a62c-dea9-407e-9a6c-709a18dc4050",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3124,
+            "y": 98
+          },
+          "nodeIndex": "P Rendite Plan",
+          "nodeLineageTag": "04f361bf-7b94-4940-8472-8f775ff7aa05",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3408,
+            "y": 98
+          },
+          "nodeIndex": "P Renditepfad",
+          "nodeLineageTag": "ffea2f2a-24b3-4c1a-b9ac-48f1acddd1b3",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3692,
+            "y": 98
+          },
+          "nodeIndex": "P Startalter",
+          "nodeLineageTag": "cbe3e15e-9a1e-4e8a-8c42-d97fa630f6eb",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3976,
+            "y": 98
+          },
+          "nodeIndex": "P Sterblichkeit",
+          "nodeLineageTag": "49242bc9-59ca-4d90-ae76-9593918e25f5",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4260,
+            "y": 98
+          },
+          "nodeIndex": "P Trend",
+          "nodeLineageTag": "0e4ba95e-c773-4a20-ae5e-7bd37c8d0385",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4544,
+            "y": 98
+          },
+          "nodeIndex": "P Verzinsung Rente",
+          "nodeLineageTag": "3d6a22df-e435-472f-965f-25eb19980ab6",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4828,
+            "y": 98
+          },
+          "nodeIndex": "Person",
+          "nodeLineageTag": "b1588f93-a147-4844-9fa1-c8c4875426b6",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5112,
+            "y": 26
+          },
+          "nodeIndex": "Sterbetafel",
+          "nodeLineageTag": "1ca7a4ba-b709-4054-a9c9-47f225841c4a",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Alle Tabellen",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Alle Tabellen",
+  "defaultDiagram": "Alle Tabellen"
+}

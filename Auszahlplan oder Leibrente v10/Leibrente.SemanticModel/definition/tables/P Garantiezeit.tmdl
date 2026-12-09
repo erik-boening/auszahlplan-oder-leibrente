@@ -1,0 +1,30 @@
+/// Auswahlwerte: Rentengarantiezeit in Jahren.
+table 'P Garantiezeit'
+	lineageTag: 6aace437-9f02-4db8-92d9-bca2d411994a
+
+	column Garantiezeit
+		dataType: int64
+		formatString: 0
+		lineageTag: efa62ca9-869a-47ac-91bf-7ddaaeefd07b
+		summarizeBy: none
+		sourceColumn: Garantiezeit
+
+		annotation SummarizationSetBy = User
+
+	partition 'P Garantiezeit' = m
+		mode: import
+		source =
+				let
+				    Quelle = #table(
+				        type table [#"Garantiezeit" = Int64.Type],
+				        {
+				            {0},
+				            {10},
+				            {20}
+				        }
+				    )
+				in
+				    Quelle
+
+	annotation PBI_ResultType = Table
+

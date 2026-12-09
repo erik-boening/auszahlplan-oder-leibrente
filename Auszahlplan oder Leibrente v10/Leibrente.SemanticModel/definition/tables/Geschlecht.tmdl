@@ -1,0 +1,28 @@
+/// Steuert die Grundmeasures S, q und ä.
+table Geschlecht
+	lineageTag: 8a653079-2192-48db-bc09-f930683e9ecc
+
+	column Geschlecht
+		dataType: string
+		lineageTag: 41c0d5c3-74d6-4218-955d-490aa809390d
+		summarizeBy: none
+		sourceColumn: Geschlecht
+
+		annotation SummarizationSetBy = User
+
+	partition Geschlecht = m
+		mode: import
+		source =
+				let
+				    Quelle = #table(
+				        type table [#"Geschlecht" = text],
+				        {
+				            {"Frau"},
+				            {"Mann"}
+				        }
+				    )
+				in
+				    Quelle
+
+	annotation PBI_ResultType = Table
+

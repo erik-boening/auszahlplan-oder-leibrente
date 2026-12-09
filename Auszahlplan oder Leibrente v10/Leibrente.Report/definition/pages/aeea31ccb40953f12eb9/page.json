@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "aeea31ccb40953f12eb9",
+  "displayName": "Kontrolle",
+  "displayOption": "FitToWidth",
+  "height": 900,
+  "width": 1280,
+  "visibility": "HiddenInViewMode"
+}

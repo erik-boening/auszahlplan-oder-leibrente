@@ -1,0 +1,38 @@
+/// Auswahlwerte: Diskontzins.
+table 'P Diskontzins'
+	lineageTag: 65b49b88-26bd-4c8d-a16d-85d9d2e479ce
+
+	column Diskontzins
+		dataType: double
+		formatString: 0.0\ %
+		lineageTag: aa909929-a3b1-4894-9a36-82a44c86ab6b
+		summarizeBy: none
+		sourceColumn: Diskontzins
+
+		annotation SummarizationSetBy = User
+
+	partition 'P Diskontzins' = m
+		mode: import
+		source =
+				let
+				    Quelle = #table(
+				        type table [#"Diskontzins" = number],
+				        {
+				            {0.0},
+				            {0.005},
+				            {0.01},
+				            {0.015},
+				            {0.02},
+				            {0.025},
+				            {0.03},
+				            {0.035},
+				            {0.04},
+				            {0.045},
+				            {0.05}
+				        }
+				    )
+				in
+				    Quelle
+
+	annotation PBI_ResultType = Table
+

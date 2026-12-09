@@ -1,0 +1,29 @@
+/// Auswahl der betrachteten Person.
+table Person
+	lineageTag: b1588f93-a147-4844-9fa1-c8c4875426b6
+
+	column Person
+		dataType: string
+		lineageTag: 9df95c9f-db65-4b05-a2ba-c6f93047f8b1
+		summarizeBy: none
+		sourceColumn: Person
+
+		annotation SummarizationSetBy = User
+
+	partition Person = m
+		mode: import
+		source =
+				let
+				    Quelle = #table(
+				        type table [#"Person" = text],
+				        {
+				            {"Frau"},
+				            {"Mann"},
+				            {"Paar"}
+				        }
+				    )
+				in
+				    Quelle
+
+	annotation PBI_ResultType = Table
+

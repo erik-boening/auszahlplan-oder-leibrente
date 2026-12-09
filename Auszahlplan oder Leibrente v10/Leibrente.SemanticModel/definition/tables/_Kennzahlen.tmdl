@@ -1,0 +1,1070 @@
+/// Alle Formeln des Modells, nach Ordnern sortiert.
+table _Kennzahlen
+	lineageTag: b1efa211-c47b-4402-be7f-d83ec09a406d
+
+	/// Alter bei Beginn der Auszahlung. Gesetzlich 65 bis 70.
+	measure 'x Startalter' = SELECTEDVALUE ( 'P Startalter'[Startalter], 65 )
+		formatString: 0
+		displayFolder: 1 Annahmen
+		lineageTag: 2f6f0888-ce60-4e42-a2b2-62493b976c3b
+
+	/// Alter, in dem der Auszahlplan endet. Gesetzlich frühestens 85.
+	measure 'z Planende' = SELECTEDVALUE ( 'P Planende'[Planende], 85 )
+		formatString: 0
+		displayFolder: 1 Annahmen
+		lineageTag: af5efb62-ecf1-4d53-88b0-43aac6523f01
+
+	/// Kapital bei Beginn, nach einer möglichen Einmalauszahlung von bis zu 30 %.
+	measure 'K Kapital' = SELECTEDVALUE ( 'P Kapital'[Kapital], 100000 )
+		formatString: #,0\ "€"
+		displayFolder: 1 Annahmen
+		lineageTag: 2fbf4d92-863b-4242-8b92-43b21d194aec
+
+	/// Sterblichkeit der betrachteten Person: Bevölkerung (Destatis) oder Rentenversicherte (DAV 2004 R 2. Ordnung).
+	measure Sterblichkeitsbasis = SELECTEDVALUE ( 'P Sterblichkeit'[Sterblichkeit], "Bevölkerung" )
+		displayFolder: 1 Annahmen
+		lineageTag: 87e58b4a-84fd-43b8-94b3-9ae687461341
+
+	/// Jährlicher Rückgang der Bevölkerungssterblichkeit. 0 % entspricht der Periodentafel. Die DAV-Tafeln enthalten ihren eigenen Trend.
+	measure 's Trend' = SELECTEDVALUE ( 'P Trend'[Trend], 0 )
+		formatString: 0.0\ %
+		displayFolder: 1 Annahmen
+		lineageTag: 76df3eec-aa7b-4b29-ac78-78689694de4b
+
+	/// Durchschnittliche Rendite des Auszahlplans pro Jahr nach Kosten (geometrisches Mittel). Nicht garantiert.
+	measure 'i Plan' = SELECTEDVALUE ( 'P Rendite Plan'[Rendite Plan], 0.025 )
+		formatString: 0.0\ %
+		displayFolder: 1 Annahmen
+		lineageTag: fb9e65ed-d0bf-4076-85b0-eb61ffdc3699
+
+	/// Reihenfolge der Renditen. Alle Pfade haben dieselbe Durchschnittsrendite.
+	measure Renditeverlauf = SELECTEDVALUE ( 'P Renditepfad'[Renditepfad], "Konstant" )
+		displayFolder: 1 Annahmen
+		lineageTag: 2c48edb2-03a5-47a7-8ed9-78fe3b93bf0d
+
+	/// Gesamtverzinsung der Leibrente: Rechnungszins plus Zinsüberschuss. 1,0 % bedeutet: nur Garantie. Risikoüberschüsse sind nicht angesetzt.
+	measure 'i Rente' = SELECTEDVALUE ( 'P Verzinsung Rente'[Verzinsung Rente], 0.025 )
+		formatString: 0.0\ %
+		displayFolder: 1 Annahmen
+		lineageTag: 950e4a5f-2dea-41d4-9b53-9c51f3da2228
+
+	/// Anteil des Restkapitals, der auf die Restmonate verteilt wird. Gesetzlich mindestens 80 %.
+	measure 'h Entnahmequote' = SELECTEDVALUE ( 'P Entnahmequote'[Entnahmequote], 1 )
+		formatString: 0\ %
+		displayFolder: 1 Annahmen
+		lineageTag: 2fd3fbf6-a561-4ae3-9d89-3348ccf8e788
+
+	/// Rentengarantiezeit in Jahren. Gesetzlich zulässig: keine, 10 oder 20.
+	measure 'g Garantiezeit' = SELECTEDVALUE ( 'P Garantiezeit'[Garantiezeit], 0 )
+		formatString: 0
+		displayFolder: 1 Annahmen
+		lineageTag: fcf9adc3-9d94-41f1-83a5-e75b3f63d616
+
+	/// Zins für die Barwerte.
+	measure 'd Diskontzins' = SELECTEDVALUE ( 'P Diskontzins'[Diskontzins], 0.025 )
+		formatString: 0.0\ %
+		displayFolder: 1 Annahmen
+		lineageTag: 39f7eb69-4914-47bf-9028-06aa96893c75
+
+	/// Angenommene Inflation pro Jahr für die realen Werte.
+	measure Inflationsrate = SELECTEDVALUE ( 'P Inflation'[Inflation], 0.02 )
+		formatString: 0.0\ %
+		displayFolder: 1 Annahmen
+		lineageTag: bd751600-eab2-4e5b-943e-42e3c15fd578
+
+	/// Höchstrechnungszins für Neuverträge.
+	measure Rechnungszins = 0.01
+		formatString: 0.00\ %
+		displayFolder: 1 Annahmen
+		lineageTag: 88437f24-f9ca-449c-a8de-81ffc7f77512
+
+	/// Annahme: Verwaltungskosten in Prozent jeder Rentenzahlung.
+	measure Rentenkosten = 0.015
+		formatString: 0.0\ %
+		displayFolder: 1 Annahmen
+		lineageTag: 953c97ba-25e2-4996-881d-469bc828fa90
+
+	/// Annahme für die Unisex-Kalkulation: Anteil der Männer bei Rentenbeginn.
+	measure Männeranteil = 0.5
+		formatString: 0\ %
+		displayFolder: 1 Annahmen
+		lineageTag: 785a41eb-f84d-4525-b93d-5c2107ca40a9
+
+	/// Abstand, in dem die Rate des Auszahlplans neu festgelegt wird. Gesetzlich höchstens drei Jahre.
+	measure 'Neufestlegung Jahre' = 3
+		formatString: 0
+		displayFolder: 1 Annahmen
+		lineageTag: 7f18b997-965a-4184-b777-c7a61f767eef
+
+	/// Annahme: Kursverlust im Jahr des Einbruchs.
+	measure Einbruch = 0.3
+		formatString: 0\ %
+		displayFolder: 1 Annahmen
+		lineageTag: 8f0c005d-5fca-4d6e-9e46-3defce8d3de6
+
+	/// Kalenderjahr des Auszahlungsbeginns.
+	measure Rentenbeginnjahr = 2027
+		formatString: 0
+		displayFolder: 1 Annahmen
+		lineageTag: b7def5c0-e22d-4bbc-85db-412fb8f4b502
+
+	/// Grundmeasure: Wahrscheinlichkeit, vom Startalter bis zum Alter auf der Achse zu überleben. Gilt für das gewählte Geschlecht und die gewählte Sterblichkeitsbasis.
+	measure S =
+			VAR _x = [x Startalter]
+			VAR _a = MAX ( 'Alter'[Alter] )
+			VAR _j = [Rentenbeginnjahr]
+			VAR _g = SELECTEDVALUE ( 'Geschlecht'[Geschlecht], "Frau" )
+			VAR _b = [Sterblichkeitsbasis]
+			VAR _trend = IF ( _b = "Bevölkerung", LN ( 1 - [s Trend] ), 0 )
+			VAR _produkt =
+			    PRODUCTX (
+			        FILTER (
+			            ALL ( Sterbetafel ),
+			            Sterbetafel[Basis] = _b && Sterbetafel[Geschlecht] = _g
+			                && Sterbetafel[Lebensalter] >= _x && Sterbetafel[Lebensalter] < _a
+			        ),
+			        1 - IF (
+			            Sterbetafel[Lebensalter] = 121,
+			            1,
+			            Sterbetafel[q Basisjahr]
+			                * EXP ( ( _trend - Sterbetafel[Trend Tafel] ) * ( _j + Sterbetafel[Lebensalter] - _x - Sterbetafel[Basisjahr] ) )
+			        )
+			    )
+			RETURN
+			    SWITCH ( TRUE (), _a < _x, BLANK (), _a = _x, 1, _produkt )
+		formatString: 0.0\ %
+		displayFolder: 2 Sterblichkeit
+		lineageTag: c5cdc692-48fc-44c5-9e3e-13efb6e6685d
+
+	/// Grundmeasure: Wahrscheinlichkeit, im Alter auf der Achse innerhalb eines Jahres zu sterben.
+	measure q =
+			VAR _x = [x Startalter]
+			VAR _a = MAX ( 'Alter'[Alter] )
+			VAR _j = [Rentenbeginnjahr]
+			VAR _g = SELECTEDVALUE ( 'Geschlecht'[Geschlecht], "Frau" )
+			VAR _b = [Sterblichkeitsbasis]
+			VAR _trend = IF ( _b = "Bevölkerung", LN ( 1 - [s Trend] ), 0 )
+			RETURN
+			    SUMX (
+			        FILTER (
+			            ALL ( Sterbetafel ),
+			            Sterbetafel[Basis] = _b && Sterbetafel[Geschlecht] = _g && Sterbetafel[Lebensalter] = _a
+			        ),
+			        IF (
+			            Sterbetafel[Lebensalter] = 121,
+			            1,
+			            Sterbetafel[q Basisjahr]
+			                * EXP ( ( _trend - Sterbetafel[Trend Tafel] ) * ( _j + Sterbetafel[Lebensalter] - _x - Sterbetafel[Basisjahr] ) )
+			        )
+			    )
+		formatString: 0.00\ %
+		displayFolder: 2 Sterblichkeit
+		lineageTag: 312c4e92-74c2-4acd-9686-5ec953705c8e
+
+	/// Überlebenswahrscheinlichkeit, Frau.
+	measure 'S Frau' = CALCULATE ( [S], 'Geschlecht'[Geschlecht] = "Frau" )
+		formatString: 0.0\ %
+		displayFolder: 2 Sterblichkeit
+		lineageTag: 8f9b7b08-a069-477f-bde7-6566d8c2f7f3
+
+	/// Überlebenswahrscheinlichkeit, Mann.
+	measure 'S Mann' = CALCULATE ( [S], 'Geschlecht'[Geschlecht] = "Mann" )
+		formatString: 0.0\ %
+		displayFolder: 2 Sterblichkeit
+		lineageTag: 28c73226-5cd9-4032-8244-50884e731dd1
+
+	/// Mindestens eine Person eines gleichaltrigen Paares lebt. Annahme: Todesfälle unabhängig.
+	measure 'S Paar' =
+			VAR _f = [S Frau]
+			VAR _m = [S Mann]
+			RETURN
+			    IF ( NOT ISBLANK ( _f ), 1 - ( 1 - _f ) * ( 1 - _m ) )
+		formatString: 0.0\ %
+		displayFolder: 2 Sterblichkeit
+		lineageTag: 01aa085b-f864-4b76-ab19-38ea28d9380b
+
+	/// Überlebenswahrscheinlichkeit für die Auswahl Frau, Mann oder Paar.
+	measure 'S Person' =
+			SWITCH (
+			    SELECTEDVALUE ( 'Person'[Person], "Frau" ),
+			    "Mann", [S Mann],
+			    "Paar", [S Paar],
+			    [S Frau]
+			)
+		formatString: 0.0\ %
+		displayFolder: 2 Sterblichkeit
+		lineageTag: bc2868ce-5802-40d5-a7a3-5f9073c8e4b3
+
+	/// Durchschnittlich noch zu erwartende Lebensjahre ab dem Alter auf der Achse, ohne Achse ab dem Startalter.
+	measure 'Fernere Lebenserwartung' =
+			VAR _a = MAX ( MAX ( 'Alter'[Alter] ), [x Startalter] )
+			VAR _ab = IF ( HASONEVALUE ( 'Alter'[Alter] ), _a, [x Startalter] )
+			VAR _nenner = CALCULATE ( [S Person], 'Alter'[Alter] = _ab )
+			RETURN
+			    DIVIDE ( SUMX ( FILTER ( ALL ( 'Alter' ), 'Alter'[Alter] > _ab ), [S Person] ), _nenner ) + 0.5
+		formatString: 0.0
+		displayFolder: 2 Sterblichkeit
+		lineageTag: 7d52c661-f24c-44df-8455-93604b4f5819
+
+	/// Zusätzliche Jahresrendite der Überlebenden eines fairen Rentenkollektivs, weil das Kapital der Verstorbenen im Kollektiv bleibt: q / (1 - q).
+	measure Sterblichkeitsgewinn = DIVIDE ( [q], 1 - [q] )
+		formatString: 0.0\ %
+		displayFolder: 2 Sterblichkeit
+		lineageTag: 5bcba1da-54de-4a71-8230-f88064c29f48
+
+	/// Grundmeasure: Rentenbarwertfaktor für monatlich vorschüssige Zahlungen inklusive Garantiezeit. Monatsgenau, Todesfälle im Altersjahr gleichverteilt, letzte Zahlung im Alter 121.
+	measure ä =
+			VAR _x = [x Startalter]
+			VAR _g = [g Garantiezeit]
+			VAR _v = 1 / ( 1 + [Rechnungszins] )
+			VAR _sa = SUMX ( GENERATESERIES ( 0, 11, 1 ), POWER ( _v, [Value] / 12 ) )
+			VAR _sb = SUMX ( GENERATESERIES ( 0, 11, 1 ), [Value] / 12 * POWER ( _v, [Value] / 12 ) )
+			RETURN
+			    CALCULATE (
+			        SUMX (
+			            FILTER ( ALL ( 'Alter' ), 'Alter'[Alter] >= _x ),
+			            VAR _t = 'Alter'[Alter] - _x
+			            RETURN
+			                POWER ( _v, _t ) * IF ( _t < _g, _sa, [S] * ( _sa - [q] * _sb ) ) / 12
+			        ),
+			        'P Sterblichkeit'[Sterblichkeit] = "DAV 1. Ordnung"
+			    )
+		formatString: 0.0000
+		displayFolder: 3 Leibrente
+		lineageTag: 92a885f0-3176-4f79-b5fe-d89073fe1c69
+
+	/// Geschlechtsunabhängiger Rentenbarwertfaktor, wie gesetzlich vorgeschrieben.
+	measure 'ä Unisex' =
+			[Männeranteil] * CALCULATE ( [ä], 'Geschlecht'[Geschlecht] = "Mann" )
+			    + ( 1 - [Männeranteil] ) * CALCULATE ( [ä], 'Geschlecht'[Geschlecht] = "Frau" )
+		formatString: 0.0000
+		displayFolder: 3 Leibrente
+		lineageTag: 2019dd3f-d445-45d5-9282-32015bbf548b
+
+	/// Modellhaft kalkulierte garantierte Monatsrente (Äquivalenzprinzip). Kein Angebot eines Versicherers.
+	measure Garantierente = DIVIDE ( [K Kapital], 12 * [ä Unisex] * ( 1 + [Rentenkosten] ) )
+		formatString: #,0.00\ "€"
+		displayFolder: 3 Leibrente
+		lineageTag: 1b13ebe6-8de0-45af-9239-e925da2f799d
+
+	/// Jährliche Erhöhung einer volldynamischen Rente aus Zinsüberschüssen. Nicht garantiert.
+	measure Rentensteigerung = MAX ( 0, DIVIDE ( 1 + [i Rente], 1 + [Rechnungszins] ) - 1 )
+		formatString: 0.00\ %
+		displayFolder: 3 Leibrente
+		lineageTag: 1478fbb1-6b46-4be9-82a7-6e536ab7677c
+
+	/// Garantierter Teil der Monatsrente, lebenslang gleich.
+	measure 'Rente garantiert' =
+			VAR _t = MAX ( 'Alter'[Alter] ) - [x Startalter]
+			RETURN
+			    IF ( _t >= 0, [Garantierente] )
+		formatString: #,0.00\ "€"
+		displayFolder: 3 Leibrente
+		lineageTag: 7f073da7-b875-43c2-9efd-0970f80ee293
+
+	/// Monatsrente einschließlich angenommener Zinsüberschüsse.
+	measure 'Rente mit Überschüssen' =
+			VAR _t = MAX ( 'Alter'[Alter] ) - [x Startalter]
+			RETURN
+			    IF ( _t >= 0, [Garantierente] * POWER ( 1 + [Rentensteigerung], _t ) )
+		formatString: #,0.00\ "€"
+		displayFolder: 3 Leibrente
+		lineageTag: 5ed946a3-ffd7-48af-8085-3fe98b9b2d44
+
+	/// Nominale Summe aller Renten bis zum jeweiligen Geburtstag, einschließlich Überschüssen.
+	measure 'Summe Rente' =
+			VAR _t = MAX ( 'Alter'[Alter] ) - [x Startalter]
+			VAR _w = [Rentensteigerung]
+			RETURN
+			    IF ( _t >= 0, 12 * [Garantierente] * IF ( _w = 0, _t, DIVIDE ( POWER ( 1 + _w, _t ) - 1, _w ) ) )
+		formatString: #,0\ "€"
+		displayFolder: 3 Leibrente
+		lineageTag: 91322c0a-12c0-4f65-813e-dcd49f0eb313
+
+	/// Nominale Summe der garantierten Renten bis zum jeweiligen Geburtstag.
+	measure 'Summe Garantierente' =
+			VAR _t = MAX ( 'Alter'[Alter] ) - [x Startalter]
+			RETURN
+			    IF ( _t >= 0, 12 * [Garantierente] * _t )
+		formatString: #,0\ "€"
+		displayFolder: 3 Leibrente
+		lineageTag: 79d65500-16d1-4066-a304-c9e435a33461
+
+	/// Rendite in allen Jahren ohne Einbruch, so gewählt, dass die Durchschnittsrendite stimmt.
+	measure Grundrendite =
+			VAR _n = [z Planende] - [x Startalter]
+			RETURN
+			    IF ( [Renditeverlauf] = "Konstant", [i Plan], POWER ( POWER ( 1 + [i Plan], _n ) / ( 1 - [Einbruch] ), 1 / ( _n - 1 ) ) - 1 )
+		formatString: 0.00\ %
+		displayFolder: 4 Auszahlplan
+		lineageTag: 8a9dfe19-1a45-4db2-8891-fc927e35090f
+
+	/// Planjahr mit Einbruch, gezählt ab 0. -1 bedeutet: kein Einbruch. Spät heißt fünf Jahre vor Planende.
+	measure Einbruchsjahr = SWITCH ( [Renditeverlauf], "Einbruch zu Beginn", 0, "Einbruch spät", [z Planende] - [x Startalter] - 5, -1 )
+		formatString: 0
+		displayFolder: 4 Auszahlplan
+		lineageTag: 87bc70d5-890a-4076-9585-28b81d4407d1
+
+	/// Rendite des Depots im jeweiligen Planjahr.
+	measure 'Rendite im Jahr' =
+			VAR _t = MAX ( 'Alter'[Alter] ) - [x Startalter]
+			RETURN
+			    IF ( _t >= 0 && _t < [z Planende] - [x Startalter], IF ( _t = [Einbruchsjahr], 0 - [Einbruch], [Grundrendite] ) )
+		formatString: 0.0\ %
+		displayFolder: 4 Auszahlplan
+		lineageTag: abcc20d2-e054-4c97-9817-9ec7801c6312
+
+	/// Depotwert am letzten Stichtag, an dem die Rate neu festgelegt wurde.
+	measure 'Depot Stichtag' =
+			VAR _n = [z Planende] - [x Startalter]
+			VAR _d = [Neufestlegung Jahre]
+			VAR _c = [Einbruchsjahr]
+			VAR _e = [Einbruch]
+			VAR _r = [Grundrendite]
+			VAR _korr = ( 1 - _e ) / ( 1 + _r )
+			VAR _s = IF ( _r = 0, 12, DIVIDE ( POWER ( 1 + _r, 1 / 12 ) * _r, POWER ( 1 + _r, 1 / 12 ) - 1 ) )
+			VAR _se = DIVIDE ( POWER ( 1 - _e, 1 / 12 ) * ( 0 - _e ), POWER ( 1 - _e, 1 / 12 ) - 1 )
+			VAR _t = MIN ( MAX ( 'Alter'[Alter] ) - [x Startalter], _n - 1 )
+			VAR _bloecke = INT ( DIVIDE ( _t, _d ) )
+			VAR _h = [h Entnahmequote]
+			VAR _faktor =
+			    PRODUCTX (
+			        GENERATESERIES ( 0, _bloecke - 1, 1 ),
+			        VAR _y = [Value] * _d
+			        RETURN
+			            POWER ( 1 + _r, _d ) * IF ( _c >= _y && _c < _y + _d, _korr, 1 )
+			            - _h / ( 12 * ( _n - _y ) ) * SUMX (
+			                GENERATESERIES ( 0, _d - 1, 1 ),
+			                VAR _k = [Value]
+			                RETURN
+			                    IF ( _y + _k = _c, _se, _s ) * POWER ( 1 + _r, _d - 1 - _k )
+			                        * IF ( _c > _y + _k && _c < _y + _d, _korr, 1 )
+			            )
+			    )
+			RETURN
+			    IF ( _t >= 0, [K Kapital] * IF ( _bloecke = 0, 1, _faktor ) )
+		formatString: #,0\ "€"
+		displayFolder: 4 Auszahlplan
+		lineageTag: 1459a524-95be-4530-9a12-7510e0ff45cb
+
+	/// Reguläre Monatsrate: Entnahmequote mal Depotwert am Stichtag geteilt durch die Restmonate. Am Planende: letzte Rate.
+	measure Monatsrate =
+			VAR _a = MAX ( 'Alter'[Alter] )
+			VAR _n = [z Planende] - [x Startalter]
+			VAR _d = [Neufestlegung Jahre]
+			VAR _y = _d * INT ( DIVIDE ( MIN ( _a - [x Startalter], _n - 1 ), _d ) )
+			RETURN
+			    IF ( _a >= [x Startalter] && _a <= [z Planende], DIVIDE ( [h Entnahmequote] * [Depot Stichtag], 12 * ( _n - _y ) ) )
+		formatString: #,0.00\ "€"
+		displayFolder: 4 Auszahlplan
+		lineageTag: f232dbfc-14f6-4a9b-a671-89856583a28e
+
+	/// Hilfsgröße: Depotwert am Geburtstag ohne Untergrenze. Kann bei negativer Rendite am Planende leicht negativ sein.
+	measure 'Depot rechnerisch' =
+			VAR _n = [z Planende] - [x Startalter]
+			VAR _d = [Neufestlegung Jahre]
+			VAR _c = [Einbruchsjahr]
+			VAR _e = [Einbruch]
+			VAR _r = [Grundrendite]
+			VAR _korr = ( 1 - _e ) / ( 1 + _r )
+			VAR _s = IF ( _r = 0, 12, DIVIDE ( POWER ( 1 + _r, 1 / 12 ) * _r, POWER ( 1 + _r, 1 / 12 ) - 1 ) )
+			VAR _se = DIVIDE ( POWER ( 1 - _e, 1 / 12 ) * ( 0 - _e ), POWER ( 1 - _e, 1 / 12 ) - 1 )
+			VAR _a = MAX ( 'Alter'[Alter] )
+			VAR _t = _a - [x Startalter]
+			VAR _y = _d * INT ( DIVIDE ( MIN ( _t, _n - 1 ), _d ) )
+			VAR _l = _t - _y
+			RETURN
+			    IF (
+			        _t >= 0 && _t <= _n,
+			        IF (
+			            _l = 0,
+			            [Depot Stichtag],
+			            [Depot Stichtag] * POWER ( 1 + _r, _l ) * IF ( _c >= _y && _c < _y + _l, _korr, 1 )
+			            - [Monatsrate] * SUMX (
+			                GENERATESERIES ( 0, _l - 1, 1 ),
+			                VAR _k = [Value]
+			                RETURN
+			                    IF ( _y + _k = _c, _se, _s ) * POWER ( 1 + _r, _l - 1 - _k )
+			                        * IF ( _c > _y + _k && _c < _y + _l, _korr, 1 )
+			            )
+			        )
+			    )
+		formatString: #,0\ "€"
+		displayFolder: 4 Auszahlplan
+		lineageTag: f94f1962-f953-42bc-9fc9-36c1b5a06e21
+
+	/// Depotwert am jeweiligen Geburtstag, vor der nächsten Rate. Im Todesfall vererbbar, vor Steuern und Förderrückzahlung.
+	measure Depotwert =
+			VAR _w = [Depot rechnerisch]
+			RETURN
+			    IF ( NOT ISBLANK ( _w ), MAX ( 0, _w ) )
+		formatString: #,0\ "€"
+		displayFolder: 4 Auszahlplan
+		lineageTag: 22d31ef7-d32c-4d68-b57a-c6f1b0406928
+
+	/// Depotwert, der am Planende zusammen mit der letzten Rate ausgezahlt wird.
+	measure Restkapital =
+			VAR _z = [z Planende]
+			RETURN
+			    CALCULATE ( [Depotwert], 'Alter'[Alter] = _z )
+		formatString: #,0\ "€"
+		displayFolder: 4 Auszahlplan
+		lineageTag: ba2de563-ad4c-4d6d-a243-3b189180ccf5
+
+	/// Summe der zwölf Raten im Lebensjahr. Reicht das Depot am Ende nicht mehr, wird nur der Rest gezahlt.
+	measure 'Auszahlung im Jahr' =
+			VAR _a = MAX ( 'Alter'[Alter] )
+			VAR _r = [Rendite im Jahr]
+			VAR _rate = [Monatsrate]
+			VAR _depot = [Depot rechnerisch]
+			VAR _ende = CALCULATE ( [Depot rechnerisch], 'Alter'[Alter] = _a + 1 )
+			VAR _u = POWER ( 1 + _r, 1 / 12 )
+			RETURN
+			    IF (
+			        _a >= [x Startalter] && _a < [z Planende],
+			        IF (
+			            _ende >= 0,
+			            12 * _rate,
+			            SUMX (
+			                GENERATESERIES ( 0, 11, 1 ),
+			                VAR _k = [Value]
+			                RETURN
+			                    MAX ( 0, MIN ( _rate, _depot * POWER ( _u, _k ) - _rate * IF ( _r = 0, _k, DIVIDE ( _u * ( POWER ( _u, _k ) - 1 ), _u - 1 ) ) ) )
+			            )
+			        )
+			    )
+		formatString: #,0\ "€"
+		displayFolder: 4 Auszahlplan
+		lineageTag: 2a3ecf73-d44d-4e78-ba64-986ab37fdecb
+
+	/// Monatsrate für das Diagramm, nach dem Planende 0 €.
+	measure 'Zahlung Plan' = IF ( MAX ( 'Alter'[Alter] ) >= [x Startalter], IF ( MAX ( 'Alter'[Alter] ) < [z Planende], [Monatsrate], 0 ) )
+		formatString: #,0.00\ "€"
+		displayFolder: 4 Auszahlplan
+		lineageTag: 08a6913f-4764-4b73-9485-89e3b4971f66
+
+	/// Nominale Summe aller Auszahlungen des Plans bis zum jeweiligen Geburtstag.
+	measure 'Summe Plan' =
+			VAR _a = MAX ( 'Alter'[Alter] )
+			VAR _x = [x Startalter]
+			VAR _z = [z Planende]
+			VAR _bis = MIN ( _a, _z )
+			VAR _raten = SUMX ( FILTER ( ALL ( 'Alter' ), 'Alter'[Alter] >= _x && 'Alter'[Alter] < _bis ), [Auszahlung im Jahr] )
+			RETURN
+			    IF ( _a >= _x, _raten + IF ( _a >= _z, [Restkapital], 0 ) )
+		formatString: #,0\ "€"
+		displayFolder: 4 Auszahlplan
+		lineageTag: f39d4b74-175a-4df5-ad03-83d747d8558a
+
+	/// Niedrigste reguläre Monatsrate während des Auszahlplans.
+	measure 'Niedrigste Rate' =
+			VAR _x = [x Startalter]
+			VAR _z = [z Planende]
+			RETURN
+			    MINX ( FILTER ( ALL ( 'Alter' ), 'Alter'[Alter] >= _x && 'Alter'[Alter] < _z ), [Monatsrate] )
+		formatString: #,0.00\ "€"
+		displayFolder: 4 Auszahlplan
+		lineageTag: 54292475-c90e-4e56-a5f0-7a9b3447a062
+
+	/// Erster Geburtstag, ab dem die nominale Summe der Renten dauerhaft mindestens so hoch ist wie die des Auszahlplans. Leer, wenn das bis 121 nicht eintritt.
+	measure Break-even-Alter =
+			VAR _x = [x Startalter]
+			VAR _z = [z Planende]
+			VAR _rente = [Garantierente]
+			VAR _w = [Rentensteigerung]
+			VAR _rest = [Restkapital]
+			VAR _plan =
+			    ADDCOLUMNS ( FILTER ( ALL ( 'Alter' ), 'Alter'[Alter] >= _x && 'Alter'[Alter] < _z ), "@P", [Auszahlung im Jahr] )
+			VAR _vergleich =
+			    ADDCOLUMNS (
+			        FILTER ( ALL ( 'Alter' ), 'Alter'[Alter] > _x ),
+			        "@D",
+			            VAR _a = 'Alter'[Alter]
+			            VAR _t = _a - _x
+			            RETURN
+			                12 * _rente * IF ( _w = 0, _t, DIVIDE ( POWER ( 1 + _w, _t ) - 1, _w ) )
+			                    - SUMX ( FILTER ( _plan, 'Alter'[Alter] < _a ), [@P] )
+			                    - IF ( _a >= _z, _rest, 0 )
+			    )
+			VAR _letztes = MAXX ( FILTER ( _vergleich, [@D] < -0.005 ), 'Alter'[Alter] )
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( _letztes ), _x + 1, _letztes = 121, BLANK (), _letztes + 1 )
+		formatString: 0
+		displayFolder: 5 Nominaler Vergleich
+		lineageTag: 3a4d2c9d-f253-4b40-b729-cff0a2d6ac10
+
+	/// Erster Geburtstag mit höherer Rentensumme, auch wenn der Vorsprung später wieder verloren geht. Nur zur Einordnung.
+	measure 'Break-even erstmals' =
+			VAR _x = [x Startalter]
+			VAR _z = [z Planende]
+			VAR _rente = [Garantierente]
+			VAR _w = [Rentensteigerung]
+			VAR _rest = [Restkapital]
+			VAR _plan =
+			    ADDCOLUMNS ( FILTER ( ALL ( 'Alter' ), 'Alter'[Alter] >= _x && 'Alter'[Alter] < _z ), "@P", [Auszahlung im Jahr] )
+			VAR _vergleich =
+			    ADDCOLUMNS (
+			        FILTER ( ALL ( 'Alter' ), 'Alter'[Alter] > _x ),
+			        "@D",
+			            VAR _a = 'Alter'[Alter]
+			            VAR _t = _a - _x
+			            RETURN
+			                12 * _rente * IF ( _w = 0, _t, DIVIDE ( POWER ( 1 + _w, _t ) - 1, _w ) )
+			                    - SUMX ( FILTER ( _plan, 'Alter'[Alter] < _a ), [@P] )
+			                    - IF ( _a >= _z, _rest, 0 )
+			    )
+			RETURN
+			    MINX ( FILTER ( _vergleich, [@D] >= -0.005 ), 'Alter'[Alter] )
+		formatString: 0
+		displayFolder: 5 Nominaler Vergleich
+		lineageTag: f8e6bb33-40fb-4219-9e21-19d223b445c6
+
+	/// Break-even-Alter, wenn nur die garantierte Rente gezahlt wird.
+	measure 'Break-even nur Garantie' = CALCULATE ( [Break-even-Alter], 'P Verzinsung Rente'[Verzinsung Rente] = 0.01 )
+		formatString: 0
+		displayFolder: 5 Nominaler Vergleich
+		lineageTag: d41426bf-0a3e-4dc8-a863-92f1dc9ea0ad
+
+	/// Erwarteter Barwert der Raten und des Restkapitals, die die Person selbst erhält.
+	measure 'BW Plan zu Lebzeiten' =
+			VAR _x = [x Startalter]
+			VAR _z = [z Planende]
+			VAR _v = 1 / ( 1 + [d Diskontzins] )
+			VAR _raten =
+			    SUMX (
+			        FILTER ( ALL ( 'Alter' ), 'Alter'[Alter] >= _x && 'Alter'[Alter] < _z ),
+			        VAR _t = 'Alter'[Alter] - _x
+			        VAR _p = [S]
+			        VAR _q = [q]
+			        VAR _r = [Rendite im Jahr]
+			        VAR _rate = [Monatsrate]
+			        VAR _depot = [Depot rechnerisch]
+			        VAR _u = POWER ( 1 + _r, 1 / 12 )
+			        RETURN
+			            POWER ( _v, _t ) * _p
+			                * SUMX (
+			                    GENERATESERIES ( 0, 11, 1 ),
+			                    VAR _k = [Value]
+			                    RETURN
+			                        POWER ( _v, _k / 12 ) * ( 1 - _k / 12 * _q ) * MAX ( 0, MIN ( _rate, _depot * POWER ( _u, _k ) - _rate * IF ( _r = 0, _k, DIVIDE ( _u * ( POWER ( _u, _k ) - 1 ), _u - 1 ) ) ) )
+			                )
+			    )
+			RETURN
+			    _raten + POWER ( _v, _z - _x ) * CALCULATE ( [S], 'Alter'[Alter] = _z ) * [Restkapital]
+		formatString: #,0\ "€"
+		displayFolder: 6 Erwartete Barwerte
+		lineageTag: abe42608-7abf-4e17-aca1-637b3a800e22
+
+	/// Erwarteter Barwert des Depots, das bei Tod vor dem Planende vererbt wird. Auszahlung am Ende des Sterbemonats.
+	measure 'BW Plan Nachlass' =
+			VAR _x = [x Startalter]
+			VAR _z = [z Planende]
+			VAR _v = 1 / ( 1 + [d Diskontzins] )
+			RETURN
+			    SUMX (
+			        FILTER ( ALL ( 'Alter' ), 'Alter'[Alter] >= _x && 'Alter'[Alter] < _z ),
+			        VAR _t = 'Alter'[Alter] - _x
+			        VAR _p = [S]
+			        VAR _q = [q]
+			        VAR _r = [Rendite im Jahr]
+			        VAR _rate = [Monatsrate]
+			        VAR _depot = [Depot rechnerisch]
+			        VAR _u = POWER ( 1 + _r, 1 / 12 )
+			        RETURN
+			            POWER ( _v, _t ) * _p * _q / 12
+			                * SUMX (
+			                    GENERATESERIES ( 1, 12, 1 ),
+			                    VAR _k = [Value]
+			                    RETURN
+			                        POWER ( _v, _k / 12 ) * MAX ( 0, _depot * POWER ( _u, _k ) - _rate * IF ( _r = 0, _k, DIVIDE ( _u * ( POWER ( _u, _k ) - 1 ), _u - 1 ) ) )
+			                )
+			    )
+		formatString: #,0\ "€"
+		displayFolder: 6 Erwartete Barwerte
+		lineageTag: d6745db4-d297-48f0-9760-aa94f77303bb
+
+	/// Erwarteter Barwert der Renten einschließlich angenommener Zinsüberschüsse, ohne Risikoüberschüsse.
+	measure 'BW Rente zu Lebzeiten' =
+			VAR _x = [x Startalter]
+			VAR _z = [z Planende]
+			VAR _v = 1 / ( 1 + [d Diskontzins] )
+			VAR _w = [Rentensteigerung]
+			VAR _sa = SUMX ( GENERATESERIES ( 0, 11, 1 ), POWER ( _v, [Value] / 12 ) )
+			VAR _sb = SUMX ( GENERATESERIES ( 0, 11, 1 ), [Value] / 12 * POWER ( _v, [Value] / 12 ) )
+			RETURN
+			    [Garantierente]
+			        * SUMX (
+			            FILTER ( ALL ( 'Alter' ), 'Alter'[Alter] >= _x ),
+			            VAR _t = 'Alter'[Alter] - _x
+			            RETURN
+			                POWER ( _v * ( 1 + _w ), _t ) * [S] * ( _sa - [q] * _sb )
+			        )
+		formatString: #,0\ "€"
+		displayFolder: 6 Erwartete Barwerte
+		lineageTag: bee26042-3adb-4629-8c6c-c7b16d7a04f2
+
+	/// Erwarteter Barwert der Renten, die in der Garantiezeit an Hinterbliebene gehen.
+	measure 'BW Rente Nachlass' =
+			VAR _x = [x Startalter]
+			VAR _z = [z Planende]
+			VAR _v = 1 / ( 1 + [d Diskontzins] )
+			VAR _w = [Rentensteigerung]
+			VAR _g = [g Garantiezeit]
+			VAR _sa = SUMX ( GENERATESERIES ( 0, 11, 1 ), POWER ( _v, [Value] / 12 ) )
+			VAR _sb = SUMX ( GENERATESERIES ( 0, 11, 1 ), [Value] / 12 * POWER ( _v, [Value] / 12 ) )
+			RETURN
+			    [Garantierente]
+			        * SUMX (
+			            FILTER ( ALL ( 'Alter' ), 'Alter'[Alter] >= _x && 'Alter'[Alter] < _x + _g ),
+			            VAR _t = 'Alter'[Alter] - _x
+			            RETURN
+			                POWER ( _v * ( 1 + _w ), _t ) * ( _sa - [S] * ( _sa - [q] * _sb ) )
+			        ) + 0
+		formatString: #,0\ "€"
+		displayFolder: 6 Erwartete Barwerte
+		lineageTag: 7abbdc0a-7e9e-4c22-8e45-2a5a2b051ba5
+
+	/// Für das Diagramm: Barwert der Leistungen zu Lebzeiten je Auszahlungsform und Geschlecht.
+	measure 'BW zu Lebzeiten' =
+			VAR _form = SELECTEDVALUE ( Barwertvergleich[Form] )
+			VAR _g = SELECTEDVALUE ( Barwertvergleich[Gruppe] )
+			RETURN
+			    CALCULATE ( IF ( _form = "Auszahlplan", [BW Plan zu Lebzeiten], [BW Rente zu Lebzeiten] ), 'Geschlecht'[Geschlecht] = _g )
+		formatString: #,0\ "€"
+		displayFolder: 6 Erwartete Barwerte
+		lineageTag: e472caaf-83d0-4b18-b99c-45c78c2df460
+
+	/// Für das Diagramm: Barwert der Leistungen an Hinterbliebene je Auszahlungsform und Geschlecht.
+	measure 'BW Nachlass' =
+			VAR _form = SELECTEDVALUE ( Barwertvergleich[Form] )
+			VAR _g = SELECTEDVALUE ( Barwertvergleich[Gruppe] )
+			RETURN
+			    CALCULATE ( IF ( _form = "Auszahlplan", [BW Plan Nachlass], [BW Rente Nachlass] ), 'Geschlecht'[Geschlecht] = _g )
+		formatString: #,0\ "€"
+		displayFolder: 6 Erwartete Barwerte
+		lineageTag: ecef6f08-36b0-4d0f-a88a-e29018cbac53
+
+	/// Monatsrate des Auszahlplans in heutiger Kaufkraft.
+	measure 'Zahlung Plan real' =
+			VAR _t = MAX ( 'Alter'[Alter] ) - [x Startalter]
+			RETURN
+			    IF ( _t >= 0, [Zahlung Plan] / POWER ( 1 + [Inflationsrate], _t ) )
+		formatString: #,0.00\ "€"
+		displayFolder: 7 Reale Werte
+		lineageTag: 5fa0a9d5-7fba-46ee-8739-720173875d58
+
+	/// Garantierte Rente in heutiger Kaufkraft.
+	measure 'Rente garantiert real' =
+			VAR _t = MAX ( 'Alter'[Alter] ) - [x Startalter]
+			RETURN
+			    IF ( _t >= 0, [Rente garantiert] / POWER ( 1 + [Inflationsrate], _t ) )
+		formatString: #,0.00\ "€"
+		displayFolder: 7 Reale Werte
+		lineageTag: d8f9da0f-0aeb-4b14-bb1f-7b8a4a0f12e1
+
+	/// Rente einschließlich Überschüssen in heutiger Kaufkraft.
+	measure 'Rente mit Überschüssen real' =
+			VAR _t = MAX ( 'Alter'[Alter] ) - [x Startalter]
+			RETURN
+			    IF ( _t >= 0, [Rente mit Überschüssen] / POWER ( 1 + [Inflationsrate], _t ) )
+		formatString: #,0.00\ "€"
+		displayFolder: 7 Reale Werte
+		lineageTag: c4910a75-b916-47eb-b677-2b8fc6bb1344
+
+	/// Anteil der Frauen, die das Planende erreichen.
+	measure 'Lebt noch Frauen' =
+			VAR _a = [z Planende]
+			RETURN
+			    CALCULATE ( [S Frau], 'Alter'[Alter] = _a )
+		formatString: 0\ %
+		displayFolder: 8 LinkedIn
+		lineageTag: 96db0af9-ad61-4c22-ab72-955c445a0606
+
+	/// Anteil der Männer, die das Planende erreichen.
+	measure 'Lebt noch Männer' =
+			VAR _a = [z Planende]
+			RETURN
+			    CALCULATE ( [S Mann], 'Alter'[Alter] = _a )
+		formatString: 0\ %
+		displayFolder: 8 LinkedIn
+		lineageTag: 403ac6f3-08a8-4bca-88eb-b0df168d5ab5
+
+	/// Anteil der Paare, bei denen am Planende mindestens eine Person lebt.
+	measure 'Lebt noch Paare' =
+			VAR _a = [z Planende]
+			RETURN
+			    CALCULATE ( [S Paar], 'Alter'[Alter] = _a )
+		formatString: 0\ %
+		displayFolder: 8 LinkedIn
+		lineageTag: 8d6d9beb-1c4b-4446-8ead-ab597ff926de
+
+	/// Erste Monatsrate des Auszahlplans.
+	measure 'Rate Plan Start' =
+			VAR _a = [x Startalter]
+			RETURN
+			    CALCULATE ( [Monatsrate], 'Alter'[Alter] = _a )
+		formatString: #,0\ "€"
+		displayFolder: 8 LinkedIn
+		lineageTag: b0dbbcee-a9f9-485a-9655-6722e032d7ee
+
+	/// Kaufkraft der Garantierente am Planende in heutigen Euro.
+	measure 'Garantierente real Planende' =
+			VAR _a = [z Planende]
+			RETURN
+			    CALCULATE ( [Rente garantiert real], 'Alter'[Alter] = _a )
+		formatString: #,0\ "€"
+		displayFolder: 8 LinkedIn
+		lineageTag: 68b64b37-2eef-4ddc-99ad-99a510955809
+
+	/// Anteil der Frauen, die das Break-even-Alter erreichen.
+	measure 'Break-even Frauen' =
+			VAR _a = [Break-even-Alter]
+			RETURN
+			    CALCULATE ( [S Frau], 'Alter'[Alter] = _a )
+		formatString: 0\ %
+		displayFolder: 8 LinkedIn
+		lineageTag: 2783ca3b-c7a2-4ff4-a33b-0762d5996f8a
+
+	/// Niedrigster Wert der Matrix: 1,0 % im Plan, 4,0 % in der Rente.
+	measure 'Break-even früh' = CALCULATE ( [Break-even-Alter], 'P Rendite Plan'[Rendite Plan] = 0.01, 'P Verzinsung Rente'[Verzinsung Rente] = 0.04 )
+		formatString: 0
+		displayFolder: 8 LinkedIn
+		lineageTag: d3366a6a-ed25-41b2-8a9f-002092ab8444
+
+	/// Höchster Wert der Matrix: 5,5 % im Plan, nur Garantierente.
+	measure 'Break-even spät' = CALCULATE ( [Break-even-Alter], 'P Rendite Plan'[Rendite Plan] = 0.055, 'P Verzinsung Rente'[Verzinsung Rente] = 0.01 )
+		formatString: 0
+		displayFolder: 8 LinkedIn
+		lineageTag: a7c4cdc5-3f6c-49c6-8a65-6b2f1243f1be
+
+	/// Erwarteter Barwert der Renten in Prozent des Kapitals, Frauen.
+	measure 'Barwertquote Frauen' = DIVIDE ( CALCULATE ( [BW Rente zu Lebzeiten], 'Geschlecht'[Geschlecht] = "Frau" ), [K Kapital] )
+		formatString: 0\ %
+		displayFolder: 8 LinkedIn
+		lineageTag: c64627c2-f3a9-42f6-936b-f110b36b9c81
+
+	/// Erwarteter Barwert der Renten in Prozent des Kapitals, Männer.
+	measure 'Barwertquote Männer' = DIVIDE ( CALCULATE ( [BW Rente zu Lebzeiten], 'Geschlecht'[Geschlecht] = "Mann" ), [K Kapital] )
+		formatString: 0\ %
+		displayFolder: 8 LinkedIn
+		lineageTag: 547c3220-2ae1-4bcf-a653-614a345db700
+
+	/// Wie oben, aber mit der niedrigeren Sterblichkeit von Rentenversicherten (DAV 2004 R 2. Ordnung), je zur Hälfte Frauen und Männer.
+	measure 'Barwertquote Versicherte' = CALCULATE ( ( [Barwertquote Frauen] + [Barwertquote Männer] ) / 2, 'P Sterblichkeit'[Sterblichkeit] = "DAV 2. Ordnung" )
+		formatString: 0\ %
+		displayFolder: 8 LinkedIn
+		lineageTag: d9dbc49f-0fef-4c16-b44a-bd8ab6207150
+
+	/// Garantierente im Vergleichsfall der Stiftung Warentest: 66 Jahre, 10 Jahre Garantiezeit.
+	measure 'Garantierente Marktvergleich' = CALCULATE ( [Garantierente], 'P Startalter'[Startalter] = 66, 'P Garantiezeit'[Garantiezeit] = 10 )
+		formatString: #,0\ "€"
+		displayFolder: 8 LinkedIn
+		lineageTag: 6e64d7a9-eacf-4ecf-99d1-db7a4fc6c619
+
+	/// Zeichnet 100 Punkte als SVG. Orange: Frauen, die das Planende erreichen.
+	measure Punktebild =
+			VAR _n = ROUND ( 100 * [Lebt noch Frauen], 0 )
+			VAR _kreise =
+			    CONCATENATEX (
+			        GENERATESERIES ( 0, 99, 1 ),
+			        "<circle cx='" & 45 + MOD ( [Value], 10 ) * 85 & "' cy='" & 45 + INT ( DIVIDE ( [Value], 10 ) ) * 85 & "' r='33' fill='" & IF ( [Value] < _n, "%23D95A23", "%2343808B" ) & "'/>",
+			        "",
+			        [Value], ASC
+			    )
+			RETURN
+			    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 856 856'>" & _kreise & "</svg>"
+		displayFolder: 8 LinkedIn
+		lineageTag: a5bf8ee8-69b6-4a80-9ca1-d695b12242e1
+		dataCategory: ImageUrl
+
+	/// Zeichnet das Break-even-Alter für zwölf Kombinationen der Verzinsung.
+	measure Matrixbild =
+			VAR _zellen =
+			    CONCATENATEX (
+			        GENERATESERIES ( 0, 11, 1 ),
+			        VAR _zeile = INT ( DIVIDE ( [Value], 3 ) )
+			        VAR _spalte = MOD ( [Value], 3 )
+			        VAR _p = SWITCH ( _zeile, 0, 0.01, 1, 0.025, 2, 0.04, 0.055 )
+			        VAR _r = SWITCH ( _spalte, 0, 0.01, 1, 0.025, 0.04 )
+			        VAR _b = CALCULATE ( [Break-even-Alter], 'P Rendite Plan'[Rendite Plan] = _p, 'P Verzinsung Rente'[Verzinsung Rente] = _r )
+			        VAR _x = 220 + _spalte * 235
+			        VAR _y = 110 + _zeile * 125
+			        VAR _farbe = IF ( _b <= 90, "%23197278", IF ( _b <= 96, "%23BFE3DB", "%23D95A23" ) )
+			        VAR _schrift = IF ( _b <= 90, "white", IF ( _b <= 96, "%2312263A", "white" ) )
+			        RETURN
+			            "<rect x='" & _x & "' y='" & _y & "' width='223' height='113' rx='14' fill='" & _farbe & "'/><text x='" & _x + 111 & "' y='" & _y + 74 & "' font-size='50' font-weight='700' text-anchor='middle' fill='" & _schrift & "'>" & _b & "</text>",
+			        "",
+			        [Value], ASC
+			    )
+			RETURN
+			    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 920 605' font-family='Segoe UI, Arial, sans-serif'><g font-size='27' fill='%2343566A'><text x='560' y='30' text-anchor='middle'>Verzinsung der Leibrente</text><text x='0' y='88'>Rendite Plan</text><text x='331' y='88' text-anchor='middle'>1,0 %25 (Garantie)</text><text x='566' y='88' text-anchor='middle'>2,5 %25</text><text x='801' y='88' text-anchor='middle'>4,0 %25</text><text x='180' y='176' text-anchor='end'>1,0 %25</text><text x='180' y='301' text-anchor='end'>2,5 %25</text><text x='180' y='426' text-anchor='end'>4,0 %25</text><text x='180' y='551' text-anchor='end'>5,5 %25</text></g>" & _zellen & "</svg>"
+		displayFolder: 8 LinkedIn
+		lineageTag: 6e4f5856-3d5f-4aca-851e-71abfbf3015a
+		dataCategory: ImageUrl
+
+	/// Formel in TeX-Satz, Zahlen live aus dem Modell. Quelle: Ordner Formeln im Projekt.
+	measure 'Formel 1' =
+			VAR _n1 = FORMAT ( 100 * [Lebt noch Frauen], "0.0", "de-DE" )
+			VAR _ziffern =
+			    CONCATENATEX (
+			        GENERATESERIES ( 1, 1, 1 ),
+			        VAR _i = [Value]
+			        VAR _s = SWITCH ( _i, 1, _n1 )
+			        VAR _x = SWITCH ( _i, 1, 10850 )
+			        VAR _y = SWITCH ( _i, 1, 0 )
+			        RETURN
+			            CONCATENATEX (
+			                GENERATESERIES ( 1, LEN ( _s ), 1 ),
+			                VAR _k = [Value]
+			                VAR _c = MID ( _s, _k, 1 )
+			                VAR _l = LEFT ( _s, _k - 1 )
+			                VAR _punkte = LEN ( _l ) - LEN ( SUBSTITUTE ( SUBSTITUTE ( _l, ".", "" ), ",", "" ) )
+			                RETURN
+			                    "<use href='%23" & SWITCH ( _c, ".", "p", ",", "c", "z" & _c ) & "' x='" & _x + 500 * ( _k - 1 ) - 222 * _punkte & "' y='" & _y & "'/>",
+			                "",
+			                [Value], ASC
+			            ),
+			        "",
+			        [Value], ASC
+			    )
+			VAR _glyphen = "<path id='g0' d='M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z'/><path id='g1' d='M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z'/><path id='g2' d='M23 287Q24 290 25 295T30 317T40 348T55 381T75 411T101 433T134 442Q209 442 230 378L240 387Q302 442 358 442Q423 442 460 395T497 281Q497 173 421 82T249 -10Q227 -10 210 -4Q199 1 187 11T168 28L161 36Q160 35 139 -51T118 -138Q118 -144 126 -145T163 -148H188Q194 -155 194 -157T191 -175Q188 -187 185 -190T172 -194Q170 -194 161 -194T127 -193T65 -192Q-5 -192 -24 -194H-32Q-39 -187 -39 -183Q-37 -156 -26 -148H-6Q28 -147 33 -136Q36 -130 94 103T155 350Q156 355 156 364Q156 405 131 405Q109 405 94 377T71 316T59 280Q57 278 43 278H29Q23 284 23 287ZM178 102Q200 26 252 26Q282 26 310 49T356 107Q374 141 392 215T411 325V331Q411 405 350 405Q339 405 328 402T306 393T286 380T269 365T254 350T243 336T235 326L232 322Q232 321 229 308T218 264T204 212Q178 106 178 102Z'/><path id='g3' d='M42 313Q42 476 123 571T303 666Q372 666 402 630T432 550Q432 525 418 510T379 495Q356 495 341 509T326 548Q326 592 373 601Q351 623 311 626Q240 626 194 566Q147 500 147 364L148 360Q153 366 156 373Q197 433 263 433H267Q313 433 348 414Q372 400 396 374T435 317Q456 268 456 210V192Q456 169 451 149Q440 90 387 34T253 -22Q225 -22 199 -14T143 16T92 75T56 172T42 313ZM257 397Q227 397 205 380T171 335T154 278T148 216Q148 133 160 97T198 39Q222 21 251 21Q302 21 329 59Q342 77 347 104T352 209Q352 289 347 316T329 361Q302 397 257 397Z'/><path id='g4' d='M164 157Q164 133 148 117T109 101H102Q148 22 224 22Q294 22 326 82Q345 115 345 210Q345 313 318 349Q292 382 260 382H254Q176 382 136 314Q132 307 129 306T114 304Q97 304 95 310Q93 314 93 485V614Q93 664 98 664Q100 666 102 666Q103 666 123 658T178 642T253 634Q324 634 389 662Q397 666 402 666Q410 666 410 648V635Q328 538 205 538Q174 538 149 544L139 546V374Q158 388 169 396T205 412T256 420Q337 420 393 355T449 201Q449 109 385 44T229 -22Q148 -22 99 32T50 154Q50 178 61 192T84 210T107 214Q132 214 148 197T164 157Z'/><path id='g5' d='M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z'/><path id='g6' d='M220 812Q220 813 218 819T214 829T208 840T199 853T185 866T166 878T140 887T107 893T66 896H56V950H1221V896H1211Q1080 896 1058 812V-311Q1076 -396 1211 -396H1221V-450H725V-396H735Q864 -396 888 -314Q889 -312 889 -311V896H388V292L389 -311Q405 -396 542 -396H552V-450H56V-396H66Q195 -396 219 -314Q220 -312 220 -311V812Z'/><path id='g7' d='M121 647Q121 657 125 670T137 683Q138 683 209 688T282 694Q294 694 294 686Q294 679 244 477Q194 279 194 272Q213 282 223 291Q247 309 292 354T362 415Q402 442 438 442Q468 442 485 423T503 369Q503 344 496 327T477 302T456 291T438 288Q418 288 406 299T394 328Q394 353 410 369T442 390L458 393Q446 405 434 405H430Q398 402 367 380T294 316T228 255Q230 254 243 252T267 246T293 238T320 224T342 206T359 180T365 147Q365 130 360 106T354 66Q354 26 381 26Q429 26 459 145Q461 153 479 153H483Q499 153 499 144Q499 139 496 130Q455 -11 378 -11Q333 -11 305 15T277 90Q277 108 280 121T283 145Q283 167 269 183T234 206T200 217T182 220H180Q168 178 159 139T145 81T136 44T129 20T122 7T111 -2Q98 -11 83 -11Q66 -11 57 -1T48 16Q48 26 85 176T158 471L195 616Q196 629 188 632T149 637H144Q134 637 131 637T124 640T121 647Z'/><path id='g8' d='M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z'/><path id='g9' d='M352 287Q304 211 232 211Q154 211 104 270T44 396Q42 412 42 436V444Q42 537 111 606Q171 666 243 666Q245 666 249 666T257 665H261Q273 665 286 663T323 651T370 619T413 560Q456 472 456 334Q456 194 396 97Q361 41 312 10T208 -22Q147 -22 108 7T68 93T121 149Q143 149 158 135T173 96Q173 78 164 65T148 49T135 44L131 43Q131 41 138 37T164 27T206 22H212Q272 22 313 86Q352 142 352 280V287ZM244 248Q292 248 321 297T351 430Q351 508 343 542Q341 552 337 562T323 588T293 615T246 625Q208 625 181 598Q160 576 154 546T147 441Q147 358 152 329T172 282Q197 248 244 248Z'/><path id='g10' d='M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z'/><path id='g11' d='M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z'/><path id='g12' d='M33 157Q33 258 109 349T280 441Q340 441 372 389Q373 390 377 395T388 406T404 418Q438 442 450 442Q454 442 457 439T460 434Q460 425 391 149Q320 -135 320 -139Q320 -147 365 -148H390Q396 -156 396 -157T393 -175Q389 -188 383 -194H370Q339 -192 262 -192Q234 -192 211 -192T174 -192T157 -193Q143 -193 143 -185Q143 -182 145 -170Q149 -154 152 -151T172 -148Q220 -148 230 -141Q238 -136 258 -53T279 32Q279 33 272 29Q224 -10 172 -10Q117 -10 75 30T33 157ZM352 326Q329 405 277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q233 26 290 98L298 109L352 326Z'/><path id='g13' d='M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z'/><path id='g14' d='M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z'/><path id='g15' d='M465 605Q428 605 394 614T340 632T319 641Q332 608 332 548Q332 458 293 403T202 347Q145 347 101 402T56 548Q56 637 101 693T202 750Q241 750 272 719Q359 642 464 642Q580 642 650 732Q662 748 668 749Q670 750 673 750Q682 750 688 743T693 726Q178 -47 170 -52Q166 -56 160 -56Q147 -56 142 -45Q137 -36 142 -27Q143 -24 363 304Q469 462 525 546T581 630Q528 605 465 605ZM207 385Q235 385 263 427T292 548Q292 617 267 664T200 712Q193 712 186 709T167 698T147 668T134 615Q132 595 132 548V527Q132 436 165 403Q183 385 203 385H207ZM500 146Q500 234 544 290T647 347Q699 347 737 292T776 146T737 0T646 -56Q590 -56 545 0T500 146ZM651 -18Q679 -18 707 24T736 146Q736 215 711 262T644 309Q637 309 630 306T611 295T591 265T578 212Q577 200 577 146V124Q577 -18 647 -18H651Z'/><path id='z0' d='M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z'/><path id='z1' d='M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z'/><path id='z2' d='M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z'/><path id='z3' d='M127 463Q100 463 85 480T69 524Q69 579 117 622T233 665Q268 665 277 664Q351 652 390 611T430 522Q430 470 396 421T302 350L299 348Q299 347 308 345T337 336T375 315Q457 262 457 175Q457 96 395 37T238 -22Q158 -22 100 21T42 130Q42 158 60 175T105 193Q133 193 151 175T169 130Q169 119 166 110T159 94T148 82T136 74T126 70T118 67L114 66Q165 21 238 21Q293 21 321 74Q338 107 338 175V195Q338 290 274 322Q259 328 213 329L171 330L168 332Q166 335 166 348Q166 366 174 366Q202 366 232 371Q266 376 294 413T322 525V533Q322 590 287 612Q265 626 240 626Q208 626 181 615T143 592T132 580H135Q138 579 143 578T153 573T165 566T175 555T183 540T186 520Q186 498 172 481T127 463Z'/><path id='z4' d='M462 0Q444 3 333 3Q217 3 199 0H190V46H221Q241 46 248 46T265 48T279 53T286 61Q287 63 287 115V165H28V211L179 442Q332 674 334 675Q336 677 355 677H373L379 671V211H471V165H379V114Q379 73 379 66T385 54Q393 47 442 46H471V0H462ZM293 211V545L74 212L183 211H293Z'/><path id='z5' d='M164 157Q164 133 148 117T109 101H102Q148 22 224 22Q294 22 326 82Q345 115 345 210Q345 313 318 349Q292 382 260 382H254Q176 382 136 314Q132 307 129 306T114 304Q97 304 95 310Q93 314 93 485V614Q93 664 98 664Q100 666 102 666Q103 666 123 658T178 642T253 634Q324 634 389 662Q397 666 402 666Q410 666 410 648V635Q328 538 205 538Q174 538 149 544L139 546V374Q158 388 169 396T205 412T256 420Q337 420 393 355T449 201Q449 109 385 44T229 -22Q148 -22 99 32T50 154Q50 178 61 192T84 210T107 214Q132 214 148 197T164 157Z'/><path id='z6' d='M42 313Q42 476 123 571T303 666Q372 666 402 630T432 550Q432 525 418 510T379 495Q356 495 341 509T326 548Q326 592 373 601Q351 623 311 626Q240 626 194 566Q147 500 147 364L148 360Q153 366 156 373Q197 433 263 433H267Q313 433 348 414Q372 400 396 374T435 317Q456 268 456 210V192Q456 169 451 149Q440 90 387 34T253 -22Q225 -22 199 -14T143 16T92 75T56 172T42 313ZM257 397Q227 397 205 380T171 335T154 278T148 216Q148 133 160 97T198 39Q222 21 251 21Q302 21 329 59Q342 77 347 104T352 209Q352 289 347 316T329 361Q302 397 257 397Z'/><path id='z7' d='M55 458Q56 460 72 567L88 674Q88 676 108 676H128V672Q128 662 143 655T195 646T364 644H485V605L417 512Q408 500 387 472T360 435T339 403T319 367T305 330T292 284T284 230T278 162T275 80Q275 66 275 52T274 28V19Q270 2 255 -10T221 -22Q210 -22 200 -19T179 0T168 40Q168 198 265 368Q285 400 349 489L395 552H302Q128 552 119 546Q113 543 108 522T98 479L95 458V455H55V458Z'/><path id='z8' d='M70 417T70 494T124 618T248 666Q319 666 374 624T429 515Q429 485 418 459T392 417T361 389T335 371T324 363L338 354Q352 344 366 334T382 323Q457 264 457 174Q457 95 399 37T249 -22Q159 -22 101 29T43 155Q43 263 172 335L154 348Q133 361 127 368Q70 417 70 494ZM286 386L292 390Q298 394 301 396T311 403T323 413T334 425T345 438T355 454T364 471T369 491T371 513Q371 556 342 586T275 624Q268 625 242 625Q201 625 165 599T128 534Q128 511 141 492T167 463T217 431Q224 426 228 424L286 386ZM250 21Q308 21 350 55T392 137Q392 154 387 169T375 194T353 216T330 234T301 253T274 270Q260 279 244 289T218 306L210 311Q204 311 181 294T133 239T107 157Q107 98 150 60T250 21Z'/><path id='z9' d='M352 287Q304 211 232 211Q154 211 104 270T44 396Q42 412 42 436V444Q42 537 111 606Q171 666 243 666Q245 666 249 666T257 665H261Q273 665 286 663T323 651T370 619T413 560Q456 472 456 334Q456 194 396 97Q361 41 312 10T208 -22Q147 -22 108 7T68 93T121 149Q143 149 158 135T173 96Q173 78 164 65T148 49T135 44L131 43Q131 41 138 37T164 27T206 22H212Q272 22 313 86Q352 142 352 280V287ZM244 248Q292 248 321 297T351 430Q351 508 343 542Q341 552 337 562T323 588T293 615T246 625Q208 625 181 598Q160 576 154 546T147 441Q147 358 152 329T172 282Q197 248 244 248Z'/><path id='p' d='M78 60Q78 84 95 102T138 120Q162 120 180 104T199 61Q199 36 182 18T139 0T96 17T78 60Z'/><path id='c' d='M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z'/>"
+			VAR _formel = "<use href='%23g0' transform='translate(33,-150) scale(0.707)'/><use href='%23g1' transform='translate(386,-150) scale(0.707)'/><use href='%23g2' x='790' y='0'/><use href='%23g3' transform='translate(1326,-150) scale(0.707)'/><use href='%23g4' transform='translate(1680,-150) scale(0.707)'/><use href='%23g5' x='2361' y='0'/><use href='%23g6' x='3417' y='0'/><use href='%23g7' transform='translate(3420,-1108) scale(0.707)'/><use href='%23g5' transform='translate(3788,-1108) scale(0.707)'/><use href='%23g1' transform='translate(4338,-1108) scale(0.707)'/><use href='%23g8' transform='translate(3702,1150) scale(0.707)'/><use href='%23g9' transform='translate(4056,1150) scale(0.707)'/><use href='%23g10' x='4861' y='0'/><use href='%23g8' x='5250' y='0'/><use href='%23g11' x='5973' y='0'/><use href='%23g12' x='6973' y='0'/><use href='%23g3' transform='translate(7452,-150) scale(0.707)'/><use href='%23g4' transform='translate(7805,-150) scale(0.707)'/><use href='%23g13' transform='translate(8159,-150) scale(0.707)'/><use href='%23g7' transform='translate(8709,-150) scale(0.707)'/><use href='%23g14' x='9128' y='0'/><use href='%23g5' x='9794' y='0'/><use href='%23g15' x='12795' y='0'/>"
+			RETURN
+			    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 25000 3060'><defs>" & _glyphen & "</defs><g fill='%2312263A' transform='translate(5686,1758) scale(1,-1)'>" & _formel & _ziffern & "</g></svg>"
+		displayFolder: 8 LinkedIn
+		lineageTag: 50da8a6c-0245-4ec3-80cc-83087fe5a3c3
+		dataCategory: ImageUrl
+
+	/// Formel in TeX-Satz, Zahlen live aus dem Modell. Quelle: Ordner Formeln im Projekt.
+	measure 'Formel 2' =
+			VAR _n1 = FORMAT ( [K Kapital], "#,0", "de-DE" )
+			VAR _n2 = FORMAT ( [ä Unisex], "0.00", "de-DE" )
+			VAR _n3 = FORMAT ( 1 + [Rentenkosten], "0.000", "de-DE" )
+			VAR _n4 = FORMAT ( [Garantierente], "#,0", "de-DE" )
+			VAR _ziffern =
+			    CONCATENATEX (
+			        GENERATESERIES ( 1, 4, 1 ),
+			        VAR _i = [Value]
+			        VAR _s = SWITCH ( _i, 1, _n1, 2, _n2, 3, _n3, 4, _n4 )
+			        VAR _x = SWITCH ( _i, 1, 12139, 2, 13189, 3, 16190, 4, 20021 )
+			        VAR _y = SWITCH ( _i, 1, 676, 2, -686, 3, -686, 4, 0 )
+			        RETURN
+			            CONCATENATEX (
+			                GENERATESERIES ( 1, LEN ( _s ), 1 ),
+			                VAR _k = [Value]
+			                VAR _c = MID ( _s, _k, 1 )
+			                VAR _l = LEFT ( _s, _k - 1 )
+			                VAR _punkte = LEN ( _l ) - LEN ( SUBSTITUTE ( SUBSTITUTE ( _l, ".", "" ), ",", "" ) )
+			                RETURN
+			                    "<use href='%23" & SWITCH ( _c, ".", "p", ",", "c", "z" & _c ) & "' x='" & _x + 500 * ( _k - 1 ) - 222 * _punkte & "' y='" & _y & "'/>",
+			                "",
+			                [Value], ASC
+			            ),
+			        "",
+			        [Value], ASC
+			    )
+			VAR _glyphen = "<path id='g0' d='M230 637Q203 637 198 638T193 649Q193 676 204 682Q206 683 378 683Q550 682 564 680Q620 672 658 652T712 606T733 563T739 529Q739 484 710 445T643 385T576 351T538 338L545 333Q612 295 612 223Q612 212 607 162T602 80V71Q602 53 603 43T614 25T640 16Q668 16 686 38T712 85Q717 99 720 102T735 105Q755 105 755 93Q755 75 731 36Q693 -21 641 -21H632Q571 -21 531 4T487 82Q487 109 502 166T517 239Q517 290 474 313Q459 320 449 321T378 323H309L277 193Q244 61 244 59Q244 55 245 54T252 50T269 48T302 46H333Q339 38 339 37T336 19Q332 6 326 0H311Q275 2 180 2Q146 2 117 2T71 2T50 1Q33 1 33 10Q33 12 36 24Q41 43 46 45Q50 46 61 46H67Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628Q287 635 230 637ZM630 554Q630 586 609 608T523 636Q521 636 500 636T462 637H440Q393 637 386 627Q385 624 352 494T319 361Q319 360 388 360Q466 361 492 367Q556 377 592 426Q608 449 619 486T630 554Z'/><path id='g1' d='M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z'/><path id='g2' d='M285 628Q285 635 228 637Q205 637 198 638T191 647Q191 649 193 661Q199 681 203 682Q205 683 214 683H219Q260 681 355 681Q389 681 418 681T463 682T483 682Q500 682 500 674Q500 669 497 660Q496 658 496 654T495 648T493 644T490 641T486 639T479 638T470 637T456 637Q416 636 405 634T387 623L306 305Q307 305 490 449T678 597Q692 611 692 620Q692 635 667 637Q651 637 651 648Q651 650 654 662T659 677Q662 682 676 682Q680 682 711 681T791 680Q814 680 839 681T869 682Q889 682 889 672Q889 650 881 642Q878 637 862 637Q787 632 726 586Q710 576 656 534T556 455L509 418L518 396Q527 374 546 329T581 244Q656 67 661 61Q663 59 666 57Q680 47 717 46H738Q744 38 744 37T741 19Q737 6 731 0H720Q680 3 625 3Q503 3 488 0H478Q472 6 472 9T474 27Q478 40 480 43T491 46H494Q544 46 544 71Q544 75 517 141T485 216L427 354L359 301L291 248L268 155Q245 63 245 58Q245 51 253 49T303 46H334Q340 37 340 35Q340 19 333 5Q328 0 317 0Q314 0 280 1T180 2Q118 2 85 2T49 1Q31 1 31 11Q31 13 34 25Q38 41 42 43T65 46Q92 46 125 49Q139 52 144 61Q147 65 216 339T285 628Z'/><path id='g3' d='M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z'/><path id='g4' d='M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z'/><path id='g5' d='M78 250Q78 274 95 292T138 310Q162 310 180 294T199 251Q199 226 182 208T139 190T96 207T78 250Z'/><path id='g6' d='M33 157Q33 258 109 349T280 441Q331 441 370 392Q386 422 416 422Q429 422 439 414T449 394Q449 381 412 234T374 68Q374 43 381 35T402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487Q506 153 506 144Q506 138 501 117T481 63T449 13Q436 0 417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157ZM351 328Q351 334 346 350T323 385T277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q217 26 254 59T298 110Q300 114 325 217T351 328Z'/><path id='g7' d='M95 612Q95 633 112 651T153 669T193 652T210 612Q210 588 194 571T152 554L127 560Q95 577 95 612ZM289 611Q289 634 304 649T335 668Q336 668 340 668T346 669Q369 669 386 652T404 612T387 572T346 554Q323 554 306 570T289 611Z'/><path id='g8' d='M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z'/><path id='g9' d='M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z'/><path id='g10' d='M42 313Q42 476 123 571T303 666Q372 666 402 630T432 550Q432 525 418 510T379 495Q356 495 341 509T326 548Q326 592 373 601Q351 623 311 626Q240 626 194 566Q147 500 147 364L148 360Q153 366 156 373Q197 433 263 433H267Q313 433 348 414Q372 400 396 374T435 317Q456 268 456 210V192Q456 169 451 149Q440 90 387 34T253 -22Q225 -22 199 -14T143 16T92 75T56 172T42 313ZM257 397Q227 397 205 380T171 335T154 278T148 216Q148 133 160 97T198 39Q222 21 251 21Q302 21 329 59Q342 77 347 104T352 209Q352 289 347 316T329 361Q302 397 257 397Z'/><path id='g11' d='M164 157Q164 133 148 117T109 101H102Q148 22 224 22Q294 22 326 82Q345 115 345 210Q345 313 318 349Q292 382 260 382H254Q176 382 136 314Q132 307 129 306T114 304Q97 304 95 310Q93 314 93 485V614Q93 664 98 664Q100 666 102 666Q103 666 123 658T178 642T253 634Q324 634 389 662Q397 666 402 666Q410 666 410 648V635Q328 538 205 538Q174 538 149 544L139 546V374Q158 388 169 396T205 412T256 420Q337 420 393 355T449 201Q449 109 385 44T229 -22Q148 -22 99 32T50 154Q50 178 61 192T84 210T107 214Q132 214 148 197T164 157Z'/><path id='g12' d='M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z'/><path id='g13' d='M29 -194Q23 -188 23 -186Q23 -183 102 134T186 465Q208 533 243 584T309 658Q365 705 429 705H431Q493 705 533 667T573 570Q573 465 469 396L482 383Q533 332 533 252Q533 139 448 65T257 -10Q227 -10 203 -2T165 17T143 40T131 59T126 65L62 -188Q60 -194 42 -194H29ZM353 431Q392 431 427 419L432 422Q436 426 439 429T449 439T461 453T472 471T484 495T493 524T501 560Q503 569 503 593Q503 611 502 616Q487 667 426 667Q384 667 347 643T286 582T247 514T224 455Q219 439 186 308T152 168Q151 163 151 147Q151 99 173 68Q204 26 260 26Q302 26 349 51T425 137Q441 171 449 214T457 279Q457 337 422 372Q380 358 347 358H337Q258 358 258 389Q258 396 261 403Q275 431 353 431Z'/><path id='g14' d=''/><path id='g15' d='M128 619Q121 626 117 628T101 631T58 634H25V680H597V676Q599 670 611 560T625 444V440H585V444Q584 447 582 465Q578 500 570 526T553 571T528 601T498 619T457 629T411 633T353 634Q266 634 251 633T233 622Q233 622 233 621Q232 619 232 497V376H286Q359 378 377 385Q413 401 416 469Q416 471 416 473V493H456V213H416V233Q415 268 408 288T383 317T349 328T297 330Q290 330 286 330H232V196V114Q232 57 237 52Q243 47 289 47H340H391Q428 47 452 50T505 62T552 92T584 146Q594 172 599 200T607 247T612 270V273H652V270Q651 267 632 137T610 3V0H25V46H58Q100 47 109 49T128 61V619Z'/><path id='g16' d='M383 58Q327 -10 256 -10H249Q124 -10 105 89Q104 96 103 226Q102 335 102 348T96 369Q86 385 36 385H25V408Q25 431 27 431L38 432Q48 433 67 434T105 436Q122 437 142 438T172 441T184 442H187V261Q188 77 190 64Q193 49 204 40Q224 26 264 26Q290 26 311 35T343 58T363 90T375 120T379 144Q379 145 379 161T380 201T380 248V315Q380 361 370 372T320 385H302V431Q304 431 378 436T457 442H464V264Q464 84 465 81Q468 61 479 55T524 46H542V0Q540 0 467 -5T390 -11H383V58Z'/><path id='g17' d='M36 46H50Q89 46 97 60V68Q97 77 97 91T98 122T98 161T98 203Q98 234 98 269T98 328L97 351Q94 370 83 376T38 385H20V408Q20 431 22 431L32 432Q42 433 60 434T96 436Q112 437 131 438T160 441T171 442H174V373Q213 441 271 441H277Q322 441 343 419T364 373Q364 352 351 337T313 322Q288 322 276 338T263 372Q263 381 265 388T270 400T273 405Q271 407 250 401Q234 393 226 386Q179 341 179 207V154Q179 141 179 127T179 101T180 81T180 66V61Q181 59 183 57T188 54T193 51T200 49T207 48T216 47T225 47T235 46T245 46H276V0H267Q249 3 140 3Q37 3 28 0H20V46H36Z'/><path id='g18' d='M28 214Q28 309 93 378T250 448Q340 448 405 380T471 215Q471 120 407 55T250 -10Q153 -10 91 57T28 214ZM250 30Q372 30 372 193V225V250Q372 272 371 288T364 326T348 362T317 390T268 410Q263 411 252 411Q222 411 195 399Q152 377 139 338T126 246V226Q126 130 145 91Q177 30 250 30Z'/><path id='g19' d='M55 319Q55 360 72 393T114 444T163 472T205 482Q207 482 213 482T223 483Q262 483 296 468T393 413L443 381Q502 346 553 346Q609 346 649 375T694 454Q694 465 698 474T708 483Q722 483 722 452Q722 386 675 338T555 289Q514 289 468 310T388 357T308 404T224 426Q164 426 125 393T83 318Q81 289 69 289Q55 289 55 319ZM55 85Q55 126 72 159T114 210T163 238T205 248Q207 248 213 248T223 249Q262 249 296 234T393 179L443 147Q502 112 553 112Q609 112 649 141T694 220Q694 249 708 249T722 217Q722 153 675 104T555 55Q514 55 468 76T388 123T308 170T224 192Q164 192 125 159T83 84Q80 55 69 55Q55 55 55 85Z'/><path id='z0' d='M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z'/><path id='z1' d='M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z'/><path id='z2' d='M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z'/><path id='z3' d='M127 463Q100 463 85 480T69 524Q69 579 117 622T233 665Q268 665 277 664Q351 652 390 611T430 522Q430 470 396 421T302 350L299 348Q299 347 308 345T337 336T375 315Q457 262 457 175Q457 96 395 37T238 -22Q158 -22 100 21T42 130Q42 158 60 175T105 193Q133 193 151 175T169 130Q169 119 166 110T159 94T148 82T136 74T126 70T118 67L114 66Q165 21 238 21Q293 21 321 74Q338 107 338 175V195Q338 290 274 322Q259 328 213 329L171 330L168 332Q166 335 166 348Q166 366 174 366Q202 366 232 371Q266 376 294 413T322 525V533Q322 590 287 612Q265 626 240 626Q208 626 181 615T143 592T132 580H135Q138 579 143 578T153 573T165 566T175 555T183 540T186 520Q186 498 172 481T127 463Z'/><path id='z4' d='M462 0Q444 3 333 3Q217 3 199 0H190V46H221Q241 46 248 46T265 48T279 53T286 61Q287 63 287 115V165H28V211L179 442Q332 674 334 675Q336 677 355 677H373L379 671V211H471V165H379V114Q379 73 379 66T385 54Q393 47 442 46H471V0H462ZM293 211V545L74 212L183 211H293Z'/><path id='z5' d='M164 157Q164 133 148 117T109 101H102Q148 22 224 22Q294 22 326 82Q345 115 345 210Q345 313 318 349Q292 382 260 382H254Q176 382 136 314Q132 307 129 306T114 304Q97 304 95 310Q93 314 93 485V614Q93 664 98 664Q100 666 102 666Q103 666 123 658T178 642T253 634Q324 634 389 662Q397 666 402 666Q410 666 410 648V635Q328 538 205 538Q174 538 149 544L139 546V374Q158 388 169 396T205 412T256 420Q337 420 393 355T449 201Q449 109 385 44T229 -22Q148 -22 99 32T50 154Q50 178 61 192T84 210T107 214Q132 214 148 197T164 157Z'/><path id='z6' d='M42 313Q42 476 123 571T303 666Q372 666 402 630T432 550Q432 525 418 510T379 495Q356 495 341 509T326 548Q326 592 373 601Q351 623 311 626Q240 626 194 566Q147 500 147 364L148 360Q153 366 156 373Q197 433 263 433H267Q313 433 348 414Q372 400 396 374T435 317Q456 268 456 210V192Q456 169 451 149Q440 90 387 34T253 -22Q225 -22 199 -14T143 16T92 75T56 172T42 313ZM257 397Q227 397 205 380T171 335T154 278T148 216Q148 133 160 97T198 39Q222 21 251 21Q302 21 329 59Q342 77 347 104T352 209Q352 289 347 316T329 361Q302 397 257 397Z'/><path id='z7' d='M55 458Q56 460 72 567L88 674Q88 676 108 676H128V672Q128 662 143 655T195 646T364 644H485V605L417 512Q408 500 387 472T360 435T339 403T319 367T305 330T292 284T284 230T278 162T275 80Q275 66 275 52T274 28V19Q270 2 255 -10T221 -22Q210 -22 200 -19T179 0T168 40Q168 198 265 368Q285 400 349 489L395 552H302Q128 552 119 546Q113 543 108 522T98 479L95 458V455H55V458Z'/><path id='z8' d='M70 417T70 494T124 618T248 666Q319 666 374 624T429 515Q429 485 418 459T392 417T361 389T335 371T324 363L338 354Q352 344 366 334T382 323Q457 264 457 174Q457 95 399 37T249 -22Q159 -22 101 29T43 155Q43 263 172 335L154 348Q133 361 127 368Q70 417 70 494ZM286 386L292 390Q298 394 301 396T311 403T323 413T334 425T345 438T355 454T364 471T369 491T371 513Q371 556 342 586T275 624Q268 625 242 625Q201 625 165 599T128 534Q128 511 141 492T167 463T217 431Q224 426 228 424L286 386ZM250 21Q308 21 350 55T392 137Q392 154 387 169T375 194T353 216T330 234T301 253T274 270Q260 279 244 289T218 306L210 311Q204 311 181 294T133 239T107 157Q107 98 150 60T250 21Z'/><path id='z9' d='M352 287Q304 211 232 211Q154 211 104 270T44 396Q42 412 42 436V444Q42 537 111 606Q171 666 243 666Q245 666 249 666T257 665H261Q273 665 286 663T323 651T370 619T413 560Q456 472 456 334Q456 194 396 97Q361 41 312 10T208 -22Q147 -22 108 7T68 93T121 149Q143 149 158 135T173 96Q173 78 164 65T148 49T135 44L131 43Q131 41 138 37T164 27T206 22H212Q272 22 313 86Q352 142 352 280V287ZM244 248Q292 248 321 297T351 430Q351 508 343 542Q341 552 337 562T323 588T293 615T246 625Q208 625 181 598Q160 576 154 546T147 441Q147 358 152 329T172 282Q197 248 244 248Z'/><path id='p' d='M78 60Q78 84 95 102T138 120Q162 120 180 104T199 61Q199 36 182 18T139 0T96 17T78 60Z'/><path id='c' d='M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z'/>"
+			VAR _formel = "<use href='%23g0' x='0' y='0'/><use href='%23g1' x='1037' y='0'/><use href='%23g2' x='5558' y='676'/><use href='%23g3' x='2313' y='-1021'/><use href='%23g4' x='2813' y='-1021'/><use href='%23g5' x='3535' y='-1021'/><use href='%23g6' x='4035' y='-1021'/><use href='%23g7' x='4050' y='-1028'/><use href='%23g8' transform='translate(4597,-490) scale(0.707)'/><use href='%23g3' transform='translate(4872,-490) scale(0.707)'/><use href='%23g4' transform='translate(5226,-490) scale(0.707)'/><use href='%23g9' transform='translate(5579,-490) scale(0.707)'/><use href='%23g10' transform='translate(4597,-1318) scale(0.707)'/><use href='%23g11' transform='translate(4950,-1318) scale(0.707)'/><use href='%23g5' x='6126' y='-1021'/><use href='%23g8' x='6627' y='-1021'/><use href='%23g3' x='7016' y='-1021'/><use href='%23g12' x='7738' y='-1021'/><use href='%23g13' x='8738' y='-1021'/><use href='%23g9' x='9304' y='-1021'/><rect x='2213' y='220' width='7581' height='60'/><use href='%23g1' x='10191' y='0'/><use href='%23g14' x='15417' y='676'/><use href='%23g15' x='15667' y='676'/><use href='%23g16' x='16348' y='676'/><use href='%23g17' x='16904' y='676'/><use href='%23g18' x='17296' y='676'/><use href='%23g3' x='11467' y='-686'/><use href='%23g4' x='11967' y='-686'/><use href='%23g5' x='12689' y='-686'/><use href='%23g5' x='15689' y='-686'/><rect x='11367' y='220' width='7201' height='60'/><use href='%23g19' x='18965' y='0'/><use href='%23g14' x='21521' y='0'/><use href='%23g15' x='21771' y='0'/><use href='%23g16' x='22452' y='0'/><use href='%23g17' x='23008' y='0'/><use href='%23g18' x='23400' y='0'/>"
+			RETURN
+			    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 25000 3060'><defs>" & _glyphen & "</defs><g fill='white' transform='translate(550,1543) scale(1,-1)'>" & _formel & _ziffern & "</g></svg>"
+		displayFolder: 8 LinkedIn
+		lineageTag: c9f78ece-1d02-4a8c-ac9b-28725a54ba21
+		dataCategory: ImageUrl
+
+	/// Formel in TeX-Satz, Zahlen live aus dem Modell. Quelle: Ordner Formeln im Projekt.
+	measure 'Formel 3' =
+			VAR _n1 = FORMAT ( [Break-even-Alter], "#,0", "de-DE" )
+			VAR _n2 = FORMAT ( [Break-even nur Garantie], "#,0", "de-DE" )
+			VAR _ziffern =
+			    CONCATENATEX (
+			        GENERATESERIES ( 1, 2, 1 ),
+			        VAR _i = [Value]
+			        VAR _s = SWITCH ( _i, 1, _n1, 2, _n2 )
+			        VAR _x = SWITCH ( _i, 1, 19830, 2, 15565 )
+			        VAR _y = SWITCH ( _i, 1, 850, 2, -850 )
+			        RETURN
+			            CONCATENATEX (
+			                GENERATESERIES ( 1, LEN ( _s ), 1 ),
+			                VAR _k = [Value]
+			                VAR _c = MID ( _s, _k, 1 )
+			                VAR _l = LEFT ( _s, _k - 1 )
+			                VAR _punkte = LEN ( _l ) - LEN ( SUBSTITUTE ( SUBSTITUTE ( _l, ".", "" ), ",", "" ) )
+			                RETURN
+			                    "<use href='%23" & SWITCH ( _c, ".", "p", ",", "c", "z" & _c ) & "' x='" & _x + 500 * ( _k - 1 ) - 222 * _punkte & "' y='" & _y & "'/>",
+			                "",
+			                [Value], ASC
+			            ),
+			        "",
+			        [Value], ASC
+			    )
+			VAR _glyphen = "<path id='g0' d='M73 647Q73 657 77 670T89 683Q90 683 161 688T234 694Q246 694 246 685T212 542Q204 508 195 472T180 418L176 399Q176 396 182 402Q231 442 283 442Q345 442 383 396T422 280Q422 169 343 79T173 -11Q123 -11 82 27T40 150V159Q40 180 48 217T97 414Q147 611 147 623T109 637Q104 637 101 637H96Q86 637 83 637T76 640T73 647ZM336 325V331Q336 405 275 405Q258 405 240 397T207 376T181 352T163 330L157 322L136 236Q114 150 114 114Q114 66 138 42Q154 26 178 26Q211 26 245 58Q270 81 285 114T318 219Q336 291 336 325Z'/><path id='g1' d='M229 286Q216 420 216 436Q216 454 240 464Q241 464 245 464T251 465Q263 464 273 456T283 436Q283 419 277 356T270 286L328 328Q384 369 389 372T399 375Q412 375 423 365T435 338Q435 325 425 315Q420 312 357 282T289 250L355 219L425 184Q434 175 434 161Q434 146 425 136T401 125Q393 125 383 131T328 171L270 213Q283 79 283 63Q283 53 276 44T250 35Q231 35 224 44T216 63Q216 80 222 143T229 213L171 171Q115 130 110 127Q106 124 100 124Q87 124 76 134T64 161Q64 166 64 169T67 175T72 181T81 188T94 195T113 204T138 215T170 230T210 250L74 315Q65 324 65 338Q65 353 74 363T98 374Q106 374 116 368T171 328L229 286Z'/><path id='g2' d='M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z'/><path id='g3' d='M41 46H55Q94 46 102 60V68Q102 77 102 91T102 122T103 161T103 203Q103 234 103 269T102 328V351Q99 370 88 376T43 385H25V408Q25 431 27 431L37 432Q47 433 65 434T102 436Q119 437 138 438T167 441T178 442H181V402Q181 364 182 364T187 369T199 384T218 402T247 421T285 437Q305 442 336 442Q351 442 364 440T387 434T406 426T421 417T432 406T441 395T448 384T452 374T455 366L457 361L460 365Q463 369 466 373T475 384T488 397T503 410T523 422T546 432T572 439T603 442Q729 442 740 329Q741 322 741 190V104Q741 66 743 59T754 49Q775 46 803 46H819V0H811L788 1Q764 2 737 2T699 3Q596 3 587 0H579V46H595Q656 46 656 62Q657 64 657 200Q656 335 655 343Q649 371 635 385T611 402T585 404Q540 404 506 370Q479 343 472 315T464 232V168V108Q464 78 465 68T468 55T477 49Q498 46 526 46H542V0H534L510 1Q487 2 460 2T422 3Q319 3 310 0H302V46H318Q379 46 379 62Q380 64 380 200Q379 335 378 343Q372 371 358 385T334 402T308 404Q263 404 229 370Q202 343 195 315T187 232V168V108Q187 78 188 68T191 55T200 49Q221 46 249 46H265V0H257L234 1Q210 2 183 2T145 3Q42 3 33 0H25V46H41Z'/><path id='g4' d='M69 609Q69 637 87 653T131 669Q154 667 171 652T188 609Q188 579 171 564T129 549Q104 549 87 564T69 609ZM247 0Q232 3 143 3Q132 3 106 3T56 1L34 0H26V46H42Q70 46 91 49Q100 53 102 60T104 102V205V293Q104 345 102 359T88 378Q74 385 41 385H30V408Q30 431 32 431L42 432Q52 433 70 434T106 436Q123 437 142 438T171 441T182 442H185V62Q190 52 197 50T232 46H255V0H247Z'/><path id='g5' d='M41 46H55Q94 46 102 60V68Q102 77 102 91T102 122T103 161T103 203Q103 234 103 269T102 328V351Q99 370 88 376T43 385H25V408Q25 431 27 431L37 432Q47 433 65 434T102 436Q119 437 138 438T167 441T178 442H181V402Q181 364 182 364T187 369T199 384T218 402T247 421T285 437Q305 442 336 442Q450 438 463 329Q464 322 464 190V104Q464 66 466 59T477 49Q498 46 526 46H542V0H534L510 1Q487 2 460 2T422 3Q319 3 310 0H302V46H318Q379 46 379 62Q380 64 380 200Q379 335 378 343Q372 371 358 385T334 402T308 404Q263 404 229 370Q202 343 195 315T187 232V168V108Q187 78 188 68T191 55T200 49Q221 46 249 46H265V0H257L234 1Q210 2 183 2T145 3Q42 3 33 0H25V46H41Z'/><path id='g6' d='M434 -231Q434 -244 428 -250H410Q281 -250 230 -184Q225 -177 222 -172T217 -161T213 -148T211 -133T210 -111T209 -84T209 -47T209 0Q209 21 209 53Q208 142 204 153Q203 154 203 155Q189 191 153 211T82 231Q71 231 68 234T65 250T68 266T82 269Q116 269 152 289T203 345Q208 356 208 377T209 529V579Q209 634 215 656T244 698Q270 724 324 740Q361 748 377 749Q379 749 390 749T408 750H428Q434 744 434 732Q434 719 431 716Q429 713 415 713Q362 710 332 689T296 647Q291 634 291 499V417Q291 370 288 353T271 314Q240 271 184 255L170 250L184 245Q202 239 220 230T262 196T290 137Q291 131 291 1Q291 -134 296 -147Q306 -174 339 -192T415 -213Q429 -213 431 -216Q434 -219 434 -231Z'/><path id='g7' d='M33 157Q33 258 109 349T280 441Q331 441 370 392Q386 422 416 422Q429 422 439 414T449 394Q449 381 412 234T374 68Q374 43 381 35T402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487Q506 153 506 144Q506 138 501 117T481 63T449 13Q436 0 417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157ZM351 328Q351 334 346 350T323 385T277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q217 26 254 59T298 110Q300 114 325 217T351 328Z'/><path id='g8' d='M84 520Q84 528 88 533T96 539L99 540Q106 540 253 471T544 334L687 265Q694 260 694 250T687 235Q685 233 395 96L107 -40H101Q83 -38 83 -20Q83 -19 83 -17Q82 -10 98 -1Q117 9 248 71Q326 108 378 132L626 250L378 368Q90 504 86 509Q84 513 84 520Z'/><path id='g9' d='M42 313Q42 476 123 571T303 666Q372 666 402 630T432 550Q432 525 418 510T379 495Q356 495 341 509T326 548Q326 592 373 601Q351 623 311 626Q240 626 194 566Q147 500 147 364L148 360Q153 366 156 373Q197 433 263 433H267Q313 433 348 414Q372 400 396 374T435 317Q456 268 456 210V192Q456 169 451 149Q440 90 387 34T253 -22Q225 -22 199 -14T143 16T92 75T56 172T42 313ZM257 397Q227 397 205 380T171 335T154 278T148 216Q148 133 160 97T198 39Q222 21 251 21Q302 21 329 59Q342 77 347 104T352 209Q352 289 347 316T329 361Q302 397 257 397Z'/><path id='g10' d='M164 157Q164 133 148 117T109 101H102Q148 22 224 22Q294 22 326 82Q345 115 345 210Q345 313 318 349Q292 382 260 382H254Q176 382 136 314Q132 307 129 306T114 304Q97 304 95 310Q93 314 93 485V614Q93 664 98 664Q100 666 102 666Q103 666 123 658T178 642T253 634Q324 634 389 662Q397 666 402 666Q410 666 410 648V635Q328 538 205 538Q174 538 149 544L139 546V374Q158 388 169 396T205 412T256 420Q337 420 393 355T449 201Q449 109 385 44T229 -22Q148 -22 99 32T50 154Q50 178 61 192T84 210T107 214Q132 214 148 197T164 157Z'/><path id='g11' d='M78 370Q78 394 95 412T138 430Q162 430 180 414T199 371Q199 346 182 328T139 310T96 327T78 370ZM78 60Q78 84 95 102T138 120Q162 120 180 104T199 61Q199 36 182 18T139 0T96 17T78 60Z'/><path id='g12' d=''/><path id='g13' d='M308 24Q367 24 416 76T466 197Q466 260 414 284Q308 311 278 321T236 341Q176 383 176 462Q176 523 208 573T273 648Q302 673 343 688T407 704H418H425Q521 704 564 640Q565 640 577 653T603 682T623 704Q624 704 627 704T632 705Q645 705 645 698T617 577T585 459T569 456Q549 456 549 465Q549 471 550 475Q550 478 551 494T553 520Q553 554 544 579T526 616T501 641Q465 662 419 662Q362 662 313 616T263 510Q263 480 278 458T319 427Q323 425 389 408T456 390Q490 379 522 342T554 242Q554 216 546 186Q541 164 528 137T492 78T426 18T332 -20Q320 -22 298 -22Q199 -22 144 33L134 44L106 13Q83 -14 78 -18T65 -22Q52 -22 52 -14Q52 -11 110 221Q112 227 130 227H143Q149 221 149 216Q149 214 148 207T144 186T142 153Q144 114 160 87T203 47T255 29T308 24Z'/><path id='g14' d='M230 637Q203 637 198 638T193 649Q193 676 204 682Q206 683 378 683Q550 682 564 680Q620 672 658 652T712 606T733 563T739 529Q739 484 710 445T643 385T576 351T538 338L545 333Q612 295 612 223Q612 212 607 162T602 80V71Q602 53 603 43T614 25T640 16Q668 16 686 38T712 85Q717 99 720 102T735 105Q755 105 755 93Q755 75 731 36Q693 -21 641 -21H632Q571 -21 531 4T487 82Q487 109 502 166T517 239Q517 290 474 313Q459 320 449 321T378 323H309L277 193Q244 61 244 59Q244 55 245 54T252 50T269 48T302 46H333Q339 38 339 37T336 19Q332 6 326 0H311Q275 2 180 2Q146 2 117 2T71 2T50 1Q33 1 33 10Q33 12 36 24Q41 43 46 45Q50 46 61 46H67Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628Q287 635 230 637ZM630 554Q630 586 609 608T523 636Q521 636 500 636T462 637H440Q393 637 386 627Q385 624 352 494T319 361Q319 360 388 360Q466 361 492 367Q556 377 592 426Q608 449 619 486T630 554Z'/><path id='g15' d='M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z'/><path id='g16' d='M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z'/><path id='g17' d='M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z'/><path id='g18' d='M83 616Q83 624 89 630T99 636Q107 636 253 568T543 431T687 361Q694 356 694 346T687 331Q685 329 395 192L107 56H101Q83 58 83 76Q83 77 83 79Q82 86 98 95Q117 105 248 167Q326 204 378 228L626 346L360 472Q291 505 200 548Q112 589 98 597T83 616ZM84 -118Q84 -108 99 -98H678Q694 -104 694 -118Q694 -130 679 -138H98Q84 -131 84 -118Z'/><path id='g19' d='M287 628Q287 635 230 637Q206 637 199 638T192 648Q192 649 194 659Q200 679 203 681T397 683Q587 682 600 680Q664 669 707 631T751 530Q751 453 685 389Q616 321 507 303Q500 302 402 301H307L277 182Q247 66 247 59Q247 55 248 54T255 50T272 48T305 46H336Q342 37 342 35Q342 19 335 5Q330 0 319 0Q316 0 282 1T182 2Q120 2 87 2T51 1Q33 1 33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM645 554Q645 567 643 575T634 597T609 619T560 635Q553 636 480 637Q463 637 445 637T416 636T404 636Q391 635 386 627Q384 621 367 550T332 412T314 344Q314 342 395 342H407H430Q542 342 590 392Q617 419 631 471T645 554Z'/><path id='g20' d='M0 673Q0 684 7 689T20 694Q32 694 38 680T82 567L126 451H430L473 566Q483 593 494 622T512 668T519 685Q524 694 538 694Q556 692 556 674Q556 670 426 329T293 -15Q288 -22 278 -22T263 -15Q260 -11 131 328T0 673ZM414 410Q414 411 278 411T142 410L278 55L414 410Z'/><path id='g21' d='M65 731Q65 745 68 747T88 750Q171 750 216 725T279 670Q288 649 289 635T291 501Q292 362 293 357Q306 312 345 291T417 269Q428 269 431 266T434 250T431 234T417 231Q380 231 345 210T298 157Q293 143 292 121T291 -28V-79Q291 -134 285 -156T256 -198Q202 -250 89 -250Q71 -250 68 -247T65 -230Q65 -224 65 -223T66 -218T69 -214T77 -213Q91 -213 108 -210T146 -200T183 -177T207 -139Q208 -134 209 3L210 139Q223 196 280 230Q315 247 330 250Q305 257 280 270Q225 304 212 352L210 362L209 498Q208 635 207 640Q195 680 154 696T77 713Q68 713 67 716T65 731Z'/><path id='g22' d='M383 58Q327 -10 256 -10H249Q124 -10 105 89Q104 96 103 226Q102 335 102 348T96 369Q86 385 36 385H25V408Q25 431 27 431L38 432Q48 433 67 434T105 436Q122 437 142 438T172 441T184 442H187V261Q188 77 190 64Q193 49 204 40Q224 26 264 26Q290 26 311 35T343 58T363 90T375 120T379 144Q379 145 379 161T380 201T380 248V315Q380 361 370 372T320 385H302V431Q304 431 378 436T457 442H464V264Q464 84 465 81Q468 61 479 55T524 46H542V0Q540 0 467 -5T390 -11H383V58Z'/><path id='g23' d='M36 46H50Q89 46 97 60V68Q97 77 97 91T98 122T98 161T98 203Q98 234 98 269T98 328L97 351Q94 370 83 376T38 385H20V408Q20 431 22 431L32 432Q42 433 60 434T96 436Q112 437 131 438T160 441T171 442H174V373Q213 441 271 441H277Q322 441 343 419T364 373Q364 352 351 337T313 322Q288 322 276 338T263 372Q263 381 265 388T270 400T273 405Q271 407 250 401Q234 393 226 386Q179 341 179 207V154Q179 141 179 127T179 101T180 81T180 66V61Q181 59 183 57T188 54T193 51T200 49T207 48T216 47T225 47T235 46T245 46H276V0H267Q249 3 140 3Q37 3 28 0H20V46H36Z'/><path id='g24' d=''/><path id='g25' d='M56 342Q56 428 89 500T174 615T283 681T391 705Q394 705 400 705T408 704Q499 704 569 636L582 624L612 663Q639 700 643 704Q644 704 647 704T653 705H657Q660 705 666 699V419L660 413H626Q620 419 619 430Q610 512 571 572T476 651Q457 658 426 658Q401 658 376 654T316 633T254 592T205 519T177 411Q173 369 173 335Q173 259 192 201T238 111T302 58T370 31T431 24Q478 24 513 45T559 100Q562 110 562 160V212Q561 213 557 216T551 220T542 223T526 225T502 226T463 227H437V273H449L609 270Q715 270 727 273H735V227H721Q674 227 668 215Q666 211 666 108V6Q660 0 657 0Q653 0 639 10Q617 25 600 42L587 54Q571 27 524 3T406 -22Q317 -22 238 22T108 151T56 342Z'/><path id='g26' d='M137 305T115 305T78 320T63 359Q63 394 97 421T218 448Q291 448 336 416T396 340Q401 326 401 309T402 194V124Q402 76 407 58T428 40Q443 40 448 56T453 109V145H493V106Q492 66 490 59Q481 29 455 12T400 -6T353 12T329 54V58L327 55Q325 52 322 49T314 40T302 29T287 17T269 6T247 -2T221 -8T190 -11Q130 -11 82 20T34 107Q34 128 41 147T68 188T116 225T194 253T304 268H318V290Q318 324 312 340Q290 411 215 411Q197 411 181 410T156 406T148 403Q170 388 170 359Q170 334 154 320ZM126 106Q126 75 150 51T209 26Q247 26 276 49T315 109Q317 116 318 175Q318 233 317 233Q309 233 296 232T251 223T193 203T147 166T126 106Z'/><path id='g27' d='M27 422Q80 426 109 478T141 600V615H181V431H316V385H181V241Q182 116 182 100T189 68Q203 29 238 29Q282 29 292 100Q293 108 293 146V181H333V146V134Q333 57 291 17Q264 -10 221 -10Q187 -10 162 2T124 33T105 68T98 100Q97 107 97 248V385H18V422H27Z'/><path id='g28' d='M28 218Q28 273 48 318T98 391T163 433T229 448Q282 448 320 430T378 380T406 316T415 245Q415 238 408 231H126V216Q126 68 226 36Q246 30 270 30Q312 30 342 62Q359 79 369 104L379 128Q382 131 395 131H398Q415 131 415 121Q415 117 412 108Q393 53 349 21T250 -11Q155 -11 92 58T28 218ZM333 275Q322 403 238 411H236Q228 411 220 410T195 402T166 381T143 340T127 274V267H333V275Z'/><path id='z0' d='M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z'/><path id='z1' d='M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z'/><path id='z2' d='M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z'/><path id='z3' d='M127 463Q100 463 85 480T69 524Q69 579 117 622T233 665Q268 665 277 664Q351 652 390 611T430 522Q430 470 396 421T302 350L299 348Q299 347 308 345T337 336T375 315Q457 262 457 175Q457 96 395 37T238 -22Q158 -22 100 21T42 130Q42 158 60 175T105 193Q133 193 151 175T169 130Q169 119 166 110T159 94T148 82T136 74T126 70T118 67L114 66Q165 21 238 21Q293 21 321 74Q338 107 338 175V195Q338 290 274 322Q259 328 213 329L171 330L168 332Q166 335 166 348Q166 366 174 366Q202 366 232 371Q266 376 294 413T322 525V533Q322 590 287 612Q265 626 240 626Q208 626 181 615T143 592T132 580H135Q138 579 143 578T153 573T165 566T175 555T183 540T186 520Q186 498 172 481T127 463Z'/><path id='z4' d='M462 0Q444 3 333 3Q217 3 199 0H190V46H221Q241 46 248 46T265 48T279 53T286 61Q287 63 287 115V165H28V211L179 442Q332 674 334 675Q336 677 355 677H373L379 671V211H471V165H379V114Q379 73 379 66T385 54Q393 47 442 46H471V0H462ZM293 211V545L74 212L183 211H293Z'/><path id='z5' d='M164 157Q164 133 148 117T109 101H102Q148 22 224 22Q294 22 326 82Q345 115 345 210Q345 313 318 349Q292 382 260 382H254Q176 382 136 314Q132 307 129 306T114 304Q97 304 95 310Q93 314 93 485V614Q93 664 98 664Q100 666 102 666Q103 666 123 658T178 642T253 634Q324 634 389 662Q397 666 402 666Q410 666 410 648V635Q328 538 205 538Q174 538 149 544L139 546V374Q158 388 169 396T205 412T256 420Q337 420 393 355T449 201Q449 109 385 44T229 -22Q148 -22 99 32T50 154Q50 178 61 192T84 210T107 214Q132 214 148 197T164 157Z'/><path id='z6' d='M42 313Q42 476 123 571T303 666Q372 666 402 630T432 550Q432 525 418 510T379 495Q356 495 341 509T326 548Q326 592 373 601Q351 623 311 626Q240 626 194 566Q147 500 147 364L148 360Q153 366 156 373Q197 433 263 433H267Q313 433 348 414Q372 400 396 374T435 317Q456 268 456 210V192Q456 169 451 149Q440 90 387 34T253 -22Q225 -22 199 -14T143 16T92 75T56 172T42 313ZM257 397Q227 397 205 380T171 335T154 278T148 216Q148 133 160 97T198 39Q222 21 251 21Q302 21 329 59Q342 77 347 104T352 209Q352 289 347 316T329 361Q302 397 257 397Z'/><path id='z7' d='M55 458Q56 460 72 567L88 674Q88 676 108 676H128V672Q128 662 143 655T195 646T364 644H485V605L417 512Q408 500 387 472T360 435T339 403T319 367T305 330T292 284T284 230T278 162T275 80Q275 66 275 52T274 28V19Q270 2 255 -10T221 -22Q210 -22 200 -19T179 0T168 40Q168 198 265 368Q285 400 349 489L395 552H302Q128 552 119 546Q113 543 108 522T98 479L95 458V455H55V458Z'/><path id='z8' d='M70 417T70 494T124 618T248 666Q319 666 374 624T429 515Q429 485 418 459T392 417T361 389T335 371T324 363L338 354Q352 344 366 334T382 323Q457 264 457 174Q457 95 399 37T249 -22Q159 -22 101 29T43 155Q43 263 172 335L154 348Q133 361 127 368Q70 417 70 494ZM286 386L292 390Q298 394 301 396T311 403T323 413T334 425T345 438T355 454T364 471T369 491T371 513Q371 556 342 586T275 624Q268 625 242 625Q201 625 165 599T128 534Q128 511 141 492T167 463T217 431Q224 426 228 424L286 386ZM250 21Q308 21 350 55T392 137Q392 154 387 169T375 194T353 216T330 234T301 253T274 270Q260 279 244 289T218 306L210 311Q204 311 181 294T133 239T107 157Q107 98 150 60T250 21Z'/><path id='z9' d='M352 287Q304 211 232 211Q154 211 104 270T44 396Q42 412 42 436V444Q42 537 111 606Q171 666 243 666Q245 666 249 666T257 665H261Q273 665 286 663T323 651T370 619T413 560Q456 472 456 334Q456 194 396 97Q361 41 312 10T208 -22Q147 -22 108 7T68 93T121 149Q143 149 158 135T173 96Q173 78 164 65T148 49T135 44L131 43Q131 41 138 37T164 27T206 22H212Q272 22 313 86Q352 142 352 280V287ZM244 248Q292 248 321 297T351 430Q351 508 343 542Q341 552 337 562T323 588T293 615T246 625Q208 625 181 598Q160 576 154 546T147 441Q147 358 152 329T172 282Q197 248 244 248Z'/><path id='p' d='M78 60Q78 84 95 102T138 120Q162 120 180 104T199 61Q199 36 182 18T139 0T96 17T78 60Z'/><path id='c' d='M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z'/>"
+			VAR _formel = "<use href='%23g0' x='0' y='850'/><use href='%23g1' transform='translate(462,1263) scale(0.707)'/><use href='%23g2' x='1143' y='850'/><use href='%23g3' x='2199' y='850'/><use href='%23g4' x='3032' y='850'/><use href='%23g5' x='3310' y='850'/><use href='%23g6' x='4033' y='850'/><use href='%23g7' x='4533' y='850'/><use href='%23g8' x='5340' y='850'/><use href='%23g9' x='6395' y='850'/><use href='%23g10' x='6895' y='850'/><use href='%23g11' x='7673' y='850'/><use href='%23g12' x='8229' y='850'/><use href='%23g13' x='8479' y='850'/><use href='%23g14' transform='translate(9125,700) scale(0.707)'/><use href='%23g15' x='9712' y='850'/><use href='%23g16' x='10101' y='850'/><use href='%23g17' x='10462' y='850'/><use href='%23g18' x='11128' y='850'/><use href='%23g13' x='12184' y='850'/><use href='%23g19' transform='translate(12830,700) scale(0.707)'/><use href='%23g15' x='13411' y='850'/><use href='%23g16' x='13800' y='850'/><use href='%23g17' x='14161' y='850'/><use href='%23g12' x='14550' y='850'/><use href='%23g12' x='14800' y='850'/><use href='%23g20' x='15050' y='850'/><use href='%23g16' x='15773' y='850'/><use href='%23g18' x='16412' y='850'/><use href='%23g7' x='17468' y='850'/><use href='%23g21' x='17997' y='850'/><use href='%23g2' x='18774' y='850'/><use href='%23g5' x='4265' y='-850'/><use href='%23g22' x='4821' y='-850'/><use href='%23g23' x='5377' y='-850'/><use href='%23g24' x='5769' y='-850'/><use href='%23g25' x='6019' y='-850'/><use href='%23g26' x='6804' y='-850'/><use href='%23g23' x='7304' y='-850'/><use href='%23g26' x='7696' y='-850'/><use href='%23g5' x='8196' y='-850'/><use href='%23g27' x='8752' y='-850'/><use href='%23g4' x='9141' y='-850'/><use href='%23g28' x='9419' y='-850'/><use href='%23g23' x='9863' y='-850'/><use href='%23g28' x='10255' y='-850'/><use href='%23g5' x='10699' y='-850'/><use href='%23g27' x='11255' y='-850'/><use href='%23g28' x='11644' y='-850'/><use href='%23g11' x='12088' y='-850'/><use href='%23g0' x='13366' y='-850'/><use href='%23g1' transform='translate(13828,-437) scale(0.707)'/><use href='%23g2' x='14509' y='-850'/>"
+			RETURN
+			    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 25000 3060'><defs>" & _glyphen & "</defs><g fill='white' transform='translate(2085,1780) scale(1,-1)'>" & _formel & _ziffern & "</g></svg>"
+		displayFolder: 8 LinkedIn
+		lineageTag: ba47455b-1a2e-4737-bf45-8413bb542d30
+		dataCategory: ImageUrl
+
+	/// Formel in TeX-Satz, Zahlen live aus dem Modell. Quelle: Ordner Formeln im Projekt.
+	measure 'Formel 4' =
+			VAR _n1 = FORMAT ( CALCULATE ( [BW Plan zu Lebzeiten], 'Geschlecht'[Geschlecht] = "Frau" ), "#,0", "de-DE" )
+			VAR _n2 = FORMAT ( CALCULATE ( [BW Plan Nachlass], 'Geschlecht'[Geschlecht] = "Frau" ), "#,0", "de-DE" )
+			VAR _ziffern =
+			    CONCATENATEX (
+			        GENERATESERIES ( 1, 2, 1 ),
+			        VAR _i = [Value]
+			        VAR _s = SWITCH ( _i, 1, _n1, 2, _n2 )
+			        VAR _x = SWITCH ( _i, 1, 12869, 2, 16869 )
+			        VAR _y = SWITCH ( _i, 1, 0, 2, 0 )
+			        RETURN
+			            CONCATENATEX (
+			                GENERATESERIES ( 1, LEN ( _s ), 1 ),
+			                VAR _k = [Value]
+			                VAR _c = MID ( _s, _k, 1 )
+			                VAR _l = LEFT ( _s, _k - 1 )
+			                VAR _punkte = LEN ( _l ) - LEN ( SUBSTITUTE ( SUBSTITUTE ( _l, ".", "" ), ",", "" ) )
+			                RETURN
+			                    "<use href='%23" & SWITCH ( _c, ".", "p", ",", "c", "z" & _c ) & "' x='" & _x + 500 * ( _k - 1 ) - 222 * _punkte & "' y='" & _y & "'/>",
+			                "",
+			                [Value], ASC
+			            ),
+			        "",
+			        [Value], ASC
+			    )
+			VAR _glyphen = "<path id='g0' d='M128 619Q121 626 117 628T101 631T58 634H25V680H597V676Q599 670 611 560T625 444V440H585V444Q584 447 582 465Q578 500 570 526T553 571T528 601T498 619T457 629T411 633T353 634Q266 634 251 633T233 622Q233 622 233 621Q232 619 232 497V376H286Q359 378 377 385Q413 401 416 469Q416 471 416 473V493H456V213H416V233Q415 268 408 288T383 317T349 328T297 330Q290 330 286 330H232V196V114Q232 57 237 52Q243 47 289 47H340H391Q428 47 452 50T505 62T552 92T584 146Q594 172 599 200T607 247T612 270V273H652V270Q651 267 632 137T610 3V0H25V46H58Q100 47 109 49T128 61V619Z'/><path id='g1' d='M130 622Q123 629 119 631T103 634T60 637H27V683H214Q237 683 276 683T331 684Q419 684 471 671T567 616Q624 563 624 489Q624 421 573 372T451 307Q429 302 328 301H234V181Q234 62 237 58Q245 47 304 46H337V0H326Q305 3 182 3Q47 3 38 0H27V46H60Q102 47 111 49T130 61V622ZM507 488Q507 514 506 528T500 564T483 597T450 620T397 635Q385 637 307 637H286Q237 637 234 628Q231 624 231 483V342H302H339Q390 342 423 349T481 382Q507 411 507 488Z'/><path id='g2' d='M114 620Q113 621 110 624T107 627T103 630T98 632T91 634T80 635T67 636T48 637H19V683H28Q46 680 152 680Q273 680 294 683H305V637H284Q223 634 223 620Q223 618 313 372T404 126L490 358Q575 588 575 597Q575 616 554 626T508 637H503V683H512Q527 680 627 680Q718 680 724 683H730V637H723Q648 637 627 596Q627 595 515 291T401 -14Q396 -22 382 -22H374H367Q353 -22 348 -14Q346 -12 231 303Q114 617 114 620Z'/><path id='g3' d='M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z'/><path id='g4' d='M60 948Q63 950 665 950H1267L1325 815Q1384 677 1388 669H1348L1341 683Q1320 724 1285 761Q1235 809 1174 838T1033 881T882 898T699 902H574H543H251L259 891Q722 258 724 252Q725 250 724 246Q721 243 460 -56L196 -356Q196 -357 407 -357Q459 -357 548 -357T676 -358Q812 -358 896 -353T1063 -332T1204 -283T1307 -196Q1328 -170 1348 -124H1388Q1388 -125 1381 -145T1356 -210T1325 -294L1267 -449L666 -450Q64 -450 61 -448Q55 -446 55 -439Q55 -437 57 -433L590 177Q590 178 557 222T452 366T322 544L56 909L55 924Q55 945 60 948Z'/><path id='g5' d='M21 287Q22 293 24 303T36 341T56 388T88 425T132 442T175 435T205 417T221 395T229 376L231 369Q231 367 232 367L243 378Q303 442 384 442Q401 442 415 440T441 433T460 423T475 411T485 398T493 385T497 373T500 364T502 357L510 367Q573 442 659 442Q713 442 746 415T780 336Q780 285 742 178T704 50Q705 36 709 31T724 26Q752 26 776 56T815 138Q818 149 821 151T837 153Q857 153 857 145Q857 144 853 130Q845 101 831 73T785 17T716 -10Q669 -10 648 17T627 73Q627 92 663 193T700 345Q700 404 656 404H651Q565 404 506 303L499 291L466 157Q433 26 428 16Q415 -11 385 -11Q372 -11 364 -4T353 8T350 18Q350 29 384 161L420 307Q423 322 423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 112 181Q151 335 151 342Q154 357 154 369Q154 405 129 405Q107 405 92 377T69 316T57 280Q55 278 41 278H27Q21 284 21 287Z'/><path id='g6' d='M83 616Q83 624 89 630T99 636Q107 636 253 568T543 431T687 361Q694 356 694 346T687 331Q685 329 395 192L107 56H101Q83 58 83 76Q83 77 83 79Q82 86 98 95Q117 105 248 167Q326 204 378 228L626 346L360 472Q291 505 200 548Q112 589 98 597T83 616ZM84 -118Q84 -108 99 -98H678Q694 -104 694 -118Q694 -130 679 -138H98Q84 -131 84 -118Z'/><path id='g7' d='M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z'/><path id='g8' d='M173 380Q173 405 154 405Q130 405 104 376T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Q21 294 29 316T53 368T97 419T160 441Q202 441 225 417T249 361Q249 344 246 335Q246 329 231 291T200 202T182 113Q182 86 187 69Q200 26 250 26Q287 26 319 60T369 139T398 222T409 277Q409 300 401 317T383 343T365 361T357 383Q357 405 376 424T417 443Q436 443 451 425T467 367Q467 340 455 284T418 159T347 40T241 -11Q177 -11 139 22Q102 54 102 117Q102 148 110 181T151 298Q173 362 173 380Z'/><path id='g9' d='M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z'/><path id='g10' d='M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z'/><path id='g11' d='M23 287Q24 290 25 295T30 317T40 348T55 381T75 411T101 433T134 442Q209 442 230 378L240 387Q302 442 358 442Q423 442 460 395T497 281Q497 173 421 82T249 -10Q227 -10 210 -4Q199 1 187 11T168 28L161 36Q160 35 139 -51T118 -138Q118 -144 126 -145T163 -148H188Q194 -155 194 -157T191 -175Q188 -187 185 -190T172 -194Q170 -194 161 -194T127 -193T65 -192Q-5 -192 -24 -194H-32Q-39 -187 -39 -183Q-37 -156 -26 -148H-6Q28 -147 33 -136Q36 -130 94 103T155 350Q156 355 156 364Q156 405 131 405Q109 405 94 377T71 316T59 280Q57 278 43 278H29Q23 284 23 287ZM178 102Q200 26 252 26Q282 26 310 49T356 107Q374 141 392 215T411 325V331Q411 405 350 405Q339 405 328 402T306 393T286 380T269 365T254 350T243 336T235 326L232 322Q232 321 229 308T218 264T204 212Q178 106 178 102Z'/><path id='g12' d='M42 313Q42 476 123 571T303 666Q372 666 402 630T432 550Q432 525 418 510T379 495Q356 495 341 509T326 548Q326 592 373 601Q351 623 311 626Q240 626 194 566Q147 500 147 364L148 360Q153 366 156 373Q197 433 263 433H267Q313 433 348 414Q372 400 396 374T435 317Q456 268 456 210V192Q456 169 451 149Q440 90 387 34T253 -22Q225 -22 199 -14T143 16T92 75T56 172T42 313ZM257 397Q227 397 205 380T171 335T154 278T148 216Q148 133 160 97T198 39Q222 21 251 21Q302 21 329 59Q342 77 347 104T352 209Q352 289 347 316T329 361Q302 397 257 397Z'/><path id='g13' d='M164 157Q164 133 148 117T109 101H102Q148 22 224 22Q294 22 326 82Q345 115 345 210Q345 313 318 349Q292 382 260 382H254Q176 382 136 314Q132 307 129 306T114 304Q97 304 95 310Q93 314 93 485V614Q93 664 98 664Q100 666 102 666Q103 666 123 658T178 642T253 634Q324 634 389 662Q397 666 402 666Q410 666 410 648V635Q328 538 205 538Q174 538 149 544L139 546V374Q158 388 169 396T205 412T256 420Q337 420 393 355T449 201Q449 109 385 44T229 -22Q148 -22 99 32T50 154Q50 178 61 192T84 210T107 214Q132 214 148 197T164 157Z'/><path id='g14' d='M58 8Q58 23 64 35Q64 36 329 334T596 635L586 637Q575 637 512 637H500H476Q442 637 420 635T365 624T311 598T266 548T228 469Q227 466 226 463T224 458T223 453T222 450L221 448Q218 443 202 443Q185 443 182 453L214 561Q228 606 241 651Q249 679 253 681Q256 683 487 683H718Q723 678 723 675Q723 673 717 649Q189 54 188 52L185 49H274Q369 50 377 51Q452 60 500 100T579 247Q587 272 590 277T603 282H607Q628 282 628 271Q547 5 541 2Q538 0 300 0H124Q58 0 58 8Z'/><path id='g15' d='M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z'/><path id='g16' d='M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z'/><path id='g17' d='M285 628Q285 635 228 637Q205 637 198 638T191 647Q191 649 193 661Q199 681 203 682Q205 683 214 683H219Q260 681 355 681Q389 681 418 681T463 682T483 682Q500 682 500 674Q500 669 497 660Q496 658 496 654T495 648T493 644T490 641T486 639T479 638T470 637T456 637Q416 636 405 634T387 623L306 305Q307 305 490 449T678 597Q692 611 692 620Q692 635 667 637Q651 637 651 648Q651 650 654 662T659 677Q662 682 676 682Q680 682 711 681T791 680Q814 680 839 681T869 682Q889 682 889 672Q889 650 881 642Q878 637 862 637Q787 632 726 586Q710 576 656 534T556 455L509 418L518 396Q527 374 546 329T581 244Q656 67 661 61Q663 59 666 57Q680 47 717 46H738Q744 38 744 37T741 19Q737 6 731 0H720Q680 3 625 3Q503 3 488 0H478Q472 6 472 9T474 27Q478 40 480 43T491 46H494Q544 46 544 71Q544 75 517 141T485 216L427 354L359 301L291 248L268 155Q245 63 245 58Q245 51 253 49T303 46H334Q340 37 340 35Q340 19 333 5Q328 0 317 0Q314 0 280 1T180 2Q118 2 85 2T49 1Q31 1 31 11Q31 13 34 25Q38 41 42 43T65 46Q92 46 125 49Q139 52 144 61Q147 65 216 339T285 628Z'/><path id='z0' d='M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z'/><path id='z1' d='M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z'/><path id='z2' d='M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z'/><path id='z3' d='M127 463Q100 463 85 480T69 524Q69 579 117 622T233 665Q268 665 277 664Q351 652 390 611T430 522Q430 470 396 421T302 350L299 348Q299 347 308 345T337 336T375 315Q457 262 457 175Q457 96 395 37T238 -22Q158 -22 100 21T42 130Q42 158 60 175T105 193Q133 193 151 175T169 130Q169 119 166 110T159 94T148 82T136 74T126 70T118 67L114 66Q165 21 238 21Q293 21 321 74Q338 107 338 175V195Q338 290 274 322Q259 328 213 329L171 330L168 332Q166 335 166 348Q166 366 174 366Q202 366 232 371Q266 376 294 413T322 525V533Q322 590 287 612Q265 626 240 626Q208 626 181 615T143 592T132 580H135Q138 579 143 578T153 573T165 566T175 555T183 540T186 520Q186 498 172 481T127 463Z'/><path id='z4' d='M462 0Q444 3 333 3Q217 3 199 0H190V46H221Q241 46 248 46T265 48T279 53T286 61Q287 63 287 115V165H28V211L179 442Q332 674 334 675Q336 677 355 677H373L379 671V211H471V165H379V114Q379 73 379 66T385 54Q393 47 442 46H471V0H462ZM293 211V545L74 212L183 211H293Z'/><path id='z5' d='M164 157Q164 133 148 117T109 101H102Q148 22 224 22Q294 22 326 82Q345 115 345 210Q345 313 318 349Q292 382 260 382H254Q176 382 136 314Q132 307 129 306T114 304Q97 304 95 310Q93 314 93 485V614Q93 664 98 664Q100 666 102 666Q103 666 123 658T178 642T253 634Q324 634 389 662Q397 666 402 666Q410 666 410 648V635Q328 538 205 538Q174 538 149 544L139 546V374Q158 388 169 396T205 412T256 420Q337 420 393 355T449 201Q449 109 385 44T229 -22Q148 -22 99 32T50 154Q50 178 61 192T84 210T107 214Q132 214 148 197T164 157Z'/><path id='z6' d='M42 313Q42 476 123 571T303 666Q372 666 402 630T432 550Q432 525 418 510T379 495Q356 495 341 509T326 548Q326 592 373 601Q351 623 311 626Q240 626 194 566Q147 500 147 364L148 360Q153 366 156 373Q197 433 263 433H267Q313 433 348 414Q372 400 396 374T435 317Q456 268 456 210V192Q456 169 451 149Q440 90 387 34T253 -22Q225 -22 199 -14T143 16T92 75T56 172T42 313ZM257 397Q227 397 205 380T171 335T154 278T148 216Q148 133 160 97T198 39Q222 21 251 21Q302 21 329 59Q342 77 347 104T352 209Q352 289 347 316T329 361Q302 397 257 397Z'/><path id='z7' d='M55 458Q56 460 72 567L88 674Q88 676 108 676H128V672Q128 662 143 655T195 646T364 644H485V605L417 512Q408 500 387 472T360 435T339 403T319 367T305 330T292 284T284 230T278 162T275 80Q275 66 275 52T274 28V19Q270 2 255 -10T221 -22Q210 -22 200 -19T179 0T168 40Q168 198 265 368Q285 400 349 489L395 552H302Q128 552 119 546Q113 543 108 522T98 479L95 458V455H55V458Z'/><path id='z8' d='M70 417T70 494T124 618T248 666Q319 666 374 624T429 515Q429 485 418 459T392 417T361 389T335 371T324 363L338 354Q352 344 366 334T382 323Q457 264 457 174Q457 95 399 37T249 -22Q159 -22 101 29T43 155Q43 263 172 335L154 348Q133 361 127 368Q70 417 70 494ZM286 386L292 390Q298 394 301 396T311 403T323 413T334 425T345 438T355 454T364 471T369 491T371 513Q371 556 342 586T275 624Q268 625 242 625Q201 625 165 599T128 534Q128 511 141 492T167 463T217 431Q224 426 228 424L286 386ZM250 21Q308 21 350 55T392 137Q392 154 387 169T375 194T353 216T330 234T301 253T274 270Q260 279 244 289T218 306L210 311Q204 311 181 294T133 239T107 157Q107 98 150 60T250 21Z'/><path id='z9' d='M352 287Q304 211 232 211Q154 211 104 270T44 396Q42 412 42 436V444Q42 537 111 606Q171 666 243 666Q245 666 249 666T257 665H261Q273 665 286 663T323 651T370 619T413 560Q456 472 456 334Q456 194 396 97Q361 41 312 10T208 -22Q147 -22 108 7T68 93T121 149Q143 149 158 135T173 96Q173 78 164 65T148 49T135 44L131 43Q131 41 138 37T164 27T206 22H212Q272 22 313 86Q352 142 352 280V287ZM244 248Q292 248 321 297T351 430Q351 508 343 542Q341 552 337 562T323 588T293 615T246 625Q208 625 181 598Q160 576 154 546T147 441Q147 358 152 329T172 282Q197 248 244 248Z'/><path id='p' d='M78 60Q78 84 95 102T138 120Q162 120 180 104T199 61Q199 36 182 18T139 0T96 17T78 60Z'/><path id='c' d='M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z'/>"
+			VAR _formel = "<use href='%23g0' x='0' y='0'/><use href='%23g1' x='681' y='0'/><use href='%23g2' x='1362' y='0'/><use href='%23g3' x='2390' y='0'/><use href='%23g4' x='3486' y='0'/><use href='%23g5' transform='translate(3446,-1088) scale(0.707)'/><use href='%23g6' transform='translate(4066,-1088) scale(0.707)'/><use href='%23g7' transform='translate(4616,-1088) scale(0.707)'/><use href='%23g8' x='5137' y='0'/><use href='%23g5' transform='translate(5841,692) scale(0.5)'/><use href='%23g9' transform='translate(5810,169) scale(0.5)'/><use href='%23g10' transform='translate(6060,169) scale(0.5)'/><rect x='5740' y='569' width='641' height='42'/><use href='%23g5' transform='translate(6902,129) scale(0.5)'/><use href='%23g9' transform='translate(6871,-394) scale(0.5)'/><use href='%23g10' transform='translate(7121,-394) scale(0.5)'/><rect x='6801' y='6' width='641' height='42'/><use href='%23g11' x='7577' y='0'/><use href='%23g12' transform='translate(8113,-150) scale(0.707)'/><use href='%23g13' transform='translate(8466,-150) scale(0.707)'/><use href='%23g14' x='9037' y='0'/><use href='%23g5' transform='translate(9753,-150) scale(0.707)'/><use href='%23g15' x='10424' y='0'/><use href='%23g16' x='15869' y='0'/><use href='%23g3' x='19925' y='0'/><use href='%23g17' x='20981' y='0'/>"
+			RETURN
+			    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 25000 3060'><defs>" & _glyphen & "</defs><g fill='white' transform='translate(1565,1362) scale(1,-1)'>" & _formel & _ziffern & "</g></svg>"
+		displayFolder: 8 LinkedIn
+		lineageTag: 273d7e34-7df6-4580-94fe-edf3cfb7d5ff
+		dataCategory: ImageUrl
+
+	/// Formel in TeX-Satz, Zahlen live aus dem Modell. Quelle: Ordner Formeln im Projekt.
+	measure 'Formel 5' =
+			VAR _z = [z Planende]
+			VAR _drei = [x Startalter] + 3
+			VAR _n1 = FORMAT ( _drei, "#,0", "de-DE" )
+			VAR _n2 = FORMAT ( CALCULATE ( CALCULATE ( [Monatsrate], 'Alter'[Alter] = _drei ), 'P Renditepfad'[Renditepfad] = "Einbruch zu Beginn" ), "#,0", "de-DE" )
+			VAR _n3 = FORMAT ( CALCULATE ( CALCULATE ( [Monatsrate], 'Alter'[Alter] = _drei ), 'P Renditepfad'[Renditepfad] = "Konstant" ), "#,0", "de-DE" )
+			VAR _n4 = FORMAT ( CALCULATE ( CALCULATE ( [Summe Plan], 'Alter'[Alter] = _z ), 'P Renditepfad'[Renditepfad] = "Einbruch zu Beginn" ), "#,0", "de-DE" )
+			VAR _n5 = FORMAT ( CALCULATE ( CALCULATE ( [Summe Plan], 'Alter'[Alter] = _z ), 'P Renditepfad'[Renditepfad] = "Konstant" ), "#,0", "de-DE" )
+			VAR _ziffern =
+			    CONCATENATEX (
+			        GENERATESERIES ( 1, 5, 1 ),
+			        VAR _i = [Value]
+			        VAR _s = SWITCH ( _i, 1, _n1, 2, _n2, 3, _n3, 4, _n4, 5, _n5 )
+			        VAR _x = SWITCH ( _i, 1, 4069, 2, 5597, 3, 9658, 4, 15436, 5, 21275 )
+			        VAR _y = SWITCH ( _i, 1, -996, 2, -996, 3, -996, 4, -996, 5, -996 )
+			        RETURN
+			            CONCATENATEX (
+			                GENERATESERIES ( 1, LEN ( _s ), 1 ),
+			                VAR _k = [Value]
+			                VAR _c = MID ( _s, _k, 1 )
+			                VAR _l = LEFT ( _s, _k - 1 )
+			                VAR _punkte = LEN ( _l ) - LEN ( SUBSTITUTE ( SUBSTITUTE ( _l, ".", "" ), ",", "" ) )
+			                RETURN
+			                    "<use href='%23" & SWITCH ( _c, ".", "p", ",", "c", "z" & _c ) & "' x='" & _x + 500 * ( _k - 1 ) - 222 * _punkte & "' y='" & _y & "'/>",
+			                "",
+			                [Value], ASC
+			            ),
+			        "",
+			        [Value], ASC
+			    )
+			VAR _glyphen = "<path id='g0' d='M158 656Q147 684 131 694Q110 707 69 710H55V750H888V710H874Q840 708 820 698T795 678T786 656V-155Q798 -206 874 -210H888V-250H570V-210H584Q618 -208 638 -197T663 -178T673 -155V710H270V277L271 -155Q283 -206 359 -210H373V-250H55V-210H69Q103 -208 123 -197T148 -178T158 -155V656Z'/><path id='g1' d='M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z'/><path id='g2' d='M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z'/><path id='g3' d='M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z'/><path id='g4' d='M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z'/><path id='g5' d='M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z'/><path id='g6' d='M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z'/><path id='g7' d='M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z'/><path id='g8' d='M21 287Q22 290 23 295T28 317T38 348T53 381T73 411T99 433T132 442Q161 442 183 430T214 408T225 388Q227 382 228 382T236 389Q284 441 347 441H350Q398 441 422 400Q430 381 430 363Q430 333 417 315T391 292T366 288Q346 288 334 299T322 328Q322 376 378 392Q356 405 342 405Q286 405 239 331Q229 315 224 298T190 165Q156 25 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 114 189T154 366Q154 405 128 405Q107 405 92 377T68 316T57 280Q55 278 41 278H27Q21 284 21 287Z'/><path id='g9' d='M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z'/><path id='g10' d='M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z'/><path id='g11' d='M164 157Q164 133 148 117T109 101H102Q148 22 224 22Q294 22 326 82Q345 115 345 210Q345 313 318 349Q292 382 260 382H254Q176 382 136 314Q132 307 129 306T114 304Q97 304 95 310Q93 314 93 485V614Q93 664 98 664Q100 666 102 666Q103 666 123 658T178 642T253 634Q324 634 389 662Q397 666 402 666Q410 666 410 648V635Q328 538 205 538Q174 538 149 544L139 546V374Q158 388 169 396T205 412T256 420Q337 420 393 355T449 201Q449 109 385 44T229 -22Q148 -22 99 32T50 154Q50 178 61 192T84 210T107 214Q132 214 148 197T164 157Z'/><path id='g12' d='M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z'/><path id='g13' d='M127 463Q100 463 85 480T69 524Q69 579 117 622T233 665Q268 665 277 664Q351 652 390 611T430 522Q430 470 396 421T302 350L299 348Q299 347 308 345T337 336T375 315Q457 262 457 175Q457 96 395 37T238 -22Q158 -22 100 21T42 130Q42 158 60 175T105 193Q133 193 151 175T169 130Q169 119 166 110T159 94T148 82T136 74T126 70T118 67L114 66Q165 21 238 21Q293 21 321 74Q338 107 338 175V195Q338 290 274 322Q259 328 213 329L171 330L168 332Q166 335 166 348Q166 366 174 366Q202 366 232 371Q266 376 294 413T322 525V533Q322 590 287 612Q265 626 240 626Q208 626 181 615T143 592T132 580H135Q138 579 143 578T153 573T165 566T175 555T183 540T186 520Q186 498 172 481T127 463Z'/><path id='g14' d='M465 605Q428 605 394 614T340 632T319 641Q332 608 332 548Q332 458 293 403T202 347Q145 347 101 402T56 548Q56 637 101 693T202 750Q241 750 272 719Q359 642 464 642Q580 642 650 732Q662 748 668 749Q670 750 673 750Q682 750 688 743T693 726Q178 -47 170 -52Q166 -56 160 -56Q147 -56 142 -45Q137 -36 142 -27Q143 -24 363 304Q469 462 525 546T581 630Q528 605 465 605ZM207 385Q235 385 263 427T292 548Q292 617 267 664T200 712Q193 712 186 709T167 698T147 668T134 615Q132 595 132 548V527Q132 436 165 403Q183 385 203 385H207ZM500 146Q500 234 544 290T647 347Q699 347 737 292T776 146T737 0T646 -56Q590 -56 545 0T500 146ZM651 -18Q679 -18 707 24T736 146Q736 215 711 262T644 309Q637 309 630 306T611 295T591 265T578 212Q577 200 577 146V124Q577 -18 647 -18H651Z'/><path id='g15' d='M130 622Q123 629 119 631T103 634T60 637H27V683H202H236H300Q376 683 417 677T500 648Q595 600 609 517Q610 512 610 501Q610 468 594 439T556 392T511 361T472 343L456 338Q459 335 467 332Q497 316 516 298T545 254T559 211T568 155T578 94Q588 46 602 31T640 16H645Q660 16 674 32T692 87Q692 98 696 101T712 105T728 103T732 90Q732 59 716 27T672 -16Q656 -22 630 -22Q481 -16 458 90Q456 101 456 163T449 246Q430 304 373 320L363 322L297 323H231V192L232 61Q238 51 249 49T301 46H334V0H323Q302 3 181 3Q59 3 38 0H27V46H60Q102 47 111 49T130 61V622ZM491 499V509Q491 527 490 539T481 570T462 601T424 623T362 636Q360 636 340 636T304 637H283Q238 637 234 628Q231 624 231 492V360H289Q390 360 434 378T489 456Q491 467 491 499Z'/><path id='g16' d='M137 305T115 305T78 320T63 359Q63 394 97 421T218 448Q291 448 336 416T396 340Q401 326 401 309T402 194V124Q402 76 407 58T428 40Q443 40 448 56T453 109V145H493V106Q492 66 490 59Q481 29 455 12T400 -6T353 12T329 54V58L327 55Q325 52 322 49T314 40T302 29T287 17T269 6T247 -2T221 -8T190 -11Q130 -11 82 20T34 107Q34 128 41 147T68 188T116 225T194 253T304 268H318V290Q318 324 312 340Q290 411 215 411Q197 411 181 410T156 406T148 403Q170 388 170 359Q170 334 154 320ZM126 106Q126 75 150 51T209 26Q247 26 276 49T315 109Q317 116 318 175Q318 233 317 233Q309 233 296 232T251 223T193 203T147 166T126 106Z'/><path id='g17' d='M27 422Q80 426 109 478T141 600V615H181V431H316V385H181V241Q182 116 182 100T189 68Q203 29 238 29Q282 29 292 100Q293 108 293 146V181H333V146V134Q333 57 291 17Q264 -10 221 -10Q187 -10 162 2T124 33T105 68T98 100Q97 107 97 248V385H18V422H27Z'/><path id='g18' d='M28 218Q28 273 48 318T98 391T163 433T229 448Q282 448 320 430T378 380T406 316T415 245Q415 238 408 231H126V216Q126 68 226 36Q246 30 270 30Q312 30 342 62Q359 79 369 104L379 128Q382 131 395 131H398Q415 131 415 121Q415 117 412 108Q393 53 349 21T250 -11Q155 -11 92 58T28 218ZM333 275Q322 403 238 411H236Q228 411 220 410T195 402T166 381T143 340T127 274V267H333V275Z'/><path id='g19' d=''/><path id='g20' d='M41 46H55Q94 46 102 60V68Q102 77 102 91T102 122T103 161T103 203Q103 234 103 269T102 328V351Q99 370 88 376T43 385H25V408Q25 431 27 431L37 432Q47 433 65 434T102 436Q119 437 138 438T167 441T178 442H181V402Q181 364 182 364T187 369T199 384T218 402T247 421T285 437Q305 442 336 442Q351 442 364 440T387 434T406 426T421 417T432 406T441 395T448 384T452 374T455 366L457 361L460 365Q463 369 466 373T475 384T488 397T503 410T523 422T546 432T572 439T603 442Q729 442 740 329Q741 322 741 190V104Q741 66 743 59T754 49Q775 46 803 46H819V0H811L788 1Q764 2 737 2T699 3Q596 3 587 0H579V46H595Q656 46 656 62Q657 64 657 200Q656 335 655 343Q649 371 635 385T611 402T585 404Q540 404 506 370Q479 343 472 315T464 232V168V108Q464 78 465 68T468 55T477 49Q498 46 526 46H542V0H534L510 1Q487 2 460 2T422 3Q319 3 310 0H302V46H318Q379 46 379 62Q380 64 380 200Q379 335 378 343Q372 371 358 385T334 402T308 404Q263 404 229 370Q202 343 195 315T187 232V168V108Q187 78 188 68T191 55T200 49Q221 46 249 46H265V0H257L234 1Q210 2 183 2T145 3Q42 3 33 0H25V46H41Z'/><path id='g21' d='M69 609Q69 637 87 653T131 669Q154 667 171 652T188 609Q188 579 171 564T129 549Q104 549 87 564T69 609ZM247 0Q232 3 143 3Q132 3 106 3T56 1L34 0H26V46H42Q70 46 91 49Q100 53 102 60T104 102V205V293Q104 345 102 359T88 378Q74 385 41 385H30V408Q30 431 32 431L42 432Q52 433 70 434T106 436Q123 437 142 438T171 441T182 442H185V62Q190 52 197 50T232 46H255V0H247Z'/><path id='g22' d=''/><path id='g23' d='M78 370Q78 394 95 412T138 430Q162 430 180 414T199 371Q199 346 182 328T139 310T96 327T78 370ZM78 60Q78 84 95 102T138 120Q162 120 180 104T199 61Q199 36 182 18T139 0T96 17T78 60Z'/><path id='g24' d='M295 316Q295 356 268 385T190 414Q154 414 128 401Q98 382 98 349Q97 344 98 336T114 312T157 287Q175 282 201 278T245 269T277 256Q294 248 310 236T342 195T359 133Q359 71 321 31T198 -10H190Q138 -10 94 26L86 19L77 10Q71 4 65 -1L54 -11H46H42Q39 -11 33 -5V74V132Q33 153 35 157T45 162H54Q66 162 70 158T75 146T82 119T101 77Q136 26 198 26Q295 26 295 104Q295 133 277 151Q257 175 194 187T111 210Q75 227 54 256T33 318Q33 357 50 384T93 424T143 442T187 447H198Q238 447 268 432L283 424L292 431Q302 440 314 448H322H326Q329 448 335 442V310L329 304H301Q295 310 295 316Z'/><path id='g25' d='M55 507Q55 590 112 647T243 704H257Q342 704 405 641L426 672Q431 679 436 687T446 700L449 704Q450 704 453 704T459 705H463Q466 705 472 699V462L466 456H448Q437 456 435 459T430 479Q413 605 329 646Q292 662 254 662Q201 662 168 626T135 542Q135 508 152 480T200 435Q210 431 286 412T370 389Q427 367 463 314T500 191Q500 110 448 45T301 -21Q245 -21 201 -4T140 27L122 41Q118 36 107 21T87 -7T78 -21Q76 -22 68 -22H64Q61 -22 55 -16V101Q55 220 56 222Q58 227 76 227H89Q95 221 95 214Q95 182 105 151T139 90T205 42T305 24Q352 24 386 62T420 155Q420 198 398 233T340 281Q284 295 266 300Q261 301 239 306T206 314T174 325T141 343T112 367T85 402Q55 451 55 507Z'/><path id='g26' d='M383 58Q327 -10 256 -10H249Q124 -10 105 89Q104 96 103 226Q102 335 102 348T96 369Q86 385 36 385H25V408Q25 431 27 431L38 432Q48 433 67 434T105 436Q122 437 142 438T172 441T184 442H187V261Q188 77 190 64Q193 49 204 40Q224 26 264 26Q290 26 311 35T343 58T363 90T375 120T379 144Q379 145 379 161T380 201T380 248V315Q380 361 370 372T320 385H302V431Q304 431 378 436T457 442H464V264Q464 84 465 81Q468 61 479 55T524 46H542V0Q540 0 467 -5T390 -11H383V58Z'/><path id='z0' d='M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z'/><path id='z1' d='M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z'/><path id='z2' d='M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z'/><path id='z3' d='M127 463Q100 463 85 480T69 524Q69 579 117 622T233 665Q268 665 277 664Q351 652 390 611T430 522Q430 470 396 421T302 350L299 348Q299 347 308 345T337 336T375 315Q457 262 457 175Q457 96 395 37T238 -22Q158 -22 100 21T42 130Q42 158 60 175T105 193Q133 193 151 175T169 130Q169 119 166 110T159 94T148 82T136 74T126 70T118 67L114 66Q165 21 238 21Q293 21 321 74Q338 107 338 175V195Q338 290 274 322Q259 328 213 329L171 330L168 332Q166 335 166 348Q166 366 174 366Q202 366 232 371Q266 376 294 413T322 525V533Q322 590 287 612Q265 626 240 626Q208 626 181 615T143 592T132 580H135Q138 579 143 578T153 573T165 566T175 555T183 540T186 520Q186 498 172 481T127 463Z'/><path id='z4' d='M462 0Q444 3 333 3Q217 3 199 0H190V46H221Q241 46 248 46T265 48T279 53T286 61Q287 63 287 115V165H28V211L179 442Q332 674 334 675Q336 677 355 677H373L379 671V211H471V165H379V114Q379 73 379 66T385 54Q393 47 442 46H471V0H462ZM293 211V545L74 212L183 211H293Z'/><path id='z5' d='M164 157Q164 133 148 117T109 101H102Q148 22 224 22Q294 22 326 82Q345 115 345 210Q345 313 318 349Q292 382 260 382H254Q176 382 136 314Q132 307 129 306T114 304Q97 304 95 310Q93 314 93 485V614Q93 664 98 664Q100 666 102 666Q103 666 123 658T178 642T253 634Q324 634 389 662Q397 666 402 666Q410 666 410 648V635Q328 538 205 538Q174 538 149 544L139 546V374Q158 388 169 396T205 412T256 420Q337 420 393 355T449 201Q449 109 385 44T229 -22Q148 -22 99 32T50 154Q50 178 61 192T84 210T107 214Q132 214 148 197T164 157Z'/><path id='z6' d='M42 313Q42 476 123 571T303 666Q372 666 402 630T432 550Q432 525 418 510T379 495Q356 495 341 509T326 548Q326 592 373 601Q351 623 311 626Q240 626 194 566Q147 500 147 364L148 360Q153 366 156 373Q197 433 263 433H267Q313 433 348 414Q372 400 396 374T435 317Q456 268 456 210V192Q456 169 451 149Q440 90 387 34T253 -22Q225 -22 199 -14T143 16T92 75T56 172T42 313ZM257 397Q227 397 205 380T171 335T154 278T148 216Q148 133 160 97T198 39Q222 21 251 21Q302 21 329 59Q342 77 347 104T352 209Q352 289 347 316T329 361Q302 397 257 397Z'/><path id='z7' d='M55 458Q56 460 72 567L88 674Q88 676 108 676H128V672Q128 662 143 655T195 646T364 644H485V605L417 512Q408 500 387 472T360 435T339 403T319 367T305 330T292 284T284 230T278 162T275 80Q275 66 275 52T274 28V19Q270 2 255 -10T221 -22Q210 -22 200 -19T179 0T168 40Q168 198 265 368Q285 400 349 489L395 552H302Q128 552 119 546Q113 543 108 522T98 479L95 458V455H55V458Z'/><path id='z8' d='M70 417T70 494T124 618T248 666Q319 666 374 624T429 515Q429 485 418 459T392 417T361 389T335 371T324 363L338 354Q352 344 366 334T382 323Q457 264 457 174Q457 95 399 37T249 -22Q159 -22 101 29T43 155Q43 263 172 335L154 348Q133 361 127 368Q70 417 70 494ZM286 386L292 390Q298 394 301 396T311 403T323 413T334 425T345 438T355 454T364 471T369 491T371 513Q371 556 342 586T275 624Q268 625 242 625Q201 625 165 599T128 534Q128 511 141 492T167 463T217 431Q224 426 228 424L286 386ZM250 21Q308 21 350 55T392 137Q392 154 387 169T375 194T353 216T330 234T301 253T274 270Q260 279 244 289T218 306L210 311Q204 311 181 294T133 239T107 157Q107 98 150 60T250 21Z'/><path id='z9' d='M352 287Q304 211 232 211Q154 211 104 270T44 396Q42 412 42 436V444Q42 537 111 606Q171 666 243 666Q245 666 249 666T257 665H261Q273 665 286 663T323 651T370 619T413 560Q456 472 456 334Q456 194 396 97Q361 41 312 10T208 -22Q147 -22 108 7T68 93T121 149Q143 149 158 135T173 96Q173 78 164 65T148 49T135 44L131 43Q131 41 138 37T164 27T206 22H212Q272 22 313 86Q352 142 352 280V287ZM244 248Q292 248 321 297T351 430Q351 508 343 542Q341 552 337 562T323 588T293 615T246 625Q208 625 181 598Q160 576 154 546T147 441Q147 358 152 329T172 282Q197 248 244 248Z'/><path id='p' d='M78 60Q78 84 95 102T138 120Q162 120 180 104T199 61Q199 36 182 18T139 0T96 17T78 60Z'/><path id='c' d='M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z'/>"
+			VAR _formel = "<use href='%23g0' x='3616' y='798'/><use href='%23g1' transform='translate(4593,1275) scale(0.707)'/><use href='%23g2' transform='translate(4946,1275) scale(0.707)'/><use href='%23g3' transform='translate(4593,512) scale(0.707)'/><use href='%23g4' transform='translate(4848,512) scale(0.707)'/><use href='%23g5' transform='translate(5398,512) scale(0.707)'/><use href='%23g6' x='5802' y='798'/><use href='%23g5' x='6191' y='798'/><use href='%23g7' x='6913' y='798'/><use href='%23g8' x='7913' y='798'/><use href='%23g3' transform='translate(8397,648) scale(0.707)'/><use href='%23g9' x='8703' y='798'/><use href='%23g4' x='9369' y='798'/><use href='%23g5' x='10425' y='798'/><use href='%23g10' x='10925' y='798'/><use href='%23g2' x='11203' y='798'/><use href='%23g1' x='11703' y='798'/><use href='%23g11' x='12203' y='798'/><use href='%23g1' transform='translate(12736,1211) scale(0.707)'/><use href='%23g2' transform='translate(13090,1211) scale(0.707)'/><use href='%23g10' x='13493' y='798'/><use href='%23g8' x='15938' y='798'/><use href='%23g5' transform='translate(16422,648) scale(0.707)'/><use href='%23g4' x='17103' y='798'/><use href='%23g12' x='18159' y='798'/><use href='%23g13' x='18937' y='798'/><use href='%23g2' x='19437' y='798'/><use href='%23g14' x='20104' y='798'/><use href='%23g15' x='0' y='-996'/><use href='%23g16' x='736' y='-996'/><use href='%23g17' x='1236' y='-996'/><use href='%23g18' x='1625' y='-996'/><use href='%23g19' x='2069' y='-996'/><use href='%23g20' x='2319' y='-996'/><use href='%23g21' x='3152' y='-996'/><use href='%23g17' x='3430' y='-996'/><use href='%23g22' x='3819' y='-996'/><use href='%23g23' x='5069' y='-996'/><use href='%23g22' x='5347' y='-996'/><use href='%23g22' x='7097' y='-996'/><use href='%23g24' x='7347' y='-996'/><use href='%23g17' x='7741' y='-996'/><use href='%23g16' x='8130' y='-996'/><use href='%23g17' x='8630' y='-996'/><use href='%23g17' x='9019' y='-996'/><use href='%23g22' x='9408' y='-996'/><use href='%23g10' x='11158' y='-996'/><use href='%23g19' x='11436' y='-996'/><use href='%23g25' x='11686' y='-996'/><use href='%23g26' x='12242' y='-996'/><use href='%23g20' x='12798' y='-996'/><use href='%23g20' x='13631' y='-996'/><use href='%23g18' x='14464' y='-996'/><use href='%23g23' x='14908' y='-996'/><use href='%23g22' x='15186' y='-996'/><use href='%23g22' x='18714' y='-996'/><use href='%23g24' x='18964' y='-996'/><use href='%23g17' x='19358' y='-996'/><use href='%23g16' x='19747' y='-996'/><use href='%23g17' x='20247' y='-996'/><use href='%23g17' x='20636' y='-996'/><use href='%23g22' x='21025' y='-996'/>"
+			RETURN
+			    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 25000 3060'><defs>" & _glyphen & "</defs><g fill='white' transform='translate(224,1780) scale(1,-1)'>" & _formel & _ziffern & "</g></svg>"
+		displayFolder: 8 LinkedIn
+		lineageTag: efde0b06-7be1-4b4a-9c23-8724d2e313c7
+		dataCategory: ImageUrl
+
+	/// Berechnet die Kennzahl mit den Parametern der jeweiligen Zeile, unabhängig von der Auswahl im Bericht.
+	measure Istwert =
+			VAR _nr = MAX ( Kontrollwerte[Kennzahl Nr] )
+			VAR _x = MAX ( Kontrollwerte[Startalter] )
+			VAR _z = MAX ( Kontrollwerte[Planende] )
+			VAR _k = MAX ( Kontrollwerte[Kapital] )
+			VAR _basis = MAX ( Kontrollwerte[Sterblichkeit] )
+			VAR _s = MAX ( Kontrollwerte[Trend] )
+			VAR _ip = MAX ( Kontrollwerte[Rendite Plan] )
+			VAR _pfad = MAX ( Kontrollwerte[Renditepfad] )
+			VAR _ir = MAX ( Kontrollwerte[Verzinsung Rente] )
+			VAR _h = MAX ( Kontrollwerte[Entnahmequote] )
+			VAR _g = MAX ( Kontrollwerte[Garantiezeit] )
+			VAR _disk = MAX ( Kontrollwerte[Diskontzins] )
+			RETURN
+			    CALCULATE (
+			        SWITCH (
+			            _nr,
+			            1, CALCULATE ( [S Frau], 'Alter'[Alter] = _z ),
+			            2, [ä Unisex],
+			            3, [Garantierente],
+			            4, CALCULATE ( [Monatsrate], 'Alter'[Alter] = _z ),
+			            5, [Restkapital],
+			            6, CALCULATE ( [Summe Plan], 'Alter'[Alter] = _z ),
+			            7, [Break-even-Alter] + 0,
+			            8, [Break-even nur Garantie] + 0,
+			            9, [BW Plan zu Lebzeiten],
+			            10, [BW Plan Nachlass],
+			            11, [BW Rente zu Lebzeiten]
+			        ),
+			        'P Startalter'[Startalter] = _x,
+			        'P Planende'[Planende] = _z,
+			        'P Kapital'[Kapital] = _k,
+			        'P Sterblichkeit'[Sterblichkeit] = _basis,
+			        'P Trend'[Trend] = _s,
+			        'P Rendite Plan'[Rendite Plan] = _ip,
+			        'P Renditepfad'[Renditepfad] = _pfad,
+			        'P Verzinsung Rente'[Verzinsung Rente] = _ir,
+			        'P Entnahmequote'[Entnahmequote] = _h,
+			        'P Garantiezeit'[Garantiezeit] = _g,
+			        'P Diskontzins'[Diskontzins] = _disk,
+			        'Geschlecht'[Geschlecht] = "Frau",
+			        REMOVEFILTERS ( 'Alter' )
+			    )
+		formatString: #,0.0000
+		displayFolder: 9 Kontrolle
+		lineageTag: 89557b8d-02c4-453f-8b3d-cbb702fee848
+
+	/// Muss in jeder Zeile 0,0000 ergeben.
+	measure Abweichung = IF ( HASONEVALUE ( Kontrollwerte[Nr] ), [Istwert] - MAX ( Kontrollwerte[Sollwert] ) )
+		formatString: #,0.0000
+		displayFolder: 9 Kontrolle
+		lineageTag: b8eff651-fa0a-41cf-8f1d-d47139924838
+
+	/// Gesamtergebnis der Selbstprüfung.
+	measure Prüfergebnis =
+			VAR _fehler = COUNTROWS ( FILTER ( ALL ( Kontrollwerte ), ABS ( [Istwert] - Kontrollwerte[Sollwert] ) > 0.001 ) )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        COUNTROWS ( ALL ( Kontrollwerte ) ) = 0, "Bitte zuerst aktualisieren",
+			        _fehler > 0, _fehler & " Abweichungen",
+			        "Alle Kontrollwerte stimmen"
+			    )
+		displayFolder: 9 Kontrolle
+		lineageTag: 5f35efb7-5ac9-4268-bd97-e8138c813bd9
+
+	column Leer
+		dataType: string
+		isHidden
+		lineageTag: e34db3cc-1b8d-4b5a-94dd-3131370030bd
+		summarizeBy: none
+		sourceColumn: Leer
+
+		annotation SummarizationSetBy = User
+
+	partition _Kennzahlen = m
+		mode: import
+		source =
+				let
+				    Quelle = #table(
+				        type table [#"Leer" = text],
+				        {
+				        }
+				    )
+				in
+				    Quelle
+
+	annotation PBI_ResultType = Table
+

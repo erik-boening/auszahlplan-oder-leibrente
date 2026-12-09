@@ -1,0 +1,35 @@
+/// Auswahlwerte: Kapital bei Beginn.
+table 'P Kapital'
+	lineageTag: bf2c100c-ba5b-4c3d-ad34-f7fbd6ee6d88
+
+	column Kapital
+		dataType: int64
+		formatString: #,0\ "€"
+		lineageTag: cbc1e4ff-e4e1-40b1-b1d3-c7cc8da04ae0
+		summarizeBy: none
+		sourceColumn: Kapital
+
+		annotation SummarizationSetBy = User
+
+	partition 'P Kapital' = m
+		mode: import
+		source =
+				let
+				    Quelle = #table(
+				        type table [#"Kapital" = Int64.Type],
+				        {
+				            {10000},
+				            {25000},
+				            {50000},
+				            {75000},
+				            {100000},
+				            {150000},
+				            {200000},
+				            {300000}
+				        }
+				    )
+				in
+				    Quelle
+
+	annotation PBI_ResultType = Table
+

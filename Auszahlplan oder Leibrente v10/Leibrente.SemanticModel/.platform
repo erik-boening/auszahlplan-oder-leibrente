@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Leibrente"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "60613954-04dc-5110-8add-38aee1de1841"
+  }
+}

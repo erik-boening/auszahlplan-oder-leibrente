@@ -1,0 +1,155 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "f1724ce9ed2d4c1ceb4b",
+  "position": {
+    "x": 44,
+    "y": 864,
+    "z": 80000,
+    "height": 450,
+    "width": 992,
+    "tabOrder": 80000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Annahmen",
+                    "textStyle": {
+                      "fontSize": "20pt",
+                      "color": "#BFE3DB",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "100.000 € ab 65, Auszahlplan bis 85, volle Entnahme, Rate alle drei Jahre neu. 2,5 % Verzinsung nach Kosten, Rechnungszins 1,0 %, Rentenkosten 1,5 %, unisex 50:50, keine Garantiezeit. Paare: beide 65, unabhängige Sterblichkeit. Vor Steuern. Verglichen werden die beiden reinen Formen. Die Mischform (80 % Leibrente, 20 % weiter angelegt) ist nicht enthalten.",
+                    "textStyle": {
+                      "fontSize": "18pt",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "8pt",
+                      "color": "#12263A"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Quellen",
+                    "textStyle": {
+                      "fontSize": "20pt",
+                      "color": "#BFE3DB",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "AltZertG § 1 Abs. 1 ab 2027 (BGBl. 2026 I Nr. 156). Destatis, GENESIS-Tabelle 12621-0001 (dl-de/by-2-0). DAV 2004 R, Aggregattafel. Stiftung Warentest Finanzen 12/2026. Keine Anlageberatung.",
+                    "textStyle": {
+                      "fontSize": "18pt",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

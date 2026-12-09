@@ -1,0 +1,237 @@
+/// Sollwerte aus der separaten Python-Rechnung (Ordner Validierung), acht Szenarien.
+table Kontrollwerte
+	lineageTag: 92da1737-c660-4b91-820b-d897bce471f4
+
+	column Nr
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a650f45-94ce-4022-a8a4-720de0704ccf
+		summarizeBy: none
+		sourceColumn: Nr
+
+		annotation SummarizationSetBy = User
+
+	column Fall
+		dataType: string
+		lineageTag: 49f99fc1-2ee8-4dd8-8773-441e7ab07fb8
+		summarizeBy: none
+		sourceColumn: Fall
+
+		annotation SummarizationSetBy = User
+
+	column 'Kennzahl Nr'
+		dataType: int64
+		formatString: 0
+		lineageTag: 07e5a9ef-dbd5-4402-8c4e-c84edc72255b
+		summarizeBy: none
+		sourceColumn: Kennzahl Nr
+
+		annotation SummarizationSetBy = User
+
+	column Kennzahl
+		dataType: string
+		lineageTag: 4838bc7c-2a35-4177-9bd0-2590ffb10014
+		summarizeBy: none
+		sourceColumn: Kennzahl
+
+		annotation SummarizationSetBy = User
+
+	column Startalter
+		dataType: int64
+		lineageTag: 8484da5c-e5b5-4c31-9808-c22a844be110
+		summarizeBy: none
+		sourceColumn: Startalter
+
+		annotation SummarizationSetBy = User
+
+	column Planende
+		dataType: int64
+		lineageTag: 9d6ecd95-84fb-47a9-9d5e-53181d5d04f6
+		summarizeBy: none
+		sourceColumn: Planende
+
+		annotation SummarizationSetBy = User
+
+	column Kapital
+		dataType: int64
+		lineageTag: 40335f66-c14b-4906-b0de-b6cf4014a081
+		summarizeBy: none
+		sourceColumn: Kapital
+
+		annotation SummarizationSetBy = User
+
+	column Sterblichkeit
+		dataType: string
+		lineageTag: 67a8f4d7-e59d-4f8a-9c14-d33a8f30a8fe
+		summarizeBy: none
+		sourceColumn: Sterblichkeit
+
+		annotation SummarizationSetBy = User
+
+	column Trend
+		dataType: double
+		lineageTag: c360a99e-34be-47aa-819c-bd9278793765
+		summarizeBy: none
+		sourceColumn: Trend
+
+		annotation SummarizationSetBy = User
+
+	column 'Rendite Plan'
+		dataType: double
+		lineageTag: 8ffcc32c-46dc-4b99-9bbe-ca1df541602a
+		summarizeBy: none
+		sourceColumn: Rendite Plan
+
+		annotation SummarizationSetBy = User
+
+	column Renditepfad
+		dataType: string
+		lineageTag: 2e28206b-80a7-4ce1-b591-9667abe53695
+		summarizeBy: none
+		sourceColumn: Renditepfad
+
+		annotation SummarizationSetBy = User
+
+	column 'Verzinsung Rente'
+		dataType: double
+		lineageTag: 2b81fba5-e49f-45ab-ab1a-5fd36e13b5da
+		summarizeBy: none
+		sourceColumn: Verzinsung Rente
+
+		annotation SummarizationSetBy = User
+
+	column Entnahmequote
+		dataType: double
+		lineageTag: e3fb6d99-4e3a-436e-a7d8-e8b240d15fba
+		summarizeBy: none
+		sourceColumn: Entnahmequote
+
+		annotation SummarizationSetBy = User
+
+	column Garantiezeit
+		dataType: int64
+		lineageTag: 43a6c352-c3fa-4d4b-a140-42915277ec48
+		summarizeBy: none
+		sourceColumn: Garantiezeit
+
+		annotation SummarizationSetBy = User
+
+	column Diskontzins
+		dataType: double
+		lineageTag: 60c6e61c-a1d9-4988-93b6-783a06665b94
+		summarizeBy: none
+		sourceColumn: Diskontzins
+
+		annotation SummarizationSetBy = User
+
+	column Sollwert
+		dataType: double
+		formatString: #,0.0000
+		lineageTag: 3e4c1651-f178-4e7e-b8f2-a0cae04aa02a
+		summarizeBy: none
+		sourceColumn: Sollwert
+
+		annotation SummarizationSetBy = User
+
+	partition Kontrollwerte = m
+		mode: import
+		source =
+				let
+				    Quelle = #table(
+				        type table [#"Nr" = Int64.Type, #"Fall" = text, #"Kennzahl Nr" = Int64.Type, #"Kennzahl" = text, #"Startalter" = Int64.Type, #"Planende" = Int64.Type, #"Kapital" = Int64.Type, #"Sterblichkeit" = text, #"Trend" = number, #"Rendite Plan" = number, #"Renditepfad" = text, #"Verzinsung Rente" = number, #"Entnahmequote" = number, #"Garantiezeit" = Int64.Type, #"Diskontzins" = number, #"Sollwert" = number],
+				        {
+				            {1, "Grundfall", 1, "Überleben bis Planende, Frau", 65, 85, 100000, "Bevölkerung", 0.0, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 0.6026951},
+				            {2, "Grundfall", 2, "Rentenbarwertfaktor unisex", 65, 85, 100000, "Bevölkerung", 0.0, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 25.29275384},
+				            {3, "Grundfall", 3, "Garantierente", 65, 85, 100000, "Bevölkerung", 0.0, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 324.60603835},
+				            {4, "Grundfall", 4, "Letzte Rate", 65, 85, 100000, "Bevölkerung", 0.0, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 724.38774599},
+				            {5, "Grundfall", 5, "Restkapital", 65, 85, 100000, "Bevölkerung", 0.0, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 425.345178},
+				            {6, "Grundfall", 6, "Summe Auszahlplan", 65, 85, 100000, "Bevölkerung", 0.0, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 129795.22022293},
+				            {7, "Grundfall", 7, "Break-even-Alter (0 = keiner)", 65, 85, 100000, "Bevölkerung", 0.0, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 93.0},
+				            {8, "Grundfall", 8, "Break-even nur Garantie (0 = keiner)", 65, 85, 100000, "Bevölkerung", 0.0, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 99.0},
+				            {9, "Grundfall", 9, "Barwert Plan zu Lebzeiten, Frau", 65, 85, 100000, "Bevölkerung", 0.0, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 85021.33317649},
+				            {10, "Grundfall", 10, "Barwert Plan Nachlass, Frau", 65, 85, 100000, "Bevölkerung", 0.0, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 14978.66682351},
+				            {11, "Grundfall", 11, "Barwert Rente zu Lebzeiten, Frau", 65, 85, 100000, "Bevölkerung", 0.0, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 72701.04843809},
+				            {12, "Sterblichkeitstrend", 1, "Überleben bis Planende, Frau", 65, 85, 100000, "Bevölkerung", 0.008, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 0.64075554},
+				            {13, "Sterblichkeitstrend", 2, "Rentenbarwertfaktor unisex", 65, 85, 100000, "Bevölkerung", 0.008, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 25.29275384},
+				            {14, "Sterblichkeitstrend", 3, "Garantierente", 65, 85, 100000, "Bevölkerung", 0.008, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 324.60603835},
+				            {15, "Sterblichkeitstrend", 4, "Letzte Rate", 65, 85, 100000, "Bevölkerung", 0.008, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 724.38774599},
+				            {16, "Sterblichkeitstrend", 5, "Restkapital", 65, 85, 100000, "Bevölkerung", 0.008, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 425.345178},
+				            {17, "Sterblichkeitstrend", 6, "Summe Auszahlplan", 65, 85, 100000, "Bevölkerung", 0.008, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 129795.22022293},
+				            {18, "Sterblichkeitstrend", 7, "Break-even-Alter (0 = keiner)", 65, 85, 100000, "Bevölkerung", 0.008, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 93.0},
+				            {19, "Sterblichkeitstrend", 8, "Break-even nur Garantie (0 = keiner)", 65, 85, 100000, "Bevölkerung", 0.008, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 99.0},
+				            {20, "Sterblichkeitstrend", 9, "Barwert Plan zu Lebzeiten, Frau", 65, 85, 100000, "Bevölkerung", 0.008, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 86181.33891195},
+				            {21, "Sterblichkeitstrend", 10, "Barwert Plan Nachlass, Frau", 65, 85, 100000, "Bevölkerung", 0.008, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 13818.66108805},
+				            {22, "Sterblichkeitstrend", 11, "Barwert Rente zu Lebzeiten, Frau", 65, 85, 100000, "Bevölkerung", 0.008, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 76185.22046137},
+				            {23, "Versicherte (DAV)", 1, "Überleben bis Planende, Frau", 65, 85, 100000, "DAV 2. Ordnung", 0.0, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 0.81413392},
+				            {24, "Versicherte (DAV)", 2, "Rentenbarwertfaktor unisex", 65, 85, 100000, "DAV 2. Ordnung", 0.0, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 25.29275384},
+				            {25, "Versicherte (DAV)", 3, "Garantierente", 65, 85, 100000, "DAV 2. Ordnung", 0.0, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 324.60603835},
+				            {26, "Versicherte (DAV)", 4, "Letzte Rate", 65, 85, 100000, "DAV 2. Ordnung", 0.0, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 724.38774599},
+				            {27, "Versicherte (DAV)", 5, "Restkapital", 65, 85, 100000, "DAV 2. Ordnung", 0.0, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 425.345178},
+				            {28, "Versicherte (DAV)", 6, "Summe Auszahlplan", 65, 85, 100000, "DAV 2. Ordnung", 0.0, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 129795.22022293},
+				            {29, "Versicherte (DAV)", 7, "Break-even-Alter (0 = keiner)", 65, 85, 100000, "DAV 2. Ordnung", 0.0, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 93.0},
+				            {30, "Versicherte (DAV)", 8, "Break-even nur Garantie (0 = keiner)", 65, 85, 100000, "DAV 2. Ordnung", 0.0, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 99.0},
+				            {31, "Versicherte (DAV)", 9, "Barwert Plan zu Lebzeiten, Frau", 65, 85, 100000, "DAV 2. Ordnung", 0.0, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 93559.40373841},
+				            {32, "Versicherte (DAV)", 10, "Barwert Plan Nachlass, Frau", 65, 85, 100000, "DAV 2. Ordnung", 0.0, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 6440.59626159},
+				            {33, "Versicherte (DAV)", 11, "Barwert Rente zu Lebzeiten, Frau", 65, 85, 100000, "DAV 2. Ordnung", 0.0, 0.025, "Konstant", 0.025, 1.0, 0, 0.025, 91679.98563204},
+				            {34, "Einbruch zu Beginn", 1, "Überleben bis Planende, Frau", 65, 85, 100000, "Bevölkerung", 0.0, 0.025, "Einbruch zu Beginn", 0.025, 1.0, 0, 0.025, 0.6026951},
+				            {35, "Einbruch zu Beginn", 2, "Rentenbarwertfaktor unisex", 65, 85, 100000, "Bevölkerung", 0.0, 0.025, "Einbruch zu Beginn", 0.025, 1.0, 0, 0.025, 25.29275384},
+				            {36, "Einbruch zu Beginn", 3, "Garantierente", 65, 85, 100000, "Bevölkerung", 0.0, 0.025, "Einbruch zu Beginn", 0.025, 1.0, 0, 0.025, 324.60603835},
+				            {37, "Einbruch zu Beginn", 4, "Letzte Rate", 65, 85, 100000, "Bevölkerung", 0.0, 0.025, "Einbruch zu Beginn", 0.025, 1.0, 0, 0.025, 706.71996102},
+				            {38, "Einbruch zu Beginn", 5, "Restkapital", 65, 85, 100000, "Bevölkerung", 0.0, 0.025, "Einbruch zu Beginn", 0.025, 1.0, 0, 0.025, 773.02472679},
+				            {39, "Einbruch zu Beginn", 6, "Summe Auszahlplan", 65, 85, 100000, "Bevölkerung", 0.0, 0.025, "Einbruch zu Beginn", 0.025, 1.0, 0, 0.025, 108303.6412876},
+				            {40, "Einbruch zu Beginn", 7, "Break-even-Alter (0 = keiner)", 65, 85, 100000, "Bevölkerung", 0.0, 0.025, "Einbruch zu Beginn", 0.025, 1.0, 0, 0.025, 89.0},
+				            {41, "Einbruch zu Beginn", 8, "Break-even nur Garantie (0 = keiner)", 65, 85, 100000, "Bevölkerung", 0.0, 0.025, "Einbruch zu Beginn", 0.025, 1.0, 0, 0.025, 93.0},
+				            {42, "Einbruch zu Beginn", 9, "Barwert Plan zu Lebzeiten, Frau", 65, 85, 100000, "Bevölkerung", 0.0, 0.025, "Einbruch zu Beginn", 0.025, 1.0, 0, 0.025, 69964.44872694},
+				            {43, "Einbruch zu Beginn", 10, "Barwert Plan Nachlass, Frau", 65, 85, 100000, "Bevölkerung", 0.0, 0.025, "Einbruch zu Beginn", 0.025, 1.0, 0, 0.025, 11692.77751282},
+				            {44, "Einbruch zu Beginn", 11, "Barwert Rente zu Lebzeiten, Frau", 65, 85, 100000, "Bevölkerung", 0.0, 0.025, "Einbruch zu Beginn", 0.025, 1.0, 0, 0.025, 72701.04843809},
+				            {45, "Negative Rendite", 1, "Überleben bis Planende, Frau", 65, 85, 100000, "Bevölkerung", 0.0, -0.02, "Konstant", 0.025, 1.0, 0, 0.025, 0.6026951},
+				            {46, "Negative Rendite", 2, "Rentenbarwertfaktor unisex", 65, 85, 100000, "Bevölkerung", 0.0, -0.02, "Konstant", 0.025, 1.0, 0, 0.025, 25.29275384},
+				            {47, "Negative Rendite", 3, "Garantierente", 65, 85, 100000, "Bevölkerung", 0.0, -0.02, "Konstant", 0.025, 1.0, 0, 0.025, 324.60603835},
+				            {48, "Negative Rendite", 4, "Letzte Rate", 65, 85, 100000, "Bevölkerung", 0.0, -0.02, "Konstant", 0.025, 1.0, 0, 0.025, 263.21087885},
+				            {49, "Negative Rendite", 5, "Restkapital", 65, 85, 100000, "Bevölkerung", 0.0, -0.02, "Konstant", 0.025, 1.0, 0, 0.025, 0.0},
+				            {50, "Negative Rendite", 6, "Summe Auszahlplan", 65, 85, 100000, "Bevölkerung", 0.0, -0.02, "Konstant", 0.025, 1.0, 0, 0.025, 82581.77562292},
+				            {51, "Negative Rendite", 7, "Break-even-Alter (0 = keiner)", 65, 85, 100000, "Bevölkerung", 0.0, -0.02, "Konstant", 0.025, 1.0, 0, 0.025, 81.0},
+				            {52, "Negative Rendite", 8, "Break-even nur Garantie (0 = keiner)", 65, 85, 100000, "Bevölkerung", 0.0, -0.02, "Konstant", 0.025, 1.0, 0, 0.025, 87.0},
+				            {53, "Negative Rendite", 9, "Barwert Plan zu Lebzeiten, Frau", 65, 85, 100000, "Bevölkerung", 0.0, -0.02, "Konstant", 0.025, 1.0, 0, 0.025, 58839.65132979},
+				            {54, "Negative Rendite", 10, "Barwert Plan Nachlass, Frau", 65, 85, 100000, "Bevölkerung", 0.0, -0.02, "Konstant", 0.025, 1.0, 0, 0.025, 9936.01989118},
+				            {55, "Negative Rendite", 11, "Barwert Rente zu Lebzeiten, Frau", 65, 85, 100000, "Bevölkerung", 0.0, -0.02, "Konstant", 0.025, 1.0, 0, 0.025, 72701.04843809},
+				            {56, "Vorsprung wechselt", 1, "Überleben bis Planende, Frau", 65, 85, 100000, "Bevölkerung", 0.0, 0.01, "Konstant", 0.04, 0.8, 0, 0.025, 0.6026951},
+				            {57, "Vorsprung wechselt", 2, "Rentenbarwertfaktor unisex", 65, 85, 100000, "Bevölkerung", 0.0, 0.01, "Konstant", 0.04, 0.8, 0, 0.025, 25.29275384},
+				            {58, "Vorsprung wechselt", 3, "Garantierente", 65, 85, 100000, "Bevölkerung", 0.0, 0.01, "Konstant", 0.04, 0.8, 0, 0.025, 324.60603835},
+				            {59, "Vorsprung wechselt", 4, "Letzte Rate", 65, 85, 100000, "Bevölkerung", 0.0, 0.01, "Konstant", 0.04, 0.8, 0, 0.025, 732.61933091},
+				            {60, "Vorsprung wechselt", 5, "Restkapital", 65, 85, 100000, "Bevölkerung", 0.0, 0.01, "Konstant", 0.04, 0.8, 0, 0.025, 4653.99991403},
+				            {61, "Vorsprung wechselt", 6, "Summe Auszahlplan", 65, 85, 100000, "Bevölkerung", 0.0, 0.01, "Konstant", 0.04, 0.8, 0, 0.025, 112097.77852296},
+				            {62, "Vorsprung wechselt", 7, "Break-even-Alter (0 = keiner)", 65, 85, 100000, "Bevölkerung", 0.0, 0.01, "Konstant", 0.04, 0.8, 0, 0.025, 87.0},
+				            {63, "Vorsprung wechselt", 8, "Break-even nur Garantie (0 = keiner)", 65, 85, 100000, "Bevölkerung", 0.0, 0.01, "Konstant", 0.04, 0.8, 0, 0.025, 94.0},
+				            {64, "Vorsprung wechselt", 9, "Barwert Plan zu Lebzeiten, Frau", 65, 85, 100000, "Bevölkerung", 0.0, 0.01, "Konstant", 0.04, 0.8, 0, 0.025, 71009.85875046},
+				            {65, "Vorsprung wechselt", 10, "Barwert Plan Nachlass, Frau", 65, 85, 100000, "Bevölkerung", 0.0, 0.01, "Konstant", 0.04, 0.8, 0, 0.025, 15290.89163207},
+				            {66, "Vorsprung wechselt", 11, "Barwert Rente zu Lebzeiten, Frau", 65, 85, 100000, "Bevölkerung", 0.0, 0.01, "Konstant", 0.04, 0.8, 0, 0.025, 85985.52624047},
+				            {67, "Kein Break-even", 1, "Überleben bis Planende, Frau", 65, 85, 100000, "Bevölkerung", 0.0, 0.07, "Konstant", 0.01, 1.0, 0, 0.025, 0.6026951},
+				            {68, "Kein Break-even", 2, "Rentenbarwertfaktor unisex", 65, 85, 100000, "Bevölkerung", 0.0, 0.07, "Konstant", 0.01, 1.0, 0, 0.025, 25.29275384},
+				            {69, "Kein Break-even", 3, "Garantierente", 65, 85, 100000, "Bevölkerung", 0.0, 0.07, "Konstant", 0.01, 1.0, 0, 0.025, 324.60603835},
+				            {70, "Kein Break-even", 4, "Letzte Rate", 65, 85, 100000, "Bevölkerung", 0.0, 0.07, "Konstant", 0.01, 1.0, 0, 0.025, 1860.56985106},
+				            {71, "Kein Break-even", 5, "Restkapital", 65, 85, 100000, "Bevölkerung", 0.0, 0.07, "Konstant", 0.01, 1.0, 0, 0.025, 3173.17380274},
+				            {72, "Kein Break-even", 6, "Summe Auszahlplan", 65, 85, 100000, "Bevölkerung", 0.0, 0.07, "Konstant", 0.01, 1.0, 0, 0.025, 219294.96963247},
+				            {73, "Kein Break-even", 7, "Break-even-Alter (0 = keiner)", 65, 85, 100000, "Bevölkerung", 0.0, 0.07, "Konstant", 0.01, 1.0, 0, 0.025, 0.0},
+				            {74, "Kein Break-even", 8, "Break-even nur Garantie (0 = keiner)", 65, 85, 100000, "Bevölkerung", 0.0, 0.07, "Konstant", 0.01, 1.0, 0, 0.025, 0.0},
+				            {75, "Kein Break-even", 9, "Barwert Plan zu Lebzeiten, Frau", 65, 85, 100000, "Bevölkerung", 0.0, 0.07, "Konstant", 0.01, 1.0, 0, 0.025, 131742.88924935},
+				            {76, "Kein Break-even", 10, "Barwert Plan Nachlass, Frau", 65, 85, 100000, "Bevölkerung", 0.0, 0.07, "Konstant", 0.01, 1.0, 0, 0.025, 23646.89746793},
+				            {77, "Kein Break-even", 11, "Barwert Rente zu Lebzeiten, Frau", 65, 85, 100000, "Bevölkerung", 0.0, 0.07, "Konstant", 0.01, 1.0, 0, 0.025, 62150.94629083},
+				            {78, "Später Start, Garantiezeit", 1, "Überleben bis Planende, Frau", 67, 90, 100000, "Bevölkerung", 0.0, 0.025, "Einbruch spät", 0.025, 1.0, 10, 0.01, 0.37246465},
+				            {79, "Später Start, Garantiezeit", 2, "Rentenbarwertfaktor unisex", 67, 90, 100000, "Bevölkerung", 0.0, 0.025, "Einbruch spät", 0.025, 1.0, 10, 0.01, 23.92784055},
+				            {80, "Später Start, Garantiezeit", 3, "Garantierente", 67, 90, 100000, "Bevölkerung", 0.0, 0.025, "Einbruch spät", 0.025, 1.0, 10, 0.01, 343.12250651},
+				            {81, "Später Start, Garantiezeit", 4, "Letzte Rate", 67, 90, 100000, "Bevölkerung", 0.0, 0.025, "Einbruch spät", 0.025, 1.0, 10, 0.01, 349.30349348},
+				            {82, "Später Start, Garantiezeit", 5, "Restkapital", 67, 90, 100000, "Bevölkerung", 0.0, 0.025, "Einbruch spät", 0.025, 1.0, 10, 0.01, 357.38437967},
+				            {83, "Später Start, Garantiezeit", 6, "Summe Auszahlplan", 67, 90, 100000, "Bevölkerung", 0.0, 0.025, "Einbruch spät", 0.025, 1.0, 10, 0.01, 153223.42217499},
+				            {84, "Später Start, Garantiezeit", 7, "Break-even-Alter (0 = keiner)", 67, 90, 100000, "Bevölkerung", 0.0, 0.025, "Einbruch spät", 0.025, 1.0, 10, 0.01, 97.0},
+				            {85, "Später Start, Garantiezeit", 8, "Break-even nur Garantie (0 = keiner)", 67, 90, 100000, "Bevölkerung", 0.0, 0.025, "Einbruch spät", 0.025, 1.0, 10, 0.01, 105.0},
+				            {86, "Später Start, Garantiezeit", 9, "Barwert Plan zu Lebzeiten, Frau", 67, 90, 100000, "Bevölkerung", 0.0, 0.025, "Einbruch spät", 0.025, 1.0, 10, 0.01, 102647.94822219},
+				            {87, "Später Start, Garantiezeit", 10, "Barwert Plan Nachlass, Frau", 67, 90, 100000, "Bevölkerung", 0.0, 0.025, "Einbruch spät", 0.025, 1.0, 10, 0.01, 31120.19498344},
+				            {88, "Später Start, Garantiezeit", 11, "Barwert Rente zu Lebzeiten, Frau", 67, 90, 100000, "Bevölkerung", 0.0, 0.025, "Einbruch spät", 0.025, 1.0, 10, 0.01, 84221.37701767}
+				        }
+				    )
+				in
+				    Quelle
+
+	annotation PBI_ResultType = Table
+

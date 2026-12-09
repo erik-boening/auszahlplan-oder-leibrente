@@ -1,0 +1,36 @@
+/// Auswahlwerte: Inflation.
+table 'P Inflation'
+	lineageTag: 6673dfa9-2a22-4cf3-ad46-6a195f8018d1
+
+	column Inflation
+		dataType: double
+		formatString: 0.0\ %
+		lineageTag: 39793910-a72f-4efe-b8dc-a737a77c561a
+		summarizeBy: none
+		sourceColumn: Inflation
+
+		annotation SummarizationSetBy = User
+
+	partition 'P Inflation' = m
+		mode: import
+		source =
+				let
+				    Quelle = #table(
+				        type table [#"Inflation" = number],
+				        {
+				            {0.0},
+				            {0.005},
+				            {0.01},
+				            {0.015},
+				            {0.02},
+				            {0.025},
+				            {0.03},
+				            {0.035},
+				            {0.04}
+				        }
+				    )
+				in
+				    Quelle
+
+	annotation PBI_ResultType = Table
+

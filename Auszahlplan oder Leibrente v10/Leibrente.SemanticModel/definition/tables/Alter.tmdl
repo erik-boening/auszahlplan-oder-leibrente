@@ -1,0 +1,84 @@
+/// Altersachse für Diagramme und Summen.
+table Alter
+	lineageTag: dddc29c6-0c0f-45b8-a415-af0723fd59f0
+
+	column Alter
+		dataType: int64
+		formatString: 0
+		lineageTag: dcfc39cd-afe1-471a-b4b5-4a8c6bcab426
+		summarizeBy: none
+		sourceColumn: Alter
+
+		annotation SummarizationSetBy = User
+
+	partition Alter = m
+		mode: import
+		source =
+				let
+				    Quelle = #table(
+				        type table [#"Alter" = Int64.Type],
+				        {
+				            {65},
+				            {66},
+				            {67},
+				            {68},
+				            {69},
+				            {70},
+				            {71},
+				            {72},
+				            {73},
+				            {74},
+				            {75},
+				            {76},
+				            {77},
+				            {78},
+				            {79},
+				            {80},
+				            {81},
+				            {82},
+				            {83},
+				            {84},
+				            {85},
+				            {86},
+				            {87},
+				            {88},
+				            {89},
+				            {90},
+				            {91},
+				            {92},
+				            {93},
+				            {94},
+				            {95},
+				            {96},
+				            {97},
+				            {98},
+				            {99},
+				            {100},
+				            {101},
+				            {102},
+				            {103},
+				            {104},
+				            {105},
+				            {106},
+				            {107},
+				            {108},
+				            {109},
+				            {110},
+				            {111},
+				            {112},
+				            {113},
+				            {114},
+				            {115},
+				            {116},
+				            {117},
+				            {118},
+				            {119},
+				            {120},
+				            {121}
+				        }
+				    )
+				in
+				    Quelle
+
+	annotation PBI_ResultType = Table
+

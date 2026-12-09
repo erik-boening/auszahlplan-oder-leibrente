@@ -1,0 +1,29 @@
+/// Auswahlwerte: Sterblichkeit der Person.
+table 'P Sterblichkeit'
+	lineageTag: 49242bc9-59ca-4d90-ae76-9593918e25f5
+
+	column Sterblichkeit
+		dataType: string
+		lineageTag: 7a7dcef1-6737-4239-bbe1-6a7e3c34a246
+		summarizeBy: none
+		sourceColumn: Sterblichkeit
+
+		annotation SummarizationSetBy = User
+
+	partition 'P Sterblichkeit' = m
+		mode: import
+		source =
+				let
+				    Quelle = #table(
+				        type table [#"Sterblichkeit" = text],
+				        {
+				            {"Bevölkerung"},
+				            {"DAV 1. Ordnung"},
+				            {"DAV 2. Ordnung"}
+				        }
+				    )
+				in
+				    Quelle
+
+	annotation PBI_ResultType = Table
+

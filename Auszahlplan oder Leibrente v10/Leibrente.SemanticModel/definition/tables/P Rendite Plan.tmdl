@@ -1,0 +1,48 @@
+/// Auswahlwerte: Rendite Auszahlplan (Durchschnitt).
+table 'P Rendite Plan'
+	lineageTag: 04f361bf-7b94-4940-8472-8f775ff7aa05
+
+	column 'Rendite Plan'
+		dataType: double
+		formatString: 0.0\ %
+		lineageTag: c40fc4d5-9e8d-4dbd-b4db-93ac6c463cbe
+		summarizeBy: none
+		sourceColumn: Rendite Plan
+
+		annotation SummarizationSetBy = User
+
+	partition 'P Rendite Plan' = m
+		mode: import
+		source =
+				let
+				    Quelle = #table(
+				        type table [#"Rendite Plan" = number],
+				        {
+				            {-0.03},
+				            {-0.025},
+				            {-0.02},
+				            {-0.015},
+				            {-0.01},
+				            {-0.005},
+				            {0.0},
+				            {0.005},
+				            {0.01},
+				            {0.015},
+				            {0.02},
+				            {0.025},
+				            {0.03},
+				            {0.035},
+				            {0.04},
+				            {0.045},
+				            {0.05},
+				            {0.055},
+				            {0.06},
+				            {0.065},
+				            {0.07}
+				        }
+				    )
+				in
+				    Quelle
+
+	annotation PBI_ResultType = Table
+

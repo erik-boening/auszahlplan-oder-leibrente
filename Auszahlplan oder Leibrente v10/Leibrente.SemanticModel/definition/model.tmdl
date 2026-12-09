@@ -1,0 +1,36 @@
+model Model
+	culture: de-DE
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: de-DE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Alter","Sterbetafel","Geschlecht","Person","Barwertvergleich","P Startalter","P Planende","P Kapital","P Sterblichkeit","P Trend","P Rendite Plan","P Renditepfad","P Verzinsung Rente","P Entnahmequote","P Garantiezeit","P Diskontzins","P Inflation","Kontrollwerte","_Kennzahlen","Quelldatei","Zeitraum","Destatis Import","DAV 2004 R"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Alter
+ref table Sterbetafel
+ref table Geschlecht
+ref table Person
+ref table Barwertvergleich
+ref table 'P Startalter'
+ref table 'P Planende'
+ref table 'P Kapital'
+ref table 'P Sterblichkeit'
+ref table 'P Trend'
+ref table 'P Rendite Plan'
+ref table 'P Renditepfad'
+ref table 'P Verzinsung Rente'
+ref table 'P Entnahmequote'
+ref table 'P Garantiezeit'
+ref table 'P Diskontzins'
+ref table 'P Inflation'
+ref table Kontrollwerte
+ref table _Kennzahlen
+
+ref cultureInfo de-DE
+

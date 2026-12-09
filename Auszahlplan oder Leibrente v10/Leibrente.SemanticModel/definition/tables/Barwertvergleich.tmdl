@@ -1,0 +1,56 @@
+/// Zeilen des Barwertdiagramms.
+table Barwertvergleich
+	lineageTag: d6de20e9-e1f1-469a-a88b-04cb1d1fee4a
+
+	column Nr
+		dataType: int64
+		formatString: 0
+		lineageTag: 41cde671-7a96-45d5-8332-7b89d684b797
+		summarizeBy: none
+		sourceColumn: Nr
+
+		annotation SummarizationSetBy = User
+
+	column Bezeichnung
+		dataType: string
+		lineageTag: 0f03aa92-e965-4038-9317-8fdf87faf000
+		summarizeBy: none
+		sourceColumn: Bezeichnung
+		sortByColumn: Nr
+
+		annotation SummarizationSetBy = User
+
+	column Form
+		dataType: string
+		lineageTag: deca5839-589f-49fa-b1d6-e55869a436ce
+		summarizeBy: none
+		sourceColumn: Form
+
+		annotation SummarizationSetBy = User
+
+	column Gruppe
+		dataType: string
+		lineageTag: faa379cc-9ad2-4568-9027-9daca65eed0a
+		summarizeBy: none
+		sourceColumn: Gruppe
+
+		annotation SummarizationSetBy = User
+
+	partition Barwertvergleich = m
+		mode: import
+		source =
+				let
+				    Quelle = #table(
+				        type table [#"Nr" = Int64.Type, #"Bezeichnung" = text, #"Form" = text, #"Gruppe" = text],
+				        {
+				            {1, "Auszahlplan, Frauen", "Auszahlplan", "Frau"},
+				            {2, "Leibrente, Frauen", "Leibrente", "Frau"},
+				            {3, "Auszahlplan, Männer", "Auszahlplan", "Mann"},
+				            {4, "Leibrente, Männer", "Leibrente", "Mann"}
+				        }
+				    )
+				in
+				    Quelle
+
+	annotation PBI_ResultType = Table
+

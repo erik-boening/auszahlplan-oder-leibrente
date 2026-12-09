@@ -1,0 +1,33 @@
+/// Auswahlwerte: Sterblichkeitstrend pro Jahr.
+table 'P Trend'
+	lineageTag: 0e4ba95e-c773-4a20-ae5e-7bd37c8d0385
+
+	column Trend
+		dataType: double
+		formatString: 0.0\ %
+		lineageTag: 8bf242a4-e910-4a8e-baac-7a9b104dea9a
+		summarizeBy: none
+		sourceColumn: Trend
+
+		annotation SummarizationSetBy = User
+
+	partition 'P Trend' = m
+		mode: import
+		source =
+				let
+				    Quelle = #table(
+				        type table [#"Trend" = number],
+				        {
+				            {0.0},
+				            {0.004},
+				            {0.008},
+				            {0.012},
+				            {0.016},
+				            {0.02}
+				        }
+				    )
+				in
+				    Quelle
+
+	annotation PBI_ResultType = Table
+

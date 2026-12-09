@@ -1,0 +1,189 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "7a46b64c17cdc55cf67e",
+  "position": {
+    "x": 268,
+    "y": 776,
+    "z": 104000,
+    "height": 410,
+    "width": 996,
+    "tabOrder": 104000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Alter"
+                    }
+                  },
+                  "Property": "Alter"
+                }
+              },
+              "queryRef": "Alter.Alter",
+              "nativeQueryRef": "Alter"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Kennzahlen"
+                    }
+                  },
+                  "Property": "S Person"
+                }
+              },
+              "queryRef": "_Kennzahlen.S Person",
+              "nativeQueryRef": "S Person",
+              "displayName": "Überleben"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Kennzahlen"
+                    }
+                  },
+                  "Property": "Sterblichkeitsgewinn"
+                }
+              },
+              "queryRef": "_Kennzahlen.Sterblichkeitsgewinn",
+              "nativeQueryRef": "Sterblichkeitsgewinn"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Kennzahlen"
+                    }
+                  },
+                  "Property": "Monatsrate"
+                }
+              },
+              "queryRef": "_Kennzahlen.Monatsrate",
+              "nativeQueryRef": "Monatsrate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Kennzahlen"
+                    }
+                  },
+                  "Property": "Depotwert"
+                }
+              },
+              "queryRef": "_Kennzahlen.Depotwert",
+              "nativeQueryRef": "Depotwert"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Kennzahlen"
+                    }
+                  },
+                  "Property": "Summe Plan"
+                }
+              },
+              "queryRef": "_Kennzahlen.Summe Plan",
+              "nativeQueryRef": "Summe Plan"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Kennzahlen"
+                    }
+                  },
+                  "Property": "Rente mit Überschüssen"
+                }
+              },
+              "queryRef": "_Kennzahlen.Rente mit Überschüssen",
+              "nativeQueryRef": "Rente mit Überschüssen",
+              "displayName": "Rente"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Kennzahlen"
+                    }
+                  },
+                  "Property": "Summe Rente"
+                }
+              },
+              "queryRef": "_Kennzahlen.Summe Rente",
+              "nativeQueryRef": "Summe Rente"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Kennzahlen"
+                    }
+                  },
+                  "Property": "Summe Garantierente"
+                }
+              },
+              "queryRef": "_Kennzahlen.Summe Garantierente",
+              "nativeQueryRef": "Summe Garantierente"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Werte je Alter'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
