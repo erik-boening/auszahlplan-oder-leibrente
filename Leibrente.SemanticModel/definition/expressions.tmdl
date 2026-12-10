@@ -1,5 +1,5 @@
 /// Pfad zur Destatis-Datei 12621-0001_de_flat.csv. Ändern über: Daten transformieren, Parameter bearbeiten.
-expression Quelldatei = "C:\Users\erik_\Downloads\Auszahlplan oder Leibrente v10\Auszahlplan oder Leibrente v10\Daten\12621-0001_de_flat.csv" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression Quelldatei = "C:\Users\erik_\GitHub\auszahlplan-oder-leibrente\Daten\12621-0001_de_flat.csv" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: c2d39895-ca72-4b90-8c6c-469254910009
 
 	annotation PBI_ResultType = Text

@@ -804,7 +804,12 @@ table _Kennzahlen
 
 	/// Formel in TeX-Satz, Zahlen live aus dem Modell. Quelle: Ordner Formeln im Projekt.
 	measure 'Formel 1' =
-			VAR _n1 = FORMAT ( 100 * [Lebt noch Frauen], "0.0", "de-DE" )
+			VAR _n1 = (
+			    VAR _v1 = 100 * [Lebt noch Frauen]
+			    VAR _w1 = ROUND ( ABS ( _v1 ), 1 )
+			    VAR _g1 = CONVERT ( TRUNC ( _w1 ), INTEGER )
+			    RETURN IF ( ISBLANK ( _v1 ), "", _g1 & "" & "," & RIGHT ( "0" & CONVERT ( ROUND ( ( _w1 - _g1 ) * 10, 0 ), INTEGER ), 1 ) )
+			)
 			VAR _ziffern =
 			    CONCATENATEX (
 			        GENERATESERIES ( 1, 1, 1 ),
@@ -837,10 +842,30 @@ table _Kennzahlen
 
 	/// Formel in TeX-Satz, Zahlen live aus dem Modell. Quelle: Ordner Formeln im Projekt.
 	measure 'Formel 2' =
-			VAR _n1 = FORMAT ( [K Kapital], "#,0", "de-DE" )
-			VAR _n2 = FORMAT ( [ä Unisex], "0.00", "de-DE" )
-			VAR _n3 = FORMAT ( 1 + [Rentenkosten], "0.000", "de-DE" )
-			VAR _n4 = FORMAT ( [Garantierente], "#,0", "de-DE" )
+			VAR _n1 = (
+			    VAR _v2 = [K Kapital]
+			    VAR _w2 = ROUND ( ABS ( _v2 ), 0 )
+			    VAR _g2 = CONVERT ( TRUNC ( _w2 ), INTEGER )
+			    RETURN IF ( ISBLANK ( _v2 ), "", IF ( _g2 >= 1000000, INT ( _g2 / 1000000 ) & "." & RIGHT ( "00" & MOD ( INT ( _g2 / 1000 ), 1000 ), 3 ) & "." & RIGHT ( "00" & MOD ( _g2, 1000 ), 3 ), IF ( _g2 >= 1000, INT ( _g2 / 1000 ) & "." & RIGHT ( "00" & MOD ( _g2, 1000 ), 3 ), _g2 & "" ) ) )
+			)
+			VAR _n2 = (
+			    VAR _v3 = [ä Unisex]
+			    VAR _w3 = ROUND ( ABS ( _v3 ), 2 )
+			    VAR _g3 = CONVERT ( TRUNC ( _w3 ), INTEGER )
+			    RETURN IF ( ISBLANK ( _v3 ), "", _g3 & "" & "," & RIGHT ( "00" & CONVERT ( ROUND ( ( _w3 - _g3 ) * 100, 0 ), INTEGER ), 2 ) )
+			)
+			VAR _n3 = (
+			    VAR _v4 = 1 + [Rentenkosten]
+			    VAR _w4 = ROUND ( ABS ( _v4 ), 3 )
+			    VAR _g4 = CONVERT ( TRUNC ( _w4 ), INTEGER )
+			    RETURN IF ( ISBLANK ( _v4 ), "", _g4 & "" & "," & RIGHT ( "000" & CONVERT ( ROUND ( ( _w4 - _g4 ) * 1000, 0 ), INTEGER ), 3 ) )
+			)
+			VAR _n4 = (
+			    VAR _v5 = [Garantierente]
+			    VAR _w5 = ROUND ( ABS ( _v5 ), 0 )
+			    VAR _g5 = CONVERT ( TRUNC ( _w5 ), INTEGER )
+			    RETURN IF ( ISBLANK ( _v5 ), "", IF ( _g5 >= 1000000, INT ( _g5 / 1000000 ) & "." & RIGHT ( "00" & MOD ( INT ( _g5 / 1000 ), 1000 ), 3 ) & "." & RIGHT ( "00" & MOD ( _g5, 1000 ), 3 ), IF ( _g5 >= 1000, INT ( _g5 / 1000 ) & "." & RIGHT ( "00" & MOD ( _g5, 1000 ), 3 ), _g5 & "" ) ) )
+			)
 			VAR _ziffern =
 			    CONCATENATEX (
 			        GENERATESERIES ( 1, 4, 1 ),
@@ -873,8 +898,18 @@ table _Kennzahlen
 
 	/// Formel in TeX-Satz, Zahlen live aus dem Modell. Quelle: Ordner Formeln im Projekt.
 	measure 'Formel 3' =
-			VAR _n1 = FORMAT ( [Break-even-Alter], "#,0", "de-DE" )
-			VAR _n2 = FORMAT ( [Break-even nur Garantie], "#,0", "de-DE" )
+			VAR _n1 = (
+			    VAR _v6 = [Break-even-Alter]
+			    VAR _w6 = ROUND ( ABS ( _v6 ), 0 )
+			    VAR _g6 = CONVERT ( TRUNC ( _w6 ), INTEGER )
+			    RETURN IF ( ISBLANK ( _v6 ), "", IF ( _g6 >= 1000000, INT ( _g6 / 1000000 ) & "." & RIGHT ( "00" & MOD ( INT ( _g6 / 1000 ), 1000 ), 3 ) & "." & RIGHT ( "00" & MOD ( _g6, 1000 ), 3 ), IF ( _g6 >= 1000, INT ( _g6 / 1000 ) & "." & RIGHT ( "00" & MOD ( _g6, 1000 ), 3 ), _g6 & "" ) ) )
+			)
+			VAR _n2 = (
+			    VAR _v7 = [Break-even nur Garantie]
+			    VAR _w7 = ROUND ( ABS ( _v7 ), 0 )
+			    VAR _g7 = CONVERT ( TRUNC ( _w7 ), INTEGER )
+			    RETURN IF ( ISBLANK ( _v7 ), "", IF ( _g7 >= 1000000, INT ( _g7 / 1000000 ) & "." & RIGHT ( "00" & MOD ( INT ( _g7 / 1000 ), 1000 ), 3 ) & "." & RIGHT ( "00" & MOD ( _g7, 1000 ), 3 ), IF ( _g7 >= 1000, INT ( _g7 / 1000 ) & "." & RIGHT ( "00" & MOD ( _g7, 1000 ), 3 ), _g7 & "" ) ) )
+			)
 			VAR _ziffern =
 			    CONCATENATEX (
 			        GENERATESERIES ( 1, 2, 1 ),
@@ -907,8 +942,18 @@ table _Kennzahlen
 
 	/// Formel in TeX-Satz, Zahlen live aus dem Modell. Quelle: Ordner Formeln im Projekt.
 	measure 'Formel 4' =
-			VAR _n1 = FORMAT ( CALCULATE ( [BW Plan zu Lebzeiten], 'Geschlecht'[Geschlecht] = "Frau" ), "#,0", "de-DE" )
-			VAR _n2 = FORMAT ( CALCULATE ( [BW Plan Nachlass], 'Geschlecht'[Geschlecht] = "Frau" ), "#,0", "de-DE" )
+			VAR _n1 = (
+			    VAR _v8 = CALCULATE ( [BW Plan zu Lebzeiten], 'Geschlecht'[Geschlecht] = "Frau" )
+			    VAR _w8 = ROUND ( ABS ( _v8 ), 0 )
+			    VAR _g8 = CONVERT ( TRUNC ( _w8 ), INTEGER )
+			    RETURN IF ( ISBLANK ( _v8 ), "", IF ( _g8 >= 1000000, INT ( _g8 / 1000000 ) & "." & RIGHT ( "00" & MOD ( INT ( _g8 / 1000 ), 1000 ), 3 ) & "." & RIGHT ( "00" & MOD ( _g8, 1000 ), 3 ), IF ( _g8 >= 1000, INT ( _g8 / 1000 ) & "." & RIGHT ( "00" & MOD ( _g8, 1000 ), 3 ), _g8 & "" ) ) )
+			)
+			VAR _n2 = (
+			    VAR _v9 = CALCULATE ( [BW Plan Nachlass], 'Geschlecht'[Geschlecht] = "Frau" )
+			    VAR _w9 = ROUND ( ABS ( _v9 ), 0 )
+			    VAR _g9 = CONVERT ( TRUNC ( _w9 ), INTEGER )
+			    RETURN IF ( ISBLANK ( _v9 ), "", IF ( _g9 >= 1000000, INT ( _g9 / 1000000 ) & "." & RIGHT ( "00" & MOD ( INT ( _g9 / 1000 ), 1000 ), 3 ) & "." & RIGHT ( "00" & MOD ( _g9, 1000 ), 3 ), IF ( _g9 >= 1000, INT ( _g9 / 1000 ) & "." & RIGHT ( "00" & MOD ( _g9, 1000 ), 3 ), _g9 & "" ) ) )
+			)
 			VAR _ziffern =
 			    CONCATENATEX (
 			        GENERATESERIES ( 1, 2, 1 ),
@@ -943,11 +988,36 @@ table _Kennzahlen
 	measure 'Formel 5' =
 			VAR _z = [z Planende]
 			VAR _drei = [x Startalter] + 3
-			VAR _n1 = FORMAT ( _drei, "#,0", "de-DE" )
-			VAR _n2 = FORMAT ( CALCULATE ( CALCULATE ( [Monatsrate], 'Alter'[Alter] = _drei ), 'P Renditepfad'[Renditepfad] = "Einbruch zu Beginn" ), "#,0", "de-DE" )
-			VAR _n3 = FORMAT ( CALCULATE ( CALCULATE ( [Monatsrate], 'Alter'[Alter] = _drei ), 'P Renditepfad'[Renditepfad] = "Konstant" ), "#,0", "de-DE" )
-			VAR _n4 = FORMAT ( CALCULATE ( CALCULATE ( [Summe Plan], 'Alter'[Alter] = _z ), 'P Renditepfad'[Renditepfad] = "Einbruch zu Beginn" ), "#,0", "de-DE" )
-			VAR _n5 = FORMAT ( CALCULATE ( CALCULATE ( [Summe Plan], 'Alter'[Alter] = _z ), 'P Renditepfad'[Renditepfad] = "Konstant" ), "#,0", "de-DE" )
+			VAR _n1 = (
+			    VAR _v10 = _drei
+			    VAR _w10 = ROUND ( ABS ( _v10 ), 0 )
+			    VAR _g10 = CONVERT ( TRUNC ( _w10 ), INTEGER )
+			    RETURN IF ( ISBLANK ( _v10 ), "", IF ( _g10 >= 1000000, INT ( _g10 / 1000000 ) & "." & RIGHT ( "00" & MOD ( INT ( _g10 / 1000 ), 1000 ), 3 ) & "." & RIGHT ( "00" & MOD ( _g10, 1000 ), 3 ), IF ( _g10 >= 1000, INT ( _g10 / 1000 ) & "." & RIGHT ( "00" & MOD ( _g10, 1000 ), 3 ), _g10 & "" ) ) )
+			)
+			VAR _n2 = (
+			    VAR _v11 = CALCULATE ( CALCULATE ( [Monatsrate], 'Alter'[Alter] = _drei ), 'P Renditepfad'[Renditepfad] = "Einbruch zu Beginn" )
+			    VAR _w11 = ROUND ( ABS ( _v11 ), 0 )
+			    VAR _g11 = CONVERT ( TRUNC ( _w11 ), INTEGER )
+			    RETURN IF ( ISBLANK ( _v11 ), "", IF ( _g11 >= 1000000, INT ( _g11 / 1000000 ) & "." & RIGHT ( "00" & MOD ( INT ( _g11 / 1000 ), 1000 ), 3 ) & "." & RIGHT ( "00" & MOD ( _g11, 1000 ), 3 ), IF ( _g11 >= 1000, INT ( _g11 / 1000 ) & "." & RIGHT ( "00" & MOD ( _g11, 1000 ), 3 ), _g11 & "" ) ) )
+			)
+			VAR _n3 = (
+			    VAR _v12 = CALCULATE ( CALCULATE ( [Monatsrate], 'Alter'[Alter] = _drei ), 'P Renditepfad'[Renditepfad] = "Konstant" )
+			    VAR _w12 = ROUND ( ABS ( _v12 ), 0 )
+			    VAR _g12 = CONVERT ( TRUNC ( _w12 ), INTEGER )
+			    RETURN IF ( ISBLANK ( _v12 ), "", IF ( _g12 >= 1000000, INT ( _g12 / 1000000 ) & "." & RIGHT ( "00" & MOD ( INT ( _g12 / 1000 ), 1000 ), 3 ) & "." & RIGHT ( "00" & MOD ( _g12, 1000 ), 3 ), IF ( _g12 >= 1000, INT ( _g12 / 1000 ) & "." & RIGHT ( "00" & MOD ( _g12, 1000 ), 3 ), _g12 & "" ) ) )
+			)
+			VAR _n4 = (
+			    VAR _v13 = CALCULATE ( CALCULATE ( [Summe Plan], 'Alter'[Alter] = _z ), 'P Renditepfad'[Renditepfad] = "Einbruch zu Beginn" )
+			    VAR _w13 = ROUND ( ABS ( _v13 ), 0 )
+			    VAR _g13 = CONVERT ( TRUNC ( _w13 ), INTEGER )
+			    RETURN IF ( ISBLANK ( _v13 ), "", IF ( _g13 >= 1000000, INT ( _g13 / 1000000 ) & "." & RIGHT ( "00" & MOD ( INT ( _g13 / 1000 ), 1000 ), 3 ) & "." & RIGHT ( "00" & MOD ( _g13, 1000 ), 3 ), IF ( _g13 >= 1000, INT ( _g13 / 1000 ) & "." & RIGHT ( "00" & MOD ( _g13, 1000 ), 3 ), _g13 & "" ) ) )
+			)
+			VAR _n5 = (
+			    VAR _v14 = CALCULATE ( CALCULATE ( [Summe Plan], 'Alter'[Alter] = _z ), 'P Renditepfad'[Renditepfad] = "Konstant" )
+			    VAR _w14 = ROUND ( ABS ( _v14 ), 0 )
+			    VAR _g14 = CONVERT ( TRUNC ( _w14 ), INTEGER )
+			    RETURN IF ( ISBLANK ( _v14 ), "", IF ( _g14 >= 1000000, INT ( _g14 / 1000000 ) & "." & RIGHT ( "00" & MOD ( INT ( _g14 / 1000 ), 1000 ), 3 ) & "." & RIGHT ( "00" & MOD ( _g14, 1000 ), 3 ), IF ( _g14 >= 1000, INT ( _g14 / 1000 ) & "." & RIGHT ( "00" & MOD ( _g14, 1000 ), 3 ), _g14 & "" ) ) )
+			)
 			VAR _ziffern =
 			    CONCATENATEX (
 			        GENERATESERIES ( 1, 5, 1 ),

@@ -104,8 +104,25 @@ RETURN
     "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {BREITE} {HOEHE}'><defs>" & _glyphen & "</defs><g fill='{farbe}' transform='translate({dx},{dy}) scale(1,-1)'>" & _formel & _ziffern & "</g></svg>\""""
 
 
+_ZAEHLER = [0]
+
+
 def fmt(ausdruck, muster="#,0"):
-    return f'FORMAT ( {ausdruck}, "{muster}", "de-DE" )'
+    """Zahl als deutscher Text, ohne FORMAT: Power BI wendet dessen Gebietsschema nicht immer an.
+    Verkettet werden nur ganze Zahlen, die Trennzeichen setzt der Ausdruck selbst."""
+    _ZAEHLER[0] += 1
+    i = _ZAEHLER[0]
+    n = len(muster.split(".")[1]) if "." in muster else 0
+    v, w, g = f"_v{i}", f"_w{i}", f"_g{i}"
+    block = lambda x: f'RIGHT ( "00" & {x}, 3 )'
+    if muster.startswith("#,"):
+        ganz = (f'IF ( {g} >= 1000000, INT ( {g} / 1000000 ) & "." & {block(f"MOD ( INT ( {g} / 1000 ), 1000 )")} & "." & {block(f"MOD ( {g}, 1000 )")}, '
+                f'IF ( {g} >= 1000, INT ( {g} / 1000 ) & "." & {block(f"MOD ( {g}, 1000 )")}, {g} & "" ) )')
+    else:
+        ganz = f'{g} & ""'
+    nachkomma = f' & "," & RIGHT ( "{"0" * n}" & CONVERT ( ROUND ( ( {w} - {g} ) * {10 ** n}, 0 ), INTEGER ), {n} )' if n else ""
+    return (f"(\n    VAR {v} = {ausdruck}\n    VAR {w} = ROUND ( ABS ( {v} ), {n} )\n    VAR {g} = CONVERT ( TRUNC ( {w} ), INTEGER )\n"
+            f'    RETURN IF ( ISBLANK ( {v} ), "", {ganz}{nachkomma} )\n)')
 
 
 def pfad(ausdruck, name):
