@@ -2,6 +2,28 @@
 
 Power-BI-Modell zur Auszahlungsphase des Altersvorsorgedepots ab 2027. Es vergleicht einen befristeten Auszahlplan mit einer lebenslangen Leibrente.
 
+## Vorschau
+
+<p align="center">
+<a href="Vorschau.pdf"><img src="Bilder/vorschau.gif" width="420" alt="Die sieben Seiten der Analyse nacheinander"></a>
+<br>
+<sub>Die sieben Seiten nacheinander. Ein Klick öffnet das PDF.</sub>
+</p>
+
+<details>
+<summary><b>Alle Seiten einzeln ansehen</b></summary>
+<br>
+<p align="center">
+<a href="Bilder/seite-1.png"><img src="Bilder/seite-1.png" width="260" alt="Seite 1: Langlebigkeit als Risiko der Auszahlungsphase"></a>
+<a href="Bilder/seite-2.png"><img src="Bilder/seite-2.png" width="260" alt="Seite 2: Zeitlicher Verlauf der monatlichen Leistungen"></a>
+<a href="Bilder/seite-3.png"><img src="Bilder/seite-3.png" width="260" alt="Seite 3: Vergleich der kumulierten Auszahlungen"></a>
+<a href="Bilder/seite-4.png"><img src="Bilder/seite-4.png" width="260" alt="Seite 4: Erwartete Barwerte: zu Lebzeiten und als Nachlass"></a>
+<a href="Bilder/seite-5.png"><img src="Bilder/seite-5.png" width="260" alt="Seite 5: Sensitivität gegenüber den Renditeannahmen"></a>
+<a href="Bilder/seite-6.png"><img src="Bilder/seite-6.png" width="260" alt="Seite 6: Zielkonflikte der Auszahlungsformen"></a>
+<a href="Bilder/seite-7.png"><img src="Bilder/seite-7.png" width="260" alt="Seite 7: Datengrundlage, Modellierung und Validierung"></a>
+</p>
+</details>
+
 ## Start
 
 1. `Leibrente.pbip` in Power BI Desktop öffnen.
@@ -11,13 +33,14 @@ Power-BI-Modell zur Auszahlungsphase des Altersvorsorgedepots ab 2027. Es vergle
 
 ## Aufbau
 
-| Ordner | Inhalt |
+| Pfad | Inhalt |
 |---|---|
 | `Leibrente.Report` | Sieben LinkedIn-Seiten, dazu ausgeblendet Rechenmodell und Kontrolle |
 | `Leibrente.SemanticModel` | Power-Query-Abfragen, Tabellen und Measures |
 | `Daten` | Sterbetafel 2023/2025 (Destatis), DAV 2004 R |
 | `Validierung` | Monatsgenaue Vergleichsrechnung in Python |
 | `Formeln` | TeX-Quellen der Formelbilder |
+| `Bilder`, `Vorschau.pdf` | Die sieben Seiten als Bilder und als PDF |
 
 ## Modell
 
